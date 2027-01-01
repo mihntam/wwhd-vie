@@ -11,17 +11,13 @@ Branch: `wave/34-map-and-fishmen`.
 
 **Status:** ready-for-agent
 
-Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
-and writes one review file per batch. Run at most 4 subagents at once.
+Each row is one translator and one reviewer for all its batches. The translator works batch by batch, and both write
+one file per batch.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d116 | 40 | haiku | R1 (sonnet) |
-| d117 | 40 | haiku | R1 (sonnet) |
-| d118 | 31 | haiku | R1 (sonnet) |
-| d119, d120 | 52 | sonnet | R2 (opus) |
-| d121, d122 | 53 | sonnet | R2 (opus) |
-| d123 | 21 | sonnet | R3 (opus) |
+| d116, d117, d118 | 111 | haiku | sonnet |
+| d119, d120, d121, d122, d123 | 126 | sonnet | opus |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

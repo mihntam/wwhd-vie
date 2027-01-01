@@ -68,9 +68,8 @@ together with the layout texts, final pass. The groundwork runs while the user t
 - Hand over a whole ticket or batch, never small chores: the lead does a chore of a few commands itself. The prompt
   names the ticket or batch, the worktree, the files the subagent may write and the model. The subagent reads the
   rest itself.
-- Give a translator two consecutive batches when they have at most 60 messages together.
-- Give one reviewer several batches of a wave, up to about 120 messages together. It still writes one review file per
-  batch. The wave tickets name the groups.
+- Give one translator several batches of a wave, up to about 150 messages together, and give all of them to one
+  reviewer. Both still write one file per batch. The wave tickets name the groups.
 - The lead writes no tool code or tests, not even a small fix in the middle of a ticket: a `sonnet` worker does.
 - The reviewer of a batch or ticket is never its worker. Technical checks run before the review.
 - A subagent writes only the files named in its prompt and runs no git command that changes anything.

@@ -11,18 +11,14 @@ Branch: `wave/26-forest-haven-and-hyrule`.
 
 **Status:** ready-for-agent
 
-Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
-and writes one review file per batch. Run at most 4 subagents at once.
+Each row is one translator and one reviewer for all its batches. The translator works batch by batch, and both write
+one file per batch.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d049 | 40 | sonnet | R1 (opus) |
-| d050 | 40 | sonnet | R1 (opus) |
-| d051 | 35 | sonnet | R1 (opus) |
-| d052 | 38 | sonnet | R2 (opus) |
-| d053, d054 | 60 | sonnet | R2 (opus) |
-| d055 | 32 | sonnet | R3 (opus) |
-| d056, d057 | 56 | sonnet | R3 (opus) |
+| d049, d050, d051, d053 | 150 | sonnet | opus |
+| d052, d054, d055, d056 | 126 | sonnet | opus |
+| d057 | 25 | sonnet | opus |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

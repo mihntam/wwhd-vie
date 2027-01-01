@@ -11,16 +11,13 @@ Branch: `wave/33-fairies-and-couples`.
 
 **Status:** ready-for-agent
 
-Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
-and writes one review file per batch. Run at most 4 subagents at once.
+Each row is one translator and one reviewer for all its batches. The translator works batch by batch, and both write
+one file per batch.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d108, d109 | 59 | sonnet | R1 (opus) |
-| d110, d111 | 47 | sonnet | R1 (opus) |
-| d112 | 33 | sonnet | R2 (opus) |
-| d113, d114 | 50 | sonnet | R2 (opus) |
-| d115 | 35 | sonnet | R2 (opus) |
+| d108, d109, d110, d111, d112 | 139 | sonnet | opus |
+| d113, d114, d115 | 85 | sonnet | opus |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 
