@@ -18,7 +18,7 @@ SOURCE = {"1": "Hi <c:0:3:0001>Link<c:0:3:ffff>", "2": "Take the sword.", "3": "
 
 
 class ValidateTest(unittest.TestCase):
-    def check(self, texts, characters="", pronouns="", glossary="", font=None):
+    def check(self, texts, characters="", pronouns="", glossary="", fonts=None, layouts=None, archive="message_msbt"):
         with tempfile.TemporaryDirectory() as folder:
             data = Path(folder)
             rows = {"characters.csv": characters, "pronouns.csv": pronouns, "glossary.csv": glossary}
@@ -28,8 +28,8 @@ class ValidateTest(unittest.TestCase):
             for name, content in (("source", {"files": [{"messages": messages}]}), ("translation", texts)):
                 (data / name).mkdir()
                 content = content if isinstance(content, str) else json.dumps(content)
-                (data / name / "message_msbt.json").write_text(content, encoding="utf-8")
-            return validate.check(data, font)[1:]
+                (data / name / f"{archive}.json").write_text(content, encoding="utf-8")
+            return validate.check(data, fonts, layouts)[1:]
 
     def assert_error(self, part, *args, **kwargs):
         errors = self.check(*args, **kwargs)[0]
@@ -56,15 +56,45 @@ class ValidateTest(unittest.TestCase):
         self.assert_error("forbidden pronoun 'mày'", {"2": "Mày cầm kiếm."}, row, "A,Link,ta,cháu,tao; mày,all,approved,\n")
         self.assert_error("UNCLEAR", {"2": "Cầm kiếm."}, "2,A,UNCLEAR,s,low,\n")
 
+    def test_listener_nobody(self):
+        row = "2,Sign,-,s,high,\n"
+        self.assertEqual(self.check({"2": "Cầm kiếm."}, row), ([], []))
+        self.assert_error("tokens differ", {"1": "Chào Link"}, "1,Sign,-,s,high,\n")
+        self.assert_error("forbidden word 'gươm'", {"2": "Cầm kiếm, gươm."}, row, glossary="sword,,kiếm,gươm,approved,\n")
+
+    def test_unknown_speaker_or_listener(self):
+        for speaker, listener in (("UNCLEAR", "-"), ("", "-"), ("A", ""), ("A", "UNCLEAR")):
+            self.assert_error("UNCLEAR or empty", {"2": "Cầm kiếm."}, f"2,{speaker},{listener},s,low,\n")
+
+    def test_menu_font_letters(self):
+        fonts = {"CKingMsg": set("aế"), "CKingMainL": set("a")}
+
+        def warnings(panes, archive="Pause_00_msbt"):
+            return self.check({"2": "aế"}, fonts=fonts, layouts={"Pause_00_msbt": panes}, archive=archive)[1]
+        missing = ["Pause_00_msbt: letters missing from the font CKingMainL: ế"]
+        self.assertEqual(warnings({"2": "CKingMainL", "3": "CKingMsg"}), missing)
+        self.assertEqual(warnings({"2": "CKingMsg", "3": "CKingMainL"}), [])
+        # No pane fits the id: every font of the layout counts.
+        self.assertEqual(warnings({"3": "CKingMsg", "4": "CKingMainL"}), missing)
+        self.assertEqual(warnings({}, "Title_00_msbt"),
+                         ["Title_00_msbt: font unknown, letters of 1 messages not checked"])
+        self.assertEqual(warnings({"2": "CafeStd"}), ["Pause_00_msbt: font unknown, letters of 1 messages not checked"])
+
+    def test_message_fonts(self):
+        panes = {"T_Msg_00": "A", "T_Msg_00_01": "B"}
+        self.assertEqual(validate.message_fonts("T_Msg_00_SAVE", panes), {"A"})
+        self.assertEqual(validate.message_fonts("T_Msg_00_01", panes), {"B"})
+        self.assertEqual(validate.message_fonts("T_Msg_001", panes), {"A", "B"})
+
     def test_glossary(self):
         self.assert_error("forbidden word 'gươm'", {"2": "Cầm kiếm, gươm."}, glossary="sword,,kiếm,gươm,approved,\n")
         warnings = self.check({"2": "Cầm nó."}, glossary="sword,,kiếm,,approved,\n")[1]
         self.assertTrue(any("'kiếm' is not used" in w for w in warnings))
 
     def test_warnings(self):
-        warnings = self.check({"2": "ế\n\n\n\nb"}, font=set("b"))[1]
+        warnings = self.check({"2": "ế\n\n\n\nb"}, fonts={"CKingMsg": set("b")})[1]
         self.assertTrue(any("more lines" in w for w in warnings))
-        self.assertTrue(any(w.endswith("font: ế") for w in warnings))
+        self.assertTrue(any(w.endswith("font CKingMsg: ế") for w in warnings))
 
 
 class BuildTest(unittest.TestCase):

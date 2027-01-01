@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import bflyt  # noqa: E402
 import build_font  # noqa: E402
 from bffnt import Font  # noqa: E402
 from extract import FormatError  # noqa: E402
@@ -142,6 +143,18 @@ class BuildFontTest(unittest.TestCase):
         layout = b"FLYT\xfe\xff" + struct.pack(">H12x", 20) + b"lyt1" + struct.pack(">I", 8) + fonts + pane + text
         self.assertEqual(build_font.layout_text(layout, "CKingMain"), "日本\0")
         self.assertEqual(build_font.layout_text(layout, "CKingMsg"), "")
+
+        def part(pane, shown):
+            section = bytearray(0x60)
+            section[12:12 + len(pane)] = pane
+            section += bytes(0x28) + shown + b"\0"
+            section[:8] = struct.pack(">4sI", b"prt1", len(section))
+            struct.pack_into(">I", section, 0x54, 1)
+            return b"FLYT\xfe\xff" + struct.pack(">H12x", 20) + section
+        pane[12:16] = b"T_00"
+        button = b"FLYT\xfe\xff" + struct.pack(">H12x", 20) + fonts + pane + text
+        layouts = {"Menu": part(b"L_A", b"Row"), "Row": part(b"L_B", b"Button"), "Button": button}
+        self.assertEqual(bflyt.pane_fonts(layouts, "Menu"), {"L_A_L_B-T_00": "CKingMain"})
 
 
 if __name__ == "__main__":

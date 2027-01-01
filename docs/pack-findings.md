@@ -120,6 +120,12 @@ The message window layouts use `CKingMsg`, the item menu uses `CKingMsg` and `CK
 (pause, game over, boat race) use `CKingMainL`. `CKingZelda`, `CKingRuby` and `CKingPic` have no Latin
 letters at all, so they need no Vietnamese ones.
 
+A layout message id names its text pane, if needed with the parts that hold it (`L_Map_00-T_Deco_00`) or with a
+suffix. `tools/bflyt.py` reads the font of each pane. 12 archives have no layout in this pack, so their font is unknown:
+`E3ThankYou`, `E3Title`, `EndingEnd`, `Opening`, `SaveData`, `SelectController`, `StaffRoll`, `StartSequeneBG`, `Title`,
+`dummyMiiverse`, `rubyString` and `unitString`. 5 messages of `MenuMiiverseContent` use `CafeStd`, which is not in
+the pack either.
+
 ### Sheet layout
 
 Confirmed on the three Latin fonts by decoding them into complete, readable images. `tools/build_font.py` also
