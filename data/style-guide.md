@@ -1,6 +1,6 @@
 # Hướng dẫn văn phong
 
-Trạng thái: chờ duyệt (ticket 14). Chưa có câu mẫu nào được duyệt.
+Trạng thái: đã duyệt ngày 2027-01-01. Chưa có câu mẫu nào được duyệt.
 
 ## Giọng văn
 

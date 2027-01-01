@@ -12,7 +12,7 @@ them once, so that parallel translators make the same choices.
 - [12 Listeners and scenes of `message3`](12-listeners-message3.md)
 - [13 Listeners and scenes of `message4`](13-listeners-message4.md)
 
-**Status:** ready-for-human
+**Status:** done
 
 - [x] The character table covers every dialogue message, and the validator accepts it
 - [x] About 20 main characters are listed pair by pair with reasons; the others are grouped by relationship,
@@ -21,4 +21,4 @@ them once, so that parallel translators make the same choices.
 - [x] `UNCLEAR` messages are settled where the evidence allows; the rest are in one list of questions with
       suggested answers
 - [x] The style guide is ready for approval, including the spelling of tone marks
-- [ ] **The user approved the pronoun table, the glossary and the style guide**
+- [x] **The user approved the pronoun table, the glossary and the style guide**
