@@ -117,7 +117,8 @@ move a message to the start, use `after:start`. This order is for reading and ma
 
 1. Empty messages and Hylian messages get the scene `-`.
 2. Each letter is a scene of its own.
-3. The auction is one scene: everything said, thought or shown while it runs, also the prompts of `AuctionEvent`.
+3. The auction is one scene: everything said, thought or shown while it runs, also the prompts of `AuctionEvent`
+   and the reactions of the bidders right after a sale.
    Invitations before it and advice about it stay with the character who gives them.
 4. System texts: one scene for each pack value, such as `00601-menu-item-explanation`. Cut it after every 40
    messages. This rule is only for messages whose `speaker` column still holds a name of the group `system`. Spoken
@@ -126,8 +127,8 @@ move a message to the start, use `after:start`. This order is for reading and ma
    speakers belong to it when they answer each other. A new place or a jump in time starts a new scene.
 6. Other lines: all lines of one character, or of a pair or family that talks together, at one place are one scene,
    also when they belong to different times of the story. Shop, game and quest lines of that character stay in it.
-   Lines of one character that follow each other but change between places, or whose place the text does not show, are
-   one scene with the place `any`. The people of Tingle Tower count as one family. One exception is a scene of its own:
+   One clear move to another place starts a new scene. If the places alternate, or the text does not show them, the lines
+   are one scene with the place `any`. The people of Tingle Tower count as one family. One exception is a scene of its own:
    a conversation between two characters who otherwise stand alone, such as Lenzo and Minenco.
 
 If a scene from rule 3, 5 or 6 has more than 40 messages, cut it where the situation changes: a new quest step, day or
@@ -148,7 +149,7 @@ A scene may be as small as one message, and its ids may have gaps. Do not merge 
 | 90105 | Linda | - | 90105-windfall-linda | high | aside |
 | 90106 | Sign | - | 90106-menu-sign | high | |
 | 90107 | Aryll | Link | 90107-any-letter-aryll | high | letter; pack-speaker:Letter |
-| 90108 | UNCLEAR | Link | 90108-tingle-island-tower | low | reason:Tingle or Ankle, no hint in the lines around it |
+| 90108 | UNCLEAR | Link | 90108-tingle-island-tower | low | pack-speaker:GBAconnection; reason:Tingle or Ankle, no hint in the lines around it |
 | 90109 | ItemName | - | - | high | empty |
 | 90110 | Jabun | King of Red Lions | - | high | hylian:70110 |
 
