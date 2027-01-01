@@ -1,16 +1,20 @@
 """Add the Vietnamese letters to the game's bitmap fonts. NOT IMPLEMENTED: needs the user's approval.
 
+Follow "Font approach" in CLAUDE.md: new letters are composed from each font's own glyphs and marks.
+
 Inputs:
   original/permanent_2d_UsEnglish.pack  the CKing* fonts (BFFNT with GX2-tiled sheets), read-only
-  fonts/                                a font with Vietnamese letters, under a license that allows this use
+  fonts/offsets.json                    mark offsets per letter, tuned by hand
+  data/source/*.json                    to see which kanji and kana no message uses
 
 Outputs:
-  dist/fonts/<name>_bffnt.szs  changed font archives for build_mod.py (ignored by git)
+  a PNG per font with all 134 letters next to the original a-z and A-Z, for the user's approval
+  dist/fonts/<name>_bffnt.szs           after approval: changed font archives for build_mod.py
 
 Checks:
-  - all 134 accented Vietnamese letters (upper and lower case) map to a glyph in each changed font
-  - every character the original text uses still maps to its original glyph
-  - sheet size, sheet count and texture format stay as they were, unless the user approved a change
+  - all 134 accented Vietnamese letters map to a glyph (CKingMainL: only the letters its texts need)
+  - every original Latin glyph, and every character that a message uses, is unchanged
+  - sheet size, sheet count and texture format stay as they were
   - no glyph is clipped by its cell, and widths are set for every new glyph
   - decoding and re-encoding an unchanged sheet gives the original bytes
 """

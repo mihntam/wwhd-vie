@@ -29,8 +29,8 @@ Reply to the user in Vietnamese. Write code, file names, comments and docs in En
 
 1. `python3 tools/extract.py` exports the English text to `data/source/`, one JSON file per archive,
    and checks that every MSBT rebuilds byte for byte.
-2. Translate one scene with the `translate-scene` skill, only when the user asks for it.
-   `data/translation/<archive>.json` is `{"message id": "Vietnamese text"}`, named like the source file.
+2. Translate with the `game-localization-vi` skill (see Translation skill), only when the user asks for
+   it. `data/translation/<archive>.json` is `{"message id": "Vietnamese text"}`, named like the source file.
 3. `python3 tools/validate.py` checks the translation.
 4. `python3 tools/build_font.py` is a stub: the font work waits for the user's approval.
 5. `python3 tools/build_mod.py` validates and writes `dist/wind-waker-vi.wwhdmod`. Untranslated
@@ -65,3 +65,34 @@ the pack: fonts, speaker ids and text boxes.
   scene.
 - Preserve every control token exactly. Store Vietnamese text as Unicode NFC.
 - `data/translation/` holds ids and Vietnamese text only, never the English source.
+
+## Translation skill
+
+- Use the game-localization-vi skill for research, batching, editing and the consistency pass. Project
+  rules in this file win over the skill.
+- Skill workspace: `work/` (git-ignored, because `corpus.jsonl` holds English text).
+- Build `work/corpus.jsonl` from `data/source/`. Fill speaker and scene from `characters.csv`.
+- `pronouns.csv` and `glossary.csv` are the source of truth. Generate the tables in
+  `work/STYLE_GUIDE.md` from approved rows only; never edit them there.
+- Set "placeholder" in `work/validate.config.json` to match our control tokens. Test that it catches a
+  removed and an altered token before the first batch. This value passed such a test:
+  `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
+- After the skill's `validate.js`, run `tools/validate.py` to check pronouns per speaker and listener,
+  token order, missing glyphs and line width. Line width is not implemented yet.
+- Do not use the cheapest worker models for dialogue.
+- Do not run the skill's install step: this environment has no game.
+- After the user's approval, export results to `data/translation/` (ids and Vietnamese only).
+
+## Font approach
+
+- Keep the game's original Latin glyphs unchanged. Do not replace them with a TTF.
+- Compose Vietnamese letters from the game's own glyphs plus diacritics.
+- Reuse marks already in each font: acute, grave, circumflex, tilde, period, hyphen.
+- Draw only the missing marks (hook above, horn, breve), matching stroke weight.
+- Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
+- For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
+  a slightly shorter base letter.
+- Reuse kanji/kana cells only after checking that no message in the pack uses them.
+- For CKingMainL, add only the letters its texts need. Ask before adding a sheet.
+- Before building, render a PNG per font with all 134 letters, next to the original a-z and A-Z, and wait
+  for the user's approval.

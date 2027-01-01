@@ -13,6 +13,13 @@ Measured on `original/permanent_2d_UsEnglish.pack` on 2027-01-01. This file hold
 An id is unique within its archive only. `07444` is in both `message3` and `message4`, where the second
 one is empty. Layout archives reuse ids such as `T_Btn_00`.
 
+| Dialogue archive | First id | Last id |
+| --- | --- | --- |
+| `message_msbt` | 00060 | 03235 |
+| `message2_msbt` | 03301 | 26510 (all but the Hylian text end before 06566) |
+| `message3_msbt` | 06566 | 10761 |
+| `message4_msbt` | 07444 | 14509 (all but 7 messages start at 10801) |
+
 ## Text boxes
 
 The dialogue style has 4 lines and a width of 700. In 1280 of 1328 cases, text after a blank line starts at
@@ -79,16 +86,21 @@ The message window layouts use `CKingMsg`, the item menu uses `CKingMsg` and `CK
 (pause, game over, boat race) use `CKingMainL`. `CKingZelda`, `CKingRuby` and `CKingPic` have no Latin
 letters at all, so they need no Vietnamese ones.
 
-### Proposed approach, waiting for approval
+### Room for the Vietnamese letters
 
-Draw the missing letters over kanji cells and keep the sheet count, size and format.
+The approach is in `CLAUDE.md`. "Unused" means that no message in the pack contains the character.
 
-- `CKingMsg`: 9 free cells and 1235 kanji are more than enough for 102 letters.
-- `CKingMain`: 30 free cells and 75 kanji hold 105 of 123 letters. The other 18 need hiragana cells.
-- `CKingMainL`: 17 free cells and 2 kanji; the rest needs kana cells. Do it last, or only for the letters
-  that its 5 layouts use.
-- Keep katakana in every font: the Hylian messages use it. Some layout texts hold Japanese placeholders;
-  check that the English game never shows them.
+| Font | Needed | Free cells | Unused kanji | Unused hiragana | Unused katakana |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `CKingMsg` | 102 | 9 | 1219 | 57 | 25 |
+| `CKingMain` | 123 | 30 | 68 | 57 | 25 |
+| `CKingMainL` | 132 | 17 | 2 | 53 | 23 |
+
+- `CKingMsg` has plenty of room. `CKingMain` fits with 25 hiragana cells.
+- `CKingMainL` cannot hold all 132 letters without another sheet: it has at most 95 cells to use.
+- All three have grave, circumflex, tilde, period and hyphen. Only `CKingMsg` has a separate acute; the
+  other two have it only as part of letters such as É.
+- Layout files can hold their own default text. It was not checked for kanji or kana.
 
 ## Message counts per speaker value
 

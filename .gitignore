@@ -1,6 +1,7 @@
 # Game data and anything built from it
 original/
 data/source/
+work/
 mod/*/content/
 dist/
 *.pack
