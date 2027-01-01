@@ -186,7 +186,7 @@ show that the layout is right.
 
 ### Room for the Vietnamese letters
 
-The approach is in `CLAUDE.md`. "Unused" means that no message in the pack contains the character.
+The approach is in "Font approach" below. "Unused" means that no message in the pack contains the character.
 
 | Font | Needed | Free cells | Unused kanji | Unused hiragana | Unused katakana |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -220,6 +220,24 @@ The approach is in `CLAUDE.md`. "Unused" means that no message in the pack conta
   A tilde never stands beside another mark (the user ruled that out): Ẵ, Ẫ, Ễ and Ỗ have it centered on top, with
   flatter marks on a letter that is 3 rows shorter in `CKingMsg`, and 6 or 7 rows shorter in `CKingMain`.
 - A few edge pixels differ by up to 77 of 255 from the drawn letter, because of the texture format.
+
+### Font approach
+
+- Keep the game's original Latin glyphs unchanged. Do not replace them with a TTF.
+- Compose Vietnamese letters from the game's own glyphs plus diacritics.
+- Reuse marks already in each font: grave, circumflex, tilde, period, hyphen, and acute in `CKingMsg`.
+  `CKingMain` and `CKingMainL` have no separate acute: take it from a letter such as É.
+- Take the missing marks from glyphs of the same font, so that they keep its style: in `CKingMsg` the
+  hook above from `²`, the breve and horn from parts of `O`; in the menu fonts the hook from `?` without its dot,
+  the breve from `(` turned on its side, the horn from the comma. Do not draw them freehand.
+- Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
+- For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
+  a slightly shorter base letter. A tilde never stands beside another mark: center it on top.
+- Reuse kanji/kana cells only after checking that no message in the pack uses them.
+- For CKingMainL, add only the letters its texts need. Ask before adding a sheet.
+- Before building, render a PNG per font next to the original a-z and A-Z, and wait for the user's
+  approval. Show all 134 letters for `CKingMsg` and `CKingMain`, and only the added letters for
+  `CKingMainL`.
 
 ## Message counts per speaker value
 

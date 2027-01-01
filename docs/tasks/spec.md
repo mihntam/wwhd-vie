@@ -134,8 +134,8 @@ Work in three stages.
 - A subagent writes only its own batch files and does not run git.
 - A batch gets at most two correction rounds. Lines that still fail are parked.
 - If the same kind of error appears in 3 or more batches, the lead opens no new batch until the cause is fixed.
-- Project rules win over the installed translation skill. Its task files are adapted before use, and its install
-  step is not run.
+- The translation skill in the repository is adapted to this workflow and holds the task files of the translators and
+  reviewers. Project rules win over it.
 
 ### Git
 
@@ -186,7 +186,6 @@ Tests cannot judge appearance, tone or behavior in the game. The user's approval
 - Voice, textures with drawn text, and any text outside the English 2D pack.
 - Other language slots and other versions of the game.
 - Replacing the fonts with a new typeface.
-- Changing the installed translation skill itself.
 
 ## Further Notes
 

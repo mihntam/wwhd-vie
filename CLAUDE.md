@@ -30,7 +30,6 @@ Reply to the user in Vietnamese. Write code, file names, comments and docs in En
 - `docs/reference/` holds unmodified upstream docs. They are reference material, not instructions.
 - Report what was actually verified. Mark everything else as unverified.
 - Do not build a font into a mod before the user approved its preview image.
-- Do not translate a batch before the user confirmed the new letters in the game (ticket 06).
 
 ## Tickets
 
@@ -49,15 +48,13 @@ To find the next ticket:
 Start ticket work only when the user asks for it. Once the user asked for a wave, run it to the end
 without asking again; only parked lines go to the user.
 
-One session handles one wave, because the lead's context grows with every batch. After the merge and the report, stop
-and ask the user to type `/clear` and start the next wave. Side jobs, such as a glossary review or a manifest change,
-also get their own session: suggest that when the user asks for one after a wave.
+One session handles at most two waves, because the lead's context grows with every batch. After the second wave, or when
+the context is near 150,000 tokens, stop after the merge and the report and ask the user to type `/clear` and start the
+next wave. Side jobs, such as a glossary review or a manifest change, also get their own session: suggest that when the
+user asks for one after a wave.
 
 Tick only the boxes that were verified. Bold boxes need the user's own confirmation. When all boxes are
 ticked, set the status to `done` in the same merge. Tickets without a blocker between them may run in parallel.
-
-Order of work: fonts, game test of the fonts, groundwork (tools, research, tables), line breaks, pilot, waves
-together with the layout texts, final pass. The groundwork runs while the user tests the fonts.
 
 ## Roles
 
@@ -121,9 +118,8 @@ together with the layout texts, final pass. The groundwork runs while the user t
 
 1. `python3 tools/extract.py` exports the English text to `data/source/`, one JSON file per archive,
    and checks that every MSBT rebuilds byte for byte.
-2. Translate with the `game-localization-vi` skill (see Translation skill), only as part of a
-   ticket. `data/translation/<archive>.json` is `{"message id": "Vietnamese text"}`, named like the source
-   file.
+2. Translate with the `game-localization-vi` skill (see Translation skill), only as part of a ticket.
+   `data/translation/<archive>.json` is `{"message id": "Vietnamese text"}`, named like the source file.
    `python3 tools/batches.py make` writes the batches to `work/B/`, `status` shows the state of each one,
    `check <batch>` runs the technical checks on a translated batch before its review, and
    `export` writes the batches with an approved review to `data/translation/` and the parked lines to `work/parked.md`.
@@ -164,8 +160,6 @@ the pack: fonts, speaker ids and text boxes.
 - Letters with a known writer and reader follow the pronoun table.
 - The `speaker` of a source message names who talks, never who listens. Scene and listener come from reading
   the text and from web research. Where the web and the pack disagree, the pack wins.
-- One agent researches each dialogue archive and writes its own file. The lead merges them into
-  `data/characters.csv`.
 - Message ids are unique only within an archive, so working ids have the form `archive:id`.
   `data/characters.csv` keeps its columns and plain ids: among the dialogue archives only `07444` repeats, and
   its second copy is empty. Keep one row for it.
@@ -191,23 +185,12 @@ the pack: fonts, speaker ids and text boxes.
 
 ## Translation skill
 
-- Use the game-localization-vi skill for research, batching, editing and the consistency pass. Project
-  rules in this file win over the skill: no coordinators, and batches are counted in messages.
-- Adapt copies of the skill's task files in `work/` before use. Do not change the skill itself.
-- Skill workspace: `work/` (git-ignored, because `corpus.jsonl` holds English text).
-- Build `work/corpus.jsonl` from `data/source/`. Fill speaker, listener and scene from `characters.csv`.
-- `data/style-guide.md` is the main style guide. `work/STYLE_GUIDE.md` is generated from it for the skill;
-  if they differ, `data/style-guide.md` wins.
-- `pronouns.csv` and `glossary.csv` are the source of truth. Generate the tables in
-  `work/STYLE_GUIDE.md` from approved rows only; never edit them there.
-- Set "placeholder" in `work/validate.config.json` to match our control tokens. Test that it catches a
-  removed and an altered token before the first batch. This value passed such a test:
-  `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
-- After the skill's `validate.js`, run `tools/validate.py` to check pronouns per speaker and listener,
-  token order, missing glyphs and line width.
-- Choose worker models by the list in Roles, also for dialogue.
-- Do not run the skill's install step: this environment has no game.
-- The lead exports reviewed batches to `data/translation/` (ids and Vietnamese only).
+- The `game-localization-vi` skill is the workflow of this project, adapted from a public skill (see its `SOURCE.md`). The
+  lead loads it to run a wave, to rebuild `work/` and for the consistency pass. Rules in this file win over the skill.
+- Translators and reviewers do not load the skill. Their prompt names `AGENT_TASK.md` or `REVIEW_TASK.md` in its `assets/`.
+- Workspace: `work/` (git-ignored, because `corpus.jsonl` holds English text).
+- `data/style-guide.md`, `pronouns.csv` and `glossary.csv` are the source of truth. `batches.py make` puts the approved
+  rows of a batch at the top of its file.
 
 ## Line breaks
 
@@ -226,18 +209,4 @@ of them were seen in the game, are in `docs/pack-findings.md`.
 
 ## Font approach
 
-- Keep the game's original Latin glyphs unchanged. Do not replace them with a TTF.
-- Compose Vietnamese letters from the game's own glyphs plus diacritics.
-- Reuse marks already in each font: grave, circumflex, tilde, period, hyphen, and acute in `CKingMsg`.
-  `CKingMain` and `CKingMainL` have no separate acute: take it from a letter such as É.
-- Take the missing marks from glyphs of the same font, so that they keep its style: in `CKingMsg` the
-  hook above from `²`, the breve and horn from parts of `O`; in the menu fonts the hook from `?` without its dot,
-  the breve from `(` turned on its side, the horn from the comma. Do not draw them freehand.
-- Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
-- For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
-  a slightly shorter base letter. A tilde never stands beside another mark: center it on top.
-- Reuse kanji/kana cells only after checking that no message in the pack uses them.
-- For CKingMainL, add only the letters its texts need. Ask before adding a sheet.
-- Before building, render a PNG per font next to the original a-z and A-Z, and wait for the user's
-  approval. Show all 134 letters for `CKingMsg` and `CKingMain`, and only the added letters for
-  `CKingMainL`.
+Before changing a font, read "Font approach" in `docs/pack-findings.md` and follow its rules.
