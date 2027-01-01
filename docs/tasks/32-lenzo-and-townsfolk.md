@@ -16,8 +16,7 @@ one file per batch.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d100, d101, d102, d103, d104 | 138 | haiku | haiku |
-| d105, d106, d107 | 106 | haiku | haiku |
+| d100, d101, d102, d103, d104, d105, d106, d107 | 244 | haiku | haiku |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 
