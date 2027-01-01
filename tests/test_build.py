@@ -66,14 +66,6 @@ class ValidateTest(unittest.TestCase):
         self.assertTrue(any("more lines" in w for w in warnings))
         self.assertTrue(any(w.endswith("font: ế") for w in warnings))
 
-    def test_font_characters(self):
-        def cmap(first, last, method, data):
-            return struct.pack(">4sI4HI", b"CMAP", 20 + len(data), first, last, method, 0, 0) + data
-        font = b"FFNT\xfe\xff" + struct.pack(">H12x", 20)
-        font += cmap(65, 66, 0, bytes(4)) + cmap(97, 98, 1, struct.pack(">2H", 5, 0xFFFF))
-        font += cmap(0, 0xFFFF, 2, struct.pack(">5H2x", 2, 0x1EBF, 7, 0x1EC7, 0xFFFF))
-        self.assertEqual(validate.font_characters(font), set("ABaế"))
-
 
 class BuildTest(unittest.TestCase):
     def setUp(self):

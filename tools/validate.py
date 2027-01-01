@@ -25,6 +25,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+import bffnt
 from extract import ROOT, TOKEN, FormatError, encode_text, sarc_files, yaz0_decompress
 
 HEADERS = {
@@ -70,30 +71,6 @@ def plain(text):
     return TOKEN.sub("", text)
 
 
-def font_characters(bffnt):
-    """Return the characters that a big-endian BFFNT font maps to a glyph."""
-    if bffnt[:6] != b"FFNT\xfe\xff":
-        raise FormatError("not a big-endian BFFNT font")
-    found = set()
-    pos = struct.unpack_from(">H", bffnt, 6)[0]
-    while pos < len(bffnt):
-        magic, size = struct.unpack_from(">4sI", bffnt, pos)
-        if magic == b"CMAP":
-            first, last, method = struct.unpack_from(">3H", bffnt, pos + 8)
-            data = pos + 20
-            if method == 0:
-                found.update(range(first, last + 1))
-            elif method == 1:
-                glyphs = struct.unpack_from(f">{last - first + 1}H", bffnt, data)
-                found.update(first + i for i, glyph in enumerate(glyphs) if glyph != 0xFFFF)
-            else:
-                count = struct.unpack_from(">H", bffnt, data)[0]
-                pairs = struct.iter_unpack(">2H", bffnt[data + 2:data + 2 + 4 * count])
-                found.update(code for code, glyph in pairs if glyph != 0xFFFF)
-        pos += size
-    return {chr(code) for code in found}
-
-
 def dialogue_font_characters():
     """Return the characters of the dialogue font, or None if no font is available."""
     member = "CKingMsg_bffnt.szs"
@@ -104,7 +81,7 @@ def dialogue_font_characters():
         data = sarc_files(pack.read_bytes())[member]
     else:
         return None
-    return font_characters(sarc_files(yaz0_decompress(data))["CKingMsg.bffnt"])
+    return set(bffnt.characters(sarc_files(yaz0_decompress(data))["CKingMsg.bffnt"]))
 
 
 def check_message(source, text, where, errors, warnings):

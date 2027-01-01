@@ -184,8 +184,8 @@ Tests cannot judge appearance, tone or behavior in the game. The user's approval
 ## Further Notes
 
 - Nothing has been tested in the game yet. The line width of about 870 units is a working value.
-- The greatest technical risk is the texture layout of the font sheets. It has not been decoded here, so font reading
-  and writing comes first.
+- The greatest technical risk was the texture layout of the font sheets, so font reading and writing comes first.
+  Ticket 02 decoded it.
 - Reusing kanji cells removes those characters from the dialogue font. The name entry screen reads its allowed
   characters from that font, so the test build must also check name entry.
 - A message can hold both a character's line and the player's choices. The validator knows one speaker and one

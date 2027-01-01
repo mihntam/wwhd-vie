@@ -82,8 +82,9 @@ introduce themselves. That was a sample, not a check of every line. Its limits:
 
 ## Fonts
 
-All are big-endian BFFNT. Free cells are those after the last glyph; the images were not decoded to confirm
-that they are blank. Formats are inferred from the format number and the sheet size.
+All are big-endian BFFNT. Free cells are those after the last glyph. `CKingMsg`, `CKingMain` and `CKingMainL` were
+decoded: their free cells are blank. For the other fonts that is not checked, and the format is inferred from
+the format number and the sheet size.
 
 | Font | Cell | Sheets | Format | Cells | Free | Kanji | Kana |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -106,6 +107,24 @@ Of the 134 accented Vietnamese letters:
 The message window layouts use `CKingMsg`, the item menu uses `CKingMsg` and `CKingMain`, and only 5 layouts
 (pause, game over, boat race) use `CKingMainL`. `CKingZelda`, `CKingRuby` and `CKingPic` have no Latin
 letters at all, so they need no Vietnamese ones.
+
+### Sheet layout
+
+Confirmed on the three Latin fonts by decoding them into complete, readable images. `tools/build_font.py` also
+puts every block back and gets the original bytes. That shows that no block is lost; only the readable images
+show that the layout is right.
+
+- A BC4 block is 8 bytes for 4x4 pixels. Blocks are in the Wii U's 2D tiling with 2 pipes and 4 banks. The
+  sheets are slices of one array texture: sheet N uses the bank number XOR N.
+- Sheets are stored upside down. In the upright image, glyph 0 is at the top left, and glyphs run row by row.
+  Each cell has a 1 pixel gap on its left and above it.
+- BC4 loses precision: a block holds at most 8 gray levels. `tools/bffnt.py` copies blocks without changed
+  pixels and encodes only the others. Cells can share a block; there the pixels of the other cell stay exact,
+  and the drawn glyph takes the loss.
+- A glyph is white (255) with a gray outline (about 128) on 0.
+- The width table gives left bearing, glyph width and advance. The glyph width is the right edge of the drawn
+  pixels for most glyphs. Glyphs start at the left edge of their cell.
+- Free cells have no entry in the width table.
 
 ### Room for the Vietnamese letters
 
