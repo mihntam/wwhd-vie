@@ -124,7 +124,7 @@ A layout message id names its text pane, if needed with the parts that hold it (
 suffix. `tools/bflyt.py` reads the font of each pane. 12 archives have no layout in this pack, so their font is unknown:
 `E3ThankYou`, `E3Title`, `EndingEnd`, `Opening`, `SaveData`, `SelectController`, `StaffRoll`, `StartSequeneBG`, `Title`,
 `dummyMiiverse`, `rubyString` and `unitString`. 5 messages of `MenuMiiverseContent` use `CafeStd`, which is not in
-the pack either.
+the pack either; 59 more match no pane there and may use it too.
 
 ### Sheet layout
 

@@ -18,7 +18,7 @@ SOURCE = {"1": "Hi <c:0:3:0001>Link<c:0:3:ffff>", "2": "Take the sword.", "3": "
 
 
 class ValidateTest(unittest.TestCase):
-    def check(self, texts, characters="", pronouns="", glossary="", fonts=None, layouts=None, archive="message_msbt"):
+    def check(self, texts, characters="1,Sign,-,s,high,\n2,Sign,-,s,high,\n", pronouns="", glossary="", fonts=None, layouts=None, archive="message_msbt"):
         with tempfile.TemporaryDirectory() as folder:
             data = Path(folder)
             rows = {"characters.csv": characters, "pronouns.csv": pronouns, "glossary.csv": glossary}
@@ -63,22 +63,25 @@ class ValidateTest(unittest.TestCase):
         self.assert_error("forbidden word 'gươm'", {"2": "Cầm kiếm, gươm."}, row, glossary="sword,,kiếm,gươm,approved,\n")
 
     def test_unknown_speaker_or_listener(self):
-        for speaker, listener in (("UNCLEAR", "-"), ("", "-"), ("A", ""), ("A", "UNCLEAR")):
-            self.assert_error("UNCLEAR or empty", {"2": "Cầm kiếm."}, f"2,{speaker},{listener},s,low,\n")
+        for speaker, listener in (("UNCLEAR", "-"), ("", "-"), ("?", "-"), ("unknown", "-"), (" ", "-"), ("A", ""), ("A", "UNCLEAR")):
+            self.assert_error("UNCLEAR or unknown", {"2": "Cầm kiếm."}, f"2,{speaker},{listener},s,low,\n")
+        self.assert_error("1 messages have no row", {"2": "Cầm kiếm."}, "")
 
     def test_menu_font_letters(self):
         fonts = {"CKingMsg": set("aế"), "CKingMainL": set("a")}
 
         def warnings(panes, archive="Pause_00_msbt"):
             return self.check({"2": "aế"}, fonts=fonts, layouts={"Pause_00_msbt": panes}, archive=archive)[1]
+        unknown = "font unknown or not in the pack, letters of 1 messages not fully checked"
         missing = ["Pause_00_msbt: letters missing from the font CKingMainL: ế"]
         self.assertEqual(warnings({"2": "CKingMainL", "3": "CKingMsg"}), missing)
         self.assertEqual(warnings({"2": "CKingMsg", "3": "CKingMainL"}), [])
         # No pane fits the id: every font of the layout counts.
         self.assertEqual(warnings({"3": "CKingMsg", "4": "CKingMainL"}), missing)
         self.assertEqual(warnings({}, "Title_00_msbt"),
-                         ["Title_00_msbt: font unknown, letters of 1 messages not checked"])
-        self.assertEqual(warnings({"2": "CafeStd"}), ["Pause_00_msbt: font unknown, letters of 1 messages not checked"])
+                         ["Title_00_msbt: " + unknown])
+        self.assertEqual(warnings({"2": "CafeStd"}), ["Pause_00_msbt: " + unknown])
+        self.assertEqual(warnings({"3": "CafeStd", "4": "CKingMsg"}), ["Pause_00_msbt: " + unknown])
 
     def test_message_fonts(self):
         panes = {"T_Msg_00": "A", "T_Msg_00_01": "B"}

@@ -37,6 +37,7 @@ HEADERS = {
 }
 DIALOGUE = re.compile(r"message\d?_msbt")
 BOX_LINES = 4
+UNKNOWN = {"", "?", "unclear", "unknown"}
 
 
 def read_csv(path, errors):
@@ -118,8 +119,8 @@ def check_message(source, text, where, errors, warnings):
 
 
 def check_pronouns(text, row, pronouns, where, errors):
-    if {"UNCLEAR", ""} & {row["speaker"], row["listener"]}:
-        errors.append(f"{where}: speaker or listener is UNCLEAR or empty")
+    if UNKNOWN & {row["speaker"].strip().casefold(), row["listener"].strip().casefold()}:
+        errors.append(f"{where}: speaker or listener is UNCLEAR or unknown")
         return
     if row["listener"] == "-":
         return
@@ -194,9 +195,9 @@ def check(data_dir, fonts=None, layouts=None):
             check_glossary(source, text, tables["glossary.csv"], where, errors, warnings)
             if fonts:
                 used = {"CKingMsg"} if dialogue else message_fonts(message_id, (layouts or {}).get(path.stem, {}))
-                used &= fonts.keys()  # CafeStd, a font of the console, is not in the pack
-                no_font += not used
-                for font in used:
+                # CafeStd, a font of the console, is not in the pack.
+                no_font += not used or not used <= fonts.keys()
+                for font in used & fonts.keys():
                     missing_letters[font] |= set(plain(text)) - fonts[font] - {"\n"}
             if not dialogue:
                 continue
@@ -208,12 +209,12 @@ def check(data_dir, fonts=None, layouts=None):
             if text.count("\n") + 1 > boxes * BOX_LINES:
                 warnings.append(f"{where}: more lines than the source's {boxes} text box(es)")
         if missing_rows:
-            warnings.append(f"{path.stem}: {missing_rows} messages have no row in characters.csv")
+            errors.append(f"{path.stem}: {missing_rows} messages have no row in characters.csv")
         for font, letters in sorted(missing_letters.items()):
             if letters:
                 warnings.append(f"{path.stem}: letters missing from the font {font}: {''.join(sorted(letters))}")
         if no_font:
-            warnings.append(f"{path.stem}: font unknown, letters of {no_font} messages not checked")
+            warnings.append(f"{path.stem}: font unknown or not in the pack, letters of {no_font} messages not fully checked")
         translations[path.stem] = texts
     return translations, errors, warnings
 
