@@ -5,11 +5,10 @@ then the gray outline is drawn around the result, so that a letter and its marks
 
 Each font in fonts/offsets.json has:
   "outline"  width of the gray outline in pixels
-  "marks"    {name: {"from": character, "box": [left, top, right, bottom], "turn": true, "size": [width, height],
-             "bold": 0..1}}
+  "marks"    {name: {"from": character, "box": [left, top, right, bottom], "turn": true, "size": [width, height]}}
                a mark is a glyph or a part of one; the optional box cuts it out (right and bottom excluded),
-               "turn" turns it a quarter to the left, so that "(" becomes a breve, the optional size scales
-               it, and "bold" makes its strokes up to 1 pixel wider on each side, because scaling makes them thin
+               "turn" turns it a quarter to the left, so that "(" becomes a breve, and the optional size
+               scales it
   "letters"  {letter: {"base": character, "marks": [[mark, x, y], ...], "advance": n, "squeeze": n, "cut": n}}
                x and y are the left and top of the mark's white part in the cell of the base. The base can be
                a letter from this list. "advance" adds space after the letter, and "squeeze" makes the base
@@ -99,9 +98,6 @@ class Composer:
             shape = {(y, -x): v for (x, y), v in shape.items()}
         if "size" in mark:
             shape = scaled(shape, *mark["size"])
-        if "bold" in mark:
-            wider = {at: value * mark["bold"] for at, value in shape.items()}
-            shape = merged(shape, *(moved(wider, dx, dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
         left, top = corner(shape)
         return moved(shape, -left, -top)
 

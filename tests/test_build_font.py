@@ -131,11 +131,6 @@ class BuildFontTest(unittest.TestCase):
         rows = build(font.to_bytes(), recipe)[0].glyph(34)
         self.assertEqual([row.count(255) for row in rows[3:9]], [2, 2, 2, 2, 6, 6])
 
-    def test_bold_mark_is_wider(self):
-        recipe = {**RECIPE, "marks": {"dot": {"from": "B", "bold": 1}}}
-        plain, bold = (build(font_data(), r)[0].glyph(34) for r in (RECIPE, recipe))
-        self.assertEqual([sum(row.count(255) for row in rows[:6]) for rows in (plain, bold)], [4, 12])
-
     def test_layout_text(self):
         text = "日本\0".encode("utf-16-be")
         names = b"CKingMsg.bffnt\0CKingMain.bffnt\0\0"

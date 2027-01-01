@@ -86,7 +86,7 @@ Work in three stages.
 - Modify the game's own bitmap fonts. Original Latin glyphs stay unchanged, and no TTF replaces them.
 - Compose letters from each font's glyphs and marks. The dialogue font has a separate acute. The two menu
   fonts do not, so take it from a letter such as É. The hook above, the breve and
-  the horn come from `?`, `(` and the comma of the same font.
+  the horn come from `²` and `O` in the dialogue font, and from `?`, `(` and the comma in the menu fonts.
 - The dialogue font and the main menu font get all missing letters. Use free cells first, then kanji and kana
   cells that no message uses.
 - The large menu font appears in 5 layouts with a few short strings. It gets only the letters those strings

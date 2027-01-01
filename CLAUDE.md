@@ -177,8 +177,9 @@ because it needs both. The measurements are in `docs/pack-findings.md`.
 - Compose Vietnamese letters from the game's own glyphs plus diacritics.
 - Reuse marks already in each font: grave, circumflex, tilde, period, hyphen, and acute in `CKingMsg`.
   `CKingMain` and `CKingMainL` have no separate acute: take it from a letter such as É.
-- Take the missing marks from glyphs of the same font, so that they keep its style: the hook above from `?`
-  without its dot, the breve from `(` turned on its side, the horn from the comma. Do not draw them freehand.
+- Take the missing marks from glyphs of the same font, so that they keep its style: in `CKingMsg` the
+  hook above from `²`, the breve and horn from parts of `O`; in the menu fonts the hook from `?` without its dot,
+  the breve from `(` turned on its side, the horn from the comma. Do not draw them freehand.
 - Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
 - For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
   a slightly shorter base letter.
