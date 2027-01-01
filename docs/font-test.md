@@ -16,6 +16,9 @@ Tạo mod: `python3 tools/build_font.py --write`, rồi `python3 tools/build_tes
 
 ## Xem và chụp
 
+Ở cảnh Aryll, "câu 1" là câu tiếng Việt đầu tiên. Trước đó cô bé gọi bằng một hai câu tiếng Anh, và giữa chừng cũng có
+thể xen câu tiếng Anh.
+
 Mỗi dòng chụp một ảnh. Lỗi thì chụp thêm ảnh phóng to.
 
 | | Chỗ xem | Chữ hiện ra | Cần để ý |
@@ -46,7 +49,7 @@ Rupee nào...". Không cần chờ phần này.
 
 | A | B | C | D | E | F | G | H | Dòng quá dài |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 816 | 828 | 840 | 854 | 862 | 873 | 890 | 902 | 1385 |
+| 804 | 816 | 828 | 842 | 851 | 862 | 879 | 891 | 1385 |
 
 ## Gửi lại
 

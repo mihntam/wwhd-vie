@@ -23,7 +23,8 @@ from build_mod import build_pack, built_fonts, read_pack, write_package
 from extract import ROOT, FormatError, msbt_files, parse_msbt, sarc_files, yaz0_decompress
 from validate import check_message, plain
 
-# The font that the layout of each archive uses. All others use CKingMsg.
+# The font that the layout of each archive uses. All others use CKingMsg. For Title_00 that is a guess, because its
+# layout is not in the pack; both smaller fonts have its letters.
 MAIN_FONTS = {"PlaceName_00_msbt": "CKingMain", "MenuBtns_00_msbt": "CKingMain", "Pause_00_msbt": "CKingMainL",
               "GameOver_00_msbt": "CKingMainL", "BoatRaceStart_00_msbt": "CKingMainL",
               "BoatRaceResult_00_msbt": "CKingMainL", "BoatRaceFailed_00_msbt": "CKingMainL"}
