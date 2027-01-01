@@ -6,7 +6,8 @@ Measured on `original/permanent_2d_UsEnglish.pack` on 2027-01-01. This file hold
 - 221 members, 68 of them message archives with one MSBT each, 5040 messages in all.
 - Every MSBT rebuilds byte for byte from the JSON of `tools/extract.py`.
 - A pack rebuilt by `tools/build_mod.py` without translations equals the original byte for byte.
-- No build has been tested in the game yet.
+- The font test mod was tested in the game on 2027-01-01, with ZeldaWWHDRecomp v0.6.3. No build with a translation has
+  been tested yet.
 
 ## Message ids
 
@@ -23,8 +24,8 @@ one is empty. Layout archives reuse ids such as `T_Btn_00`.
 ## Text boxes
 
 The dialogue style has 4 lines and a width of 700. In 1280 of 1328 cases, text after a blank line starts at
-a multiple of 4 lines: blank lines fill up a box so that the next sentence starts a new one. How the game
-wraps long lines is unverified.
+a multiple of 4 lines: blank lines fill up a box so that the next sentence starts a new one. See
+"Long lines in the game" for what happens to a line that is too long.
 
 Line width, as the sum of the `CKingMsg` character widths in the main message window (style 298), without
 messages that change the text size and without counting icons or values that the game fills in:
@@ -34,7 +35,18 @@ messages that change the text size and without counting icons or values that the
 | English | 872 | 812 |
 | PT-BR 1.0.9 | 889 | 858 |
 
-So about 870 is a working limit. These units are not those of the style's width of 700. Test it in the game.
+Use 862 as the limit, the widest line seen to fit in the game (see below). The message layout agrees: its pane is 700 wide and draws `CKingMsg` at 0.8 of
+its size, which is 875 of these units.
+
+### Long lines in the game
+
+Seen in the game with the font test mod, main message window:
+
+- A line of 862 units fits. A line of 879 wraps, so the limit lies between them, as the 875 of the layout says.
+  Widths from 863 to 878 are not tested.
+- The game wraps a line at the character that no longer fits, also inside a word: "thuyền" became "thuy" and "ền".
+  So the export must break the lines itself.
+- The extra line counts for the box: a fourth line that no longer fits moves to the next box.
 
 ### How the PT-BR translation handles line breaks
 
@@ -153,8 +165,8 @@ The approach is in `CLAUDE.md`. "Unused" means that no message in the pack conta
 - `CKingMainL` shows only 5 texts: the pause title, game over, and the start, perfect result and failure of the
   boat race. Their proposed Vietnamese needs 14 new letters, and ợ is built on ơ, so 15 of its 17 free cells are
   used. By calculation "BẮT ĐẦU!" is 526 wide and its pane 500; how the game shows that is not tested.
-  The game over and boat race failure layouts also have panes for one character (`T_Char_*`), so the game may animate
-  those texts letter by letter; what it does with a text of another length is unknown. The other texts of those layouts use another font.
+  The game over and boat race failure layouts also have panes for one character (`T_Char_*`). In the game, "KẾT THÚC"
+  shows whole and is animated letter by letter; the boat race texts are not tested. The other texts of those layouts use another font.
 - Writing the width and character tables of the three Latin fonts anew gives the original bytes.
 - In `CKingMsg`, the white part of a letter can use rows 3 to 46 of the 50 rows. Capitals start at row 11, and lower case
   without ascenders at row 19. So a capital has room for one mark above it: two marks stand side by side, with

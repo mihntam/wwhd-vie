@@ -1,7 +1,7 @@
 # Packaging and installing the mod
 
-Based on `reference/mod-manager.md` and `reference/language-packs.md`. Nothing here has been
-tested in the game yet.
+Based on `reference/mod-manager.md` and `reference/language-packs.md`. The font test mod was
+installed and run in the game; no build with a translation has been tested yet.
 
 ## Package layout
 

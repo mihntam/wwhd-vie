@@ -23,7 +23,10 @@ Trạng thái: bản nháp, chờ duyệt. Chưa có câu mẫu nào được du
 ## Tên riêng và thuật ngữ
 
 - Luôn tra `data/glossary.csv`. Gặp thuật ngữ mới thì báo cho lead; chỉ lead thêm dòng với trạng thái `proposed` để chờ duyệt.
-- Giữ nguyên tên nhân vật và địa danh. Dịch vật phẩm, danh hiệu và tên có nghĩa rõ ràng. Mỗi tên vẫn là một dòng thuật ngữ cần duyệt.
+- Giữ tiếng Anh cho tên nhân vật, địa danh và vật phẩm, kể cả trong lời thoại: "Telescope", không phải "ống nhòm".
+- Giữ tiếng Anh cho nút và nhãn menu: Items, Back, Select, Save, Options. Câu hỏi, hướng dẫn trong menu và mô tả vật phẩm thì dịch.
+- Các chữ đã duyệt ở ticket 04, như "Tạm dừng" và "KẾT THÚC", vẫn là tiếng Việt.
+- Danh hiệu như "Hero of Time" được quyết định từng cái. Mỗi tên và danh hiệu vẫn là một dòng thuật ngữ cần duyệt.
 
 ## Chính tả và trình bày
 
@@ -38,7 +41,7 @@ Trạng thái: bản nháp, chờ duyệt. Chưa có câu mẫu nào được du
 - Được đổi vị trí mã trong câu khi trật tự từ tiếng Việt yêu cầu, nhưng giữ thứ tự các cặp mở và đóng.
 - Mỗi khung thoại có 4 dòng. Bản gốc chèn dòng trống cho đủ 4 dòng để lật sang khung mới. Bản dịch được có số dòng khác bản gốc và được thêm khung khi câu quá dài, nhưng mỗi khung mới phải bắt đầu ở bội số của 4 dòng.
 - Lựa chọn, biển báo, thư và menu giữ cách xuống dòng của bản gốc.
-- Độ rộng dòng: chưa đo trong game.
+- Độ rộng dòng: đã đo trong game, 862 đơn vị còn vừa, 879 bị xuống dòng giữa chữ. Xem `docs/pack-findings.md`.
 
 ## Câu mẫu đã duyệt
 

@@ -27,6 +27,7 @@ from extract import (ROOT, FormatError, build_msbt, msbt_files, parse_msbt, sarc
                      yaz0_decompress)
 
 PACK_NAME = "permanent_2d_UsEnglish.pack"
+INNER_PATH = f"content/Common/Pack/{PACK_NAME}"
 PACK_SHA256 = "fa48e23be34d6c7141a5ebee951afc4bb722ce1e2ecdf515562d4ba0d2a05a7f"
 
 
@@ -106,31 +107,43 @@ def verify_pack(before, after, translations, fonts):
             raise FormatError(f"{name}: does not read back as written")
 
 
-def main():
+def read_pack():
     pack_path = ROOT / "original" / PACK_NAME
     if not pack_path.is_file():
         sys.exit(f"Pack not found: {pack_path}")
     pack = pack_path.read_bytes()
     if hashlib.sha256(pack).hexdigest() != PACK_SHA256:
         sys.exit("The original pack does not have the recorded SHA-256")
+    return pack
+
+
+def built_fonts():
+    return {path.name: path.read_bytes() for path in sorted((ROOT / "dist/fonts").glob("*.szs"))}
+
+
+def write_package(output, manifest, built):
+    output.parent.mkdir(exist_ok=True)
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("manifest.json", manifest)
+        archive.writestr(INNER_PATH, built)
+
+
+def main():
+    pack = read_pack()
     translations, errors, warnings = validate.check(ROOT / "data", validate.dialogue_font_characters())
     if errors:
         sys.exit("\n".join(errors + [f"{len(errors)} errors; nothing was built"]))
 
-    fonts = {path.name: path.read_bytes() for path in sorted((ROOT / "dist/fonts").glob("*.szs"))}
+    fonts = built_fonts()
     built = build_pack(pack, translations, fonts)
 
     mod = ROOT / "mod/wind-waker-vi"
     manifest = (mod / "manifest.json").read_bytes()
     version = json.loads(manifest)["version"]
-    inner_path = f"content/Common/Pack/{PACK_NAME}"
-    (mod / inner_path).parent.mkdir(parents=True, exist_ok=True)
-    (mod / inner_path).write_bytes(built)
+    (mod / INNER_PATH).parent.mkdir(parents=True, exist_ok=True)
+    (mod / INNER_PATH).write_bytes(built)
     output = ROOT / "dist/wind-waker-vi.wwhdmod"
-    output.parent.mkdir(exist_ok=True)
-    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("manifest.json", manifest)
-        archive.writestr(inner_path, built)
+    write_package(output, manifest, built)
     count = sum(map(len, translations.values()))
     print(f"{output.relative_to(ROOT)}: version {version}, {count} translated messages, {len(fonts)} fonts, "
           f"{len(warnings)} warnings from validate.py")

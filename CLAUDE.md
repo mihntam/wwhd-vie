@@ -8,8 +8,13 @@ Reply to the user in Vietnamese. Write code, file names, comments and docs in En
 
 ## Environment
 
-- This project lives in WSL. The game is not installed here. Do not search for it, ask for its path
-  or try to run it.
+- This project lives in WSL. The game runs on Windows, not here. Do not search for it, ask for its path or run it,
+  except to test a build as the next rule allows.
+- To test a build, the lead may start and restart the game from WSL through PowerShell, with
+  `& '.\Wind Waker HD.exe' --editor -- --mcp` in the game folder that the user gave. It may then work the game through
+  its MCP server `wwhd-editor`: press buttons, touch, warp and take screenshots. Use an empty Quest Log, never the
+  user's own save. The user installs the builds.
+- The MCP token is a secret: never print it, write it to a file of this project or commit it.
 - Only game input: `original/permanent_2d_UsEnglish.pack`, copied in by hand.
 - Only output: `dist/wind-waker-vi.wwhdmod`, installed by the user on the game machine.
 - Python 3 standard library only, unless the user approves a dependency. Exception: the translation
@@ -89,6 +94,8 @@ together with the layout texts, final pass. The groundwork runs while the user t
 4. `python3 tools/build_font.py` adds the letters of `fonts/offsets.json` to the fonts, checks the result and
    renders previews to `dist/preview/`. With `--write` it also writes `dist/fonts/`, which the next step puts
    into the mod: use it only after the user approved the previews.
+   `python3 tools/build_test_mod.py` puts these fonts and the texts of `fonts/test-text.json` into a separate mod for
+   the font test in the game (`docs/font-test.md`). Those texts are no translation.
 5. `python3 tools/build_mod.py` validates and writes `dist/wind-waker-vi.wwhdmod`. Untranslated
    messages stay in English.
 6. The user installs the build (`docs/mod-setup.md`) and tests it (`docs/testing.md`).
@@ -127,8 +134,11 @@ the pack: fonts, speaker ids and text boxes.
   its second copy is empty. Keep one row for it.
 - Tone: a warm fairy tale, with pronouns that follow age and relationship. "Ta - ngươi" is for gods, Ganon and
   other majestic characters. "Mày - tao" needs separate approval.
-- Names of characters and places stay as they are. Items, titles and names with a clear meaning are
-  translated. Each one is still a glossary row that the user approves.
+- Names stay in English everywhere, also inside dialogue: characters, places and items, such as Telescope. So do
+  menu buttons and labels, such as Items, Back, Select, Save and Options. Translate the rest: dialogue, letters, signs,
+  item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
+  and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
+  Each name and title is still a glossary row that the user approves.
 - Only the user approves entries. New rows in `data/pronouns.csv` and `data/glossary.csv` start as
   `proposed`.
 - A batch has 20-40 messages and never cuts a scene. A scene of more than 40 messages is its own batch, or
@@ -182,7 +192,7 @@ because it needs both. The measurements are in `docs/pack-findings.md`.
   the breve from `(` turned on its side, the horn from the comma. Do not draw them freehand.
 - Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
 - For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
-  a slightly shorter base letter.
+  a slightly shorter base letter. A tilde never stands beside another mark: center it on top.
 - Reuse kanji/kana cells only after checking that no message in the pack uses them.
 - For CKingMainL, add only the letters its texts need. Ask before adding a sheet.
 - Before building, render a PNG per font next to the original a-z and A-Z, and wait for the user's

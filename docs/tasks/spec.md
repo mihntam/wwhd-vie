@@ -31,7 +31,7 @@ Work in three stages.
 ### Player
 
 1. As a player, I want every accented Vietnamese letter to show in dialogue, so that I can read the text.
-2. As a player, I want the same letters in menus and item names, so that the whole game is readable.
+2. As a player, I want the same letters in menu texts and item descriptions, so that the whole game is readable.
 3. As a player, I want the pause, game over and boat race texts in Vietnamese, so that no screen is left out.
 4. As a player, I want new letters to match the game's own style and weight, so that they look original.
 5. As a player, I want English letters, digits and button icons to stay as they were, so that nothing regresses.
@@ -109,8 +109,11 @@ Work in three stages.
   keeps its current columns: among the dialogue archives only `07444` repeats, and its second copy is empty.
 - Tone: a warm fairy tale, with pronouns that follow age and relationship. "Ta - ngươi" is for gods, Ganon and
   other majestic characters. "Mày - tao" needs separate approval.
-- Names of characters and places stay as they are. Items, titles and names with a clear meaning are translated.
-  Each one is still a glossary row that the user approves.
+- Names stay in English everywhere, also inside dialogue: characters, places and items, such as Telescope. So do
+  menu buttons and labels, such as Items, Back, Select, Save and Options. Translate the rest: dialogue, letters, signs,
+  item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
+  and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
+  Each name and title is still a glossary row that the user approves.
 
 ### Workflow tool
 
@@ -185,11 +188,13 @@ Tests cannot judge appearance, tone or behavior in the game. The user's approval
 
 ## Further Notes
 
-- Nothing has been tested in the game yet. The line width of about 870 units is a working value.
+- The fonts and the line width were tested in the game with the font test mod; see `docs/pack-findings.md`. No
+  translated text has been tested yet.
 - The greatest technical risk was the texture layout of the font sheets, so font reading and writing comes first.
   Ticket 02 decoded it.
 - Reusing kanji cells removes those characters from the dialogue font. The name entry screen reads its allowed
-  characters from that font, so the test build must also check name entry.
+  characters from that font, so the test build must also check name entry. The recomp's name
+  keyboard takes them from the original pack instead, so a name cannot hold letters such as ư. The user accepted that.
 - A message can hold both a character's line and the player's choices. The validator knows one speaker and one
   listener per message, so the 224 messages with choices need care in review.
 - The translation takes many sessions. Progress must be readable from files alone.

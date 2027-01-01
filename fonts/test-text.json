@@ -1,0 +1,47 @@
+{
+  "message_msbt": {
+    "03024": "à á ả ã ạ ă ằ ắ ẳ ẵ ặ â ầ ấ ẩ ẫ ậ\nè é ẻ ẽ ẹ ê ề ế ể ễ ệ ì í ỉ ĩ ị\nò ó ỏ õ ọ ô ồ ố ổ ỗ ộ ơ ờ ớ ở ỡ ợ\nù ú ủ ũ ụ ư ừ ứ ử ữ ự ỳ ý ỷ ỹ ỵ đ",
+    "03025": "À Á Ả Ã Ạ Ă Ằ Ắ Ẳ Ẵ Ặ Â Ầ Ấ Ẩ Ẫ Ậ\nÈ É Ẻ Ẽ Ẹ Ê Ề Ế Ể Ễ Ệ Ì Í Ỉ Ĩ Ị\nÒ Ó Ỏ Õ Ọ Ô Ồ Ố Ổ Ỗ Ộ Ơ Ờ Ớ Ở Ỡ Ợ\nÙ Ú Ủ Ũ Ụ Ư Ừ Ứ Ử Ữ Ự Ỳ Ý Ỷ Ỹ Ỵ Đ",
+    "03026": "gyqpj gyqpj gyqpj gyqpj gyqpj gyqpj\nẤ Ồ Ễ Ỗ Ẫ Ẵ Ẳ Ế Ố Ổ Ử Ữ Ở Ỡ Ỷ Ỹ\ngyqpj Ạ Ậ Ặ Ẹ Ệ Ị Ọ Ộ Ợ Ụ Ự Ỵ gyqpj\nấ ồ ễ ỗ ẫ ẵ ẳ ế ố ổ ử ữ ở ỡ ỷ ỹ",
+    "03027": "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789 .,:;!?'\"()-+/%&\nNgày xửa ngày xưa, LỄ HỘI ĐẢO GIÓ",
+    "03028": "A Chiếc thuyền đỏ đưa cậu ra khơi, gió lớn|\nB Chiếc thuyền đỏ đưa cậu ra khơi, gió lớn.|\nC Chiếc thuyền đỏ đưa cậu ra khơi, gió lớn..|\nD Chiếc thuyền đỏ đưa cậu ra khơi, gió lớn...|",
+    "03029": "E Chiếc thuyền đỏ đưa cậu ra khơi, gió mạnh.|\nF Chiếc thuyền đỏ đưa cậu ra khơi, gió mạnh..|\nG Chiếc thuyền đỏ đưa cậu ra khơi, gió mạnh...|\nH Chiếc thuyền đỏ đưa cậu ra khơi, gió mạnh....|",
+    "03030": "<c:0:3:0001>Chữ màu: ngửi, bưởi, những<c:0:3:ffff><c:0:3:0000>, THƯỞNG\nchữ thường trở lại.<c:0:3:ffff>",
+    "03031": "Dòng này quá dài: gió thổi, sóng vỗ, chiếc thuyền đỏ đưa cậu đi tìm em gái.\nDòng hai.",
+    "03033": "à á ả ã ạ ă ằ ắ ẳ ẵ ặ â ầ ấ ẩ ẫ ậ\nè é ẻ ẽ ẹ ê ề ế ể ễ ệ ì í ỉ ĩ ị\nò ó ỏ õ ọ ô ồ ố ổ ỗ ộ ơ ờ ớ ở ỡ ợ\nù ú ủ ũ ụ ư ừ ứ ử ữ ự ỳ ý ỷ ỹ ỵ đ\nÀ Á Ả Ã Ạ Ă Ằ Ắ Ẳ Ẵ Ặ Â Ầ Ấ Ẩ Ẫ Ậ\nÈ É Ẻ Ẽ Ẹ Ê Ề Ế Ể Ễ Ệ Ì Í Ỉ Ĩ Ị\nÒ Ó Ỏ Õ Ọ Ô Ồ Ố Ổ Ỗ Ộ Ơ Ờ Ớ Ở Ỡ Ợ\nÙ Ú Ủ Ũ Ụ Ư Ừ Ứ Ử Ữ Ự Ỳ Ý Ỷ Ỹ Ỵ Đ\n<c:0:3:0001>Chữ màu: ẵ ễ ỗ ữ<c:0:3:ffff><c:0:3:0000> và chữ thường\nHết phần thử.<c:0:3:ffff>"
+  },
+  "PlaceName_00_msbt": {
+    "T_PlaceName_00_01": "<u:e0a0> Đảo Ễ Ỗ Ẫ Ẵ Ẳ Ử Ợ ữ ợ ẳ ỹ <u:e0a1>"
+  },
+  "MenuBtns_00_msbt": {
+    "L_BtnMenu_00-T_Btn_00": "ĐỒ VẬT",
+    "L_BtnMenu_01-T_Btn_00": "BẢN ĐỒ",
+    "L_BtnMenu_02-T_Btn_00": "BÌNH THƯ"
+  },
+  "KeyboardTextArea_00_msbt": {
+    "T_Question_00_01": "Nhập tên của bạn."
+  },
+  "Title_00_msbt": {
+    "T_Press_00": "<u:e0a0> Nhấn nút bất kỳ <u:e0a1>"
+  },
+  "SequenceWindow_00_msbt": {
+    "T_Msg_00_SAVE": "Bạn có muốn lưu không?",
+    "T_Msg_00_SAVE_No": "Hủy",
+    "T_Msg_00_SAVE_Yes": "Lưu"
+  },
+  "Pause_00_msbt": {
+    "T_Pause_00": "Tạm dừng"
+  },
+  "GameOver_00_msbt": {
+    "L_GameOver_00-T_Text_00": "KẾT THÚC"
+  },
+  "BoatRaceStart_00_msbt": {
+    "T_Go_00": "BẮT ĐẦU!"
+  },
+  "BoatRaceResult_00_msbt": {
+    "T_Perfect_00": "Hoàn hảo!"
+  },
+  "BoatRaceFailed_00_msbt": {
+    "L_Failed_00-T_Text_00": "Không được Rupee nào..."
+  }
+}

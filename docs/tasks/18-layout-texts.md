@@ -1,9 +1,10 @@
-# 18: Translate menus and labels
+# 18: Translate menu texts
 
 Spec: [spec.md](spec.md)
 
-**What to build:** The 678 non-empty messages outside the dialogue archives are in Vietnamese. This can run
-alongside the waves, within the limit of 4 agents.
+**What to build:** The 678 non-empty messages outside the dialogue archives are settled: sentences are in Vietnamese,
+buttons, labels and names stay in English as the naming rule of the spec says. This can run alongside the waves, within the
+limit of 4 agents.
 
 **Blocked by:**
 
@@ -15,5 +16,5 @@ alongside the waves, within the limit of 4 agents.
 - [ ] The line breaks of the source are kept
 - [ ] Terms match the glossary and the dialogue
 - [ ] The short texts approved in ticket 04 are used
-- [ ] Labels much longer than the source are listed for the game test
+- [ ] Texts much longer than the source are listed for the game test
 - [ ] The validator reports no errors

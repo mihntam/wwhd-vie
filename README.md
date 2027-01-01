@@ -14,5 +14,6 @@ This repository contains no game data. You need your own copy of the game.
 
 The font tool adds the Vietnamese letters to the dialogue font and the two menu fonts. See `docs/mod-setup.md` for packaging
 and installation, and `docs/testing.md` for the test checklist.
+`docs/font-test.md` (Vietnamese) describes the mod that only tests the fonts.
 
 Files in `docs/reference/` come from ZeldaWWHDRecomp under MPL-2.0; see `docs/reference/SOURCE.md`.
