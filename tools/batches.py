@@ -1,0 +1,423 @@
+"""Make translation batches from the extracted text, and export the finished ones.
+
+Usage:
+  python3 tools/batches.py make     write the corpus and the batches; refuses to change a batch that was started
+  python3 tools/batches.py status   show the state of every batch
+  python3 tools/batches.py export   write the reviewed batches to data/translation/ and list the parked lines
+
+Inputs:
+  data/source/*.json, data/characters.csv, data/pronouns.csv, data/glossary.csv
+  work/E/<batch>.*.jsonl  from the translator: {"id": "message_msbt:01506", "vi": "..."}; a later file wins. A line that
+                          cannot be decided is {"id": ..., "vi": "UNCLEAR", "reason": "...", "suggestion": "..."}
+  work/R/<batch>.json     from the reviewer: {"verdict": "approved" or "changes", "round": 1, "findings": [...]}
+                          A review counts only while it is newer than the translation.
+
+Outputs:
+  work/corpus.jsonl, work/B/manifest.json, work/B/<batch>.txt  in the format of the game-localization-vi skill
+  data/translation/<archive>.json, work/parked.md
+
+Everything in work/ may hold English text and is git-ignored. Batches d... are dialogue, l... are layout texts.
+
+Text in a batch: in dialogue, soft line breaks are joined, and a blank line starts a new text box. The lines from the
+first choice on keep their breaks. Signs, letters, menus and dialogue with unusual gaps keep all breaks.
+
+shortcut: export writes every paragraph as one long line, until ticket 15 wraps it to the width of the box.
+"""
+
+import json
+import re
+import sys
+from collections import defaultdict
+
+from extract import ROOT
+from validate import BOX_LINES, DIALOGUE, check_message, contains, plain, read_csv
+
+SMALLEST, LARGEST = 20, 40
+CONTEXT = 5
+# The message window and the item window. docs/pack-findings.md has the styles.
+FLOWING_STYLES = (293, 298)
+CHOICE = re.compile(r"<c:1:(?:7|8|9|10):")
+LAYOUT_ROW = {"speaker": "-", "listener": "-", "notes": ""}
+
+
+def is_blank(line):
+    return not plain(line).strip()
+
+
+def flow(text):
+    """Join the soft line breaks of dialogue. Return None if the text must keep its breaks."""
+    lines = text.split("\n")
+    choice = next((i for i, line in enumerate(lines) if CHOICE.search(line)), len(lines))
+    paragraphs = []
+    for i, line in enumerate(lines[:choice]):
+        if is_blank(line):
+            if not paragraphs or i == choice - 1 == len(lines) - 1:
+                return None
+            # A blank line can hold tokens.
+            paragraphs[-1] += line.strip()
+            continue
+        gap = i > 0 and is_blank(lines[i - 1])
+        if gap and i % BOX_LINES:
+            return None
+        full_box = i and i % BOX_LINES == 0 and plain(lines[i - 1]).rstrip().endswith(tuple(".!?…\"”~)"))
+        if not paragraphs or gap or full_box:
+            paragraphs.append(line)
+        else:
+            paragraphs[-1] = f"{paragraphs[-1].rstrip(' ')} {line.lstrip(' ')}"
+    if choice == len(lines):
+        return "\n\n".join(paragraphs)
+    choices = "\n".join(lines[choice:])
+    if not paragraphs:
+        return choices
+    gap = is_blank(lines[choice - 1])
+    if gap and choice % BOX_LINES:
+        return None
+    return "\n\n".join(paragraphs) + ("\n\n" if gap else "\n") + choices
+
+
+def lay_out(text):
+    """Turn the text of a batch into message text: every paragraph starts at a multiple of 4 lines."""
+    lines = []
+    for paragraph in text.split("\n\n"):
+        while len(lines) % BOX_LINES:
+            lines.append("")
+        lines += paragraph.split("\n")
+    return "\n".join(lines)
+
+
+def split_choices(text):
+    """Return (the text before the line with the first choice, the lines from there on)."""
+    found = CHOICE.search(text)
+    start = text.rfind("\n", 0, found.start()) + 1 if found else len(text)
+    return text[:start], text[start:]
+
+
+def reading_order(rows):
+    """Sort the rows of a scene by id, and move those with the tag after:ID behind that message."""
+    behind, result = defaultdict(list), []
+    ids = {row["message_id"] for row in rows}
+    for row in sorted(rows, key=lambda row: row["message_id"]):
+        tag = re.search(r"(?:^|; )after:(\w+)", row["notes"])
+        target = tag.group(1) if tag else None
+        if target and target != "start" and target not in ids:
+            raise ValueError(f"{row['id']}: after:{target} is not in the same scene")
+        behind[target].append(row)
+
+    def place(row):
+        result.append(row)
+        for follower in behind.pop(row["message_id"], []):
+            place(follower)
+    for row in behind.pop("start", []) + behind.pop(None, []):
+        place(row)
+    if len(result) != len(rows):
+        raise ValueError(f"scene {rows[0]['scene']}: after: tags form a circle")
+    return result
+
+
+def group(scenes):
+    """Join neighboring scenes to batches of 20-40 messages. Only a longer scene exceeds that.
+
+    Where the scenes do not allow it, batches are smaller: the plan with the least shortage wins.
+    """
+    sizes = [len(scene) for scene in scenes]
+    best = [(0, 0)]
+    for end in range(1, len(scenes) + 1):
+        options, total = [], 0
+        for start in range(end - 1, -1, -1):
+            total += sizes[start]
+            if total > LARGEST and start < end - 1:
+                break
+            options.append((best[start][0] + max(0, SMALLEST - total) ** 2, start))
+        best.append(min(options))
+    batches, end = [], len(scenes)
+    while end:
+        start = best[end][1]
+        batches.append(scenes[start:end])
+        end = start
+    return batches[::-1]
+
+
+def load(data_dir):
+    """Return (corpus in reading order as a list of scenes, ids without text). Raise ValueError on bad tables."""
+    errors = []
+    characters = {row["message_id"]: row for row in read_csv(data_dir / "characters.csv", errors)}
+    dialogue, layouts, silent, missing = defaultdict(list), defaultdict(list), [], []
+    for path in sorted((data_dir / "source").glob("*.json")):
+        archive = path.stem
+        spoken = DIALOGUE.fullmatch(archive)
+        for file in json.loads(path.read_text(encoding="utf-8"))["files"]:
+            for message in file["messages"]:
+                entry = {"id": f"{archive}:{message['id']}", "message_id": message["id"], "source": message["text"]}
+                if not message["text"].strip():
+                    silent.append(entry["id"])
+                    continue
+                row = characters.get(message["id"]) if spoken else LAYOUT_ROW
+                if row is None:
+                    missing.append(entry["id"])
+                    continue
+                if spoken and row["scene"] == "-":
+                    silent.append(entry["id"])
+                    continue
+                letter = message.get("speaker") == "Letter" or re.search(r"(?:^|; )letter(?:;|$)", row["notes"])
+                flowing = flow(message["text"]) if spoken and message["style"] in FLOWING_STYLES and not letter else None
+                entry |= {"kind": "dlg" if spoken else "text", "en": flowing or message["text"], "vi": "",
+                          "flow": flowing is not None, "speaker": row["speaker"], "listener": row["listener"],
+                          "scene": row["scene"] if spoken else archive, "notes": row["notes"]}
+                (dialogue if spoken else layouts)[archive, entry["scene"]].append(entry)
+    if missing:
+        errors.append(f"{len(missing)} messages have no row in characters.csv, such as {', '.join(missing[:5])}")
+    scenes = []
+    try:
+        # Scene names start with the lowest id.
+        for key in sorted(dialogue, key=lambda key: (key[1], key[0])):
+            scenes.append(reading_order(dialogue[key]))
+    except ValueError as error:
+        errors.append(str(error))
+    if errors:
+        raise ValueError("\n".join(errors))
+    for scene in scenes + list(layouts.values()):
+        for order, entry in enumerate(scene):
+            entry["order"] = order
+    return scenes, list(layouts.values()), silent
+
+
+def parts(scene):
+    """Cut a scene before every message that the lead marked with the tag split."""
+    result = [[]]
+    for entry in scene:
+        if result[-1] and re.search(r"(?:^|; )split(?:;|$)", entry["notes"]):
+            result.append([])
+        result[-1].append(entry)
+    return result
+
+
+def is_unclear(entry):
+    return "UNCLEAR" in (entry["speaker"], entry["listener"])
+
+
+def reason_of(entry):
+    return entry["notes"].partition("reason:")[2].strip() or "speaker or listener is UNCLEAR"
+
+
+def table(rows, columns):
+    return ["| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns)] + [
+        "| " + " | ".join(row[column].replace("|", "/") for column in columns) + " |" for row in rows]
+
+
+def batch_text(name, batch, before, pronouns, glossary):
+    """Return what a translator reads: tables, the end of the previous scene, and the messages."""
+    entries = [entry for scene in batch for entry in scene]
+    pairs = {(entry["speaker"], entry["listener"]) for entry in entries}
+    terms = [row for row in glossary if row["status"] == "approved" and row["source"]
+             and any(contains(" ".join(plain(entry["source"]).split()), row["source"]) for entry in entries)]
+    lines = [f"# {name}", "", "## Pronouns", ""]
+    lines += table([row for row in pronouns if row["status"] == "approved" and (row["speaker"], row["listener"]) in pairs],
+                   ["speaker", "listener", "self", "address", "forbidden", "scope", "notes"])
+    lines += ["", "## Glossary", ""] + table(terms, ["source", "meaning", "vietnamese", "forbidden", "notes"])
+
+    def block(entry):
+        return [f"@{entry['id']} | {entry['speaker']} | to {entry['listener']}"] + (
+            [f"NOTE: {entry['notes']}"] if entry["notes"] else [])
+
+    def english(entry):
+        return "EN: " + entry["en"].replace("\n", "\\n")
+    if before:
+        lines += ["", f"## End of the previous scene, {before[0]['scene']}: context, do not translate", ""]
+        for entry in before[-CONTEXT:]:
+            lines += [f"{entry['speaker']} to {entry['listener']}: {english(entry)[4:]}"]
+    for scene in batch:
+        lines += ["", f"## Scene {scene[0]['scene']}", ""]
+        for entry in scene:
+            if is_unclear(entry):
+                lines += [f"PARKED, do not translate: {entry['id']} | {entry['speaker']} | to {entry['listener']}",
+                          f"REASON: {reason_of(entry)}", english(entry), ""]
+            else:
+                lines += block(entry) + [english(entry), "VI: ", ""]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def read_manifest(work):
+    path = work / "B/manifest.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+
+
+def outputs(work, name):
+    return sorted((work / "E").glob(f"{name}.*.jsonl"))
+
+
+def make(data_dir, work):
+    """Write the corpus and the batches. Return the manifest and the ids that go into no batch."""
+    dialogue, layouts, silent = load(data_dir)
+    errors = []
+    pronouns, glossary = (read_csv(data_dir / name, errors) for name in ("pronouns.csv", "glossary.csv"))
+    if errors:
+        raise ValueError("\n".join(errors))
+    manifest, texts = [], {}
+    for letter, scenes in (("d", dialogue), ("l", layouts)):
+        scenes = [part for scene in scenes for part in parts(scene)]
+        before = None
+        for number, batch in enumerate(group(scenes), 1):
+            name = f"{letter}{number:03}"
+            entries = [entry for scene in batch for entry in scene]
+            # validate.js and missing.js of the skill read name and ids.
+            manifest.append({"name": name, "type": "dialogue" if letter == "d" else "text", "lines": len(entries),
+                             "chars": sum(len(entry["en"]) for entry in entries),
+                             "ids": [entry["id"] for entry in entries if not is_unclear(entry)],
+                             "parked": [entry["id"] for entry in entries if is_unclear(entry)]})
+            texts[name] = batch_text(name, batch, before if letter == "d" else None, pronouns, glossary)
+            before = batch[-1]
+    new = {batch["name"]: batch for batch in manifest}
+    for old in read_manifest(work):
+        started = outputs(work, old["name"]) or (work / f"R/{old['name']}.json").exists()
+        if started and (old["name"] not in new or any(new[old["name"]][key] != old[key] for key in ("ids", "parked"))):
+            raise ValueError(f"{old['name']} was started and would get other messages; nothing was written")
+    for folder in ("B", "E", "R"):
+        (work / folder).mkdir(parents=True, exist_ok=True)
+    for path in (work / "B").glob("*.txt"):
+        path.unlink()
+    for name, text in texts.items():
+        (work / f"B/{name}.txt").write_text(text, encoding="utf-8")
+    with (work / "corpus.jsonl").open("w", encoding="utf-8") as file:
+        for entry in (entry for scene in dialogue + layouts for entry in scene):
+            file.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    (work / "B/manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return manifest, silent
+
+
+def read_lines(work, batch):
+    """Return ({id: translated line}, errors) of a batch."""
+    lines, errors = {}, []
+    for path in outputs(work, batch["name"]):
+        for number, text in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not text.strip():
+                continue
+            try:
+                line = json.loads(text)
+                if not isinstance(line["id"], str) or not isinstance(line["vi"], str):
+                    raise ValueError("id and vi must be texts")
+            except (ValueError, KeyError, TypeError) as error:
+                errors.append(f"{path.name} line {number}: {error!r}")
+                continue
+            if line["id"] in batch["ids"]:
+                lines[line["id"]] = line
+            else:
+                errors.append(f"{path.name} line {number}: {line['id']} is not in this batch")
+    return lines, errors
+
+
+def state(work, batch):
+    """Return todo, partial, translated, changes or approved."""
+    files = outputs(work, batch["name"])
+    if not files and batch["ids"]:
+        return "todo"
+    lines, errors = read_lines(work, batch)
+    if errors or len(lines) < len(batch["ids"]):
+        return "partial"
+    review = work / f"R/{batch['name']}.json"
+    if not review.is_file() or any(path.stat().st_mtime_ns > review.stat().st_mtime_ns for path in files):
+        return "translated"
+    verdict = json.loads(review.read_text(encoding="utf-8")).get("verdict")
+    return verdict if verdict in ("approved", "changes") else "translated"
+
+
+def check_line(entry, line):
+    """Return (text for the game, errors, warnings) of a translated line."""
+    errors, warnings = [], []
+    text = line["vi"]
+    if not text.strip():
+        errors.append(f"{entry['id']}: empty")
+    if entry["flow"]:
+        (spoken, choices), (spoken_source, choices_source) = split_choices(text), split_choices(entry["en"])
+        if choices.count("\n") != choices_source.count("\n") or bool(spoken) != bool(spoken_source):
+            errors.append(f"{entry['id']}: the choices do not keep their lines")
+        if re.search(r"(?<!\n)\n(?!\n)", spoken.rstrip("\n")) or "\n\n\n" in text:
+            errors.append(f"{entry['id']}: dialogue has a line break that is no blank line")
+        text = lay_out(text)
+    elif text.count("\n") != entry["source"].count("\n"):
+        errors.append(f"{entry['id']}: does not keep the line breaks of the source")
+    check_message(entry["source"], text, entry["id"], errors, warnings)
+    return text, errors, warnings
+
+
+def export(data_dir, work):
+    """Write the approved batches without errors. Return (number of exported lines, parked lines, errors, warnings)."""
+    with (work / "corpus.jsonl").open(encoding="utf-8") as file:
+        corpus = {entry["id"]: entry for entry in map(json.loads, file)}
+    sources = {f"{path.stem}:{m['id']}": m["text"] for path in (data_dir / "source").glob("*.json")
+               for f in json.loads(path.read_text(encoding="utf-8"))["files"] for m in f["messages"]}
+    changes, parked, errors, warnings = defaultdict(dict), [], [], []
+    for batch in read_manifest(work):
+        stale = [i for i in batch["ids"] + batch["parked"] if sources.get(i) != corpus[i]["source"]]
+        if stale:
+            errors.append(f"{batch['name']}: the source text changed since the batch was made, such as {stale[0]}")
+            continue
+        for message in batch["parked"]:
+            parked.append((message, reason_of(corpus[message]), ""))
+            changes[message.split(":")[0]][message.split(":")[1]] = None
+        if state(work, batch) != "approved":
+            continue
+        lines, found = read_lines(work, batch)
+        texts = {}
+        for message, line in lines.items():
+            archive, message_id = message.split(":")
+            if "UNCLEAR" in line["vi"]:
+                if not line.get("reason"):
+                    found.append(f"{message}: parked without a reason")
+                parked.append((message, line.get("reason", ""), line.get("suggestion", "")))
+                texts[archive, message_id] = None
+                continue
+            text, wrong, unusual = check_line(corpus[message], line)
+            texts[archive, message_id] = text
+            found += wrong
+            warnings += unusual
+        if found:
+            errors += [f"{batch['name']}: {error}" for error in found]
+            continue
+        for (archive, message_id), text in texts.items():
+            changes[archive][message_id] = text
+    count = 0
+    for archive, texts in changes.items():
+        path = data_dir / f"translation/{archive}.json"
+        merged = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        merged = {key: text for key, text in (merged | texts).items() if text is not None}
+        count += sum(text is not None for text in texts.values())
+        if merged or path.is_file():
+            path.write_text(json.dumps(dict(sorted(merged.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    report = ["# Parked lines", "", "These lines stay English until the user decides.", ""]
+    for message, reason, suggestion in parked:
+        report += [f"- `{message}`: {reason or 'no reason given'}"] + ([f"  - Suggestion: {suggestion}"] if suggestion else [])
+    (work / "parked.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    return count, parked, errors, warnings
+
+
+def main():
+    data_dir, work = ROOT / "data", ROOT / "work"
+    command = sys.argv[1] if len(sys.argv) == 2 else None
+    try:
+        if command == "make":
+            manifest, silent = make(data_dir, work)
+            sizes = [batch["lines"] for batch in manifest]
+            print(f"{len(manifest)} batches with {sum(sizes)} messages, {len(silent)} messages without text to translate; "
+                  f"{sum(size < SMALLEST for size in sizes)} batches are smaller than {SMALLEST}, "
+                  f"{sum(size > LARGEST for size in sizes)} larger than {LARGEST}")
+        elif command == "status":
+            states = defaultdict(list)
+            for batch in read_manifest(work):
+                states[state(work, batch)].append(batch["name"])
+            for name in ("todo", "partial", "translated", "changes", "approved"):
+                print(f"{name}: {len(states[name])} {' '.join(states[name])}".rstrip())
+        elif command == "export":
+            count, parked, errors, warnings = export(data_dir, work)
+            for line in [f"warning: {w}" for w in warnings] + [f"error: {e}" for e in errors]:
+                print(line)
+            print(f"{count} lines exported, {len(parked)} parked (work/parked.md), {len(errors)} errors")
+            return 1 if errors else 0
+        else:
+            sys.exit("Usage: python3 tools/batches.py make|status|export")
+    except (ValueError, FileNotFoundError) as error:
+        sys.exit(f"error: {error}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
