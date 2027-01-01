@@ -9,17 +9,17 @@ into translation files. Line wrapping comes later, in ticket 15.
 
 - [05 Build a mod that tests the fonts](05-font-test-mod.md)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Working ids have the form `archive:id`
-- [ ] A batch has 20-40 messages and never cuts a scene; a longer scene is its own batch or is split at a
+- [x] Working ids have the form `archive:id`
+- [x] A batch has 20-40 messages and never cuts a scene; a longer scene is its own batch or is split at a
       marked point
-- [ ] Each batch carries speaker, listener, scene, the matching pronoun and glossary rows, and the end of the
+- [x] Each batch carries speaker, listener, scene, the matching pronoun and glossary rows, and the end of the
       previous scene
-- [ ] Soft line breaks in dialogue are joined and only new text boxes are marked; choices, signs, letters and
+- [x] Soft line breaks in dialogue are joined and only new text boxes are marked; choices, signs, letters and
       menus keep their breaks
-- [ ] A removed or altered control token is caught before export
-- [ ] Parked lines are left out of the export and listed with their reasons
-- [ ] No message is lost or repeated
-- [ ] The state of every batch can be read from files, so that a new session can resume
-- [ ] Files with English text are written only to git-ignored folders
+- [x] A removed or altered control token is caught before export
+- [x] Parked lines are left out of the export and listed with their reasons
+- [x] No message is lost or repeated
+- [x] The state of every batch can be read from files, so that a new session can resume
+- [x] Files with English text are written only to git-ignored folders
