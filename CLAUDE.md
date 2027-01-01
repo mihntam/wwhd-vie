@@ -12,7 +12,8 @@ Reply to the user in Vietnamese. Write code, file names, comments and docs in En
   or try to run it.
 - Only game input: `original/permanent_2d_UsEnglish.pack`, copied in by hand.
 - Only output: `dist/wind-waker-vi.wwhdmod`, installed by the user on the game machine.
-- Python 3 standard library only, unless the user approves a dependency.
+- Python 3 standard library only, unless the user approves a dependency. Exception: the translation
+  skill's own scripts run on Node.js. Project tools stay in Python.
 
 ## Hard rules
 
@@ -72,6 +73,8 @@ the pack: fonts, speaker ids and text boxes.
   rules in this file win over the skill.
 - Skill workspace: `work/` (git-ignored, because `corpus.jsonl` holds English text).
 - Build `work/corpus.jsonl` from `data/source/`. Fill speaker and scene from `characters.csv`.
+- `data/style-guide.md` is the main style guide. `work/STYLE_GUIDE.md` is generated from it for the skill;
+  if they differ, `data/style-guide.md` wins.
 - `pronouns.csv` and `glossary.csv` are the source of truth. Generate the tables in
   `work/STYLE_GUIDE.md` from approved rows only; never edit them there.
 - Set "placeholder" in `work/validate.config.json` to match our control tokens. Test that it catches a
@@ -101,12 +104,14 @@ new letters. The measurements are in `docs/pack-findings.md`.
 
 - Keep the game's original Latin glyphs unchanged. Do not replace them with a TTF.
 - Compose Vietnamese letters from the game's own glyphs plus diacritics.
-- Reuse marks already in each font: acute, grave, circumflex, tilde, period, hyphen.
+- Reuse marks already in each font: grave, circumflex, tilde, period, hyphen, and acute in `CKingMsg`.
+  `CKingMain` and `CKingMainL` have no separate acute: take it from a letter such as É.
 - Draw only the missing marks (hook above, horn, breve), matching stroke weight.
 - Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
 - For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
   a slightly shorter base letter.
 - Reuse kanji/kana cells only after checking that no message in the pack uses them.
 - For CKingMainL, add only the letters its texts need. Ask before adding a sheet.
-- Before building, render a PNG per font with all 134 letters, next to the original a-z and A-Z, and wait
-  for the user's approval.
+- Before building, render a PNG per font next to the original a-z and A-Z, and wait for the user's
+  approval. Show all 134 letters for `CKingMsg` and `CKingMain`, and only the added letters for
+  `CKingMainL`.

@@ -33,7 +33,8 @@ Trạng thái: bản nháp, chờ duyệt. Chưa có câu mẫu nào được du
 
 - Giữ chính xác mọi mã dạng `<c:...>`, `<e:...>`, `<u:...>`: không sửa, xóa hay thêm.
 - Được đổi vị trí mã trong câu khi trật tự từ tiếng Việt yêu cầu, nhưng giữ thứ tự các cặp mở và đóng.
-- Mỗi khung thoại có 4 dòng. Bản gốc chèn dòng trống cho đủ 4 dòng để lật sang khung mới, nên bản dịch phải giữ cách chia này.
+- Mỗi khung thoại có 4 dòng. Bản gốc chèn dòng trống cho đủ 4 dòng để lật sang khung mới. Bản dịch được có số dòng khác bản gốc và được thêm khung khi câu quá dài, nhưng mỗi khung mới phải bắt đầu ở bội số của 4 dòng.
+- Lựa chọn, biển báo, thư và menu giữ cách xuống dòng của bản gốc.
 - Độ rộng dòng: chưa đo trong game.
 
 ## Câu mẫu đã duyệt

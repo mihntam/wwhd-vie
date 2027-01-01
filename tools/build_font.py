@@ -8,7 +8,8 @@ Inputs:
   data/source/*.json                    to see which kanji and kana no message uses
 
 Outputs:
-  a PNG per font with all 134 letters next to the original a-z and A-Z, for the user's approval
+  a PNG per font with its new letters next to the original a-z and A-Z, for the user's approval
+  (all 134 letters for CKingMsg and CKingMain, only the added ones for CKingMainL)
   dist/fonts/<name>_bffnt.szs           after approval: changed font archives for build_mod.py
 
 Checks:
