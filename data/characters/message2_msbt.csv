@@ -90,7 +90,7 @@ message_id,speaker,listener,scene,confidence,notes
 03510,Tingle,Link,03510-any-letter-tingle,high,letter; pack-speaker:GBAconnection
 03511,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
 03512,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; after:03554; speaker follows from the message order in the public GameCube decompilation
-03513,UNCLEAR,Link,03511-tingle-island-twins,low,"pack-speaker:GBAconnection; reason:says that something is on display further down; fits Ankle, Knuckle or Tingle and has no related neighbor; suggested Ankle, who thanks for the statues that stand below"
+03513,Ankle,Link,03511-tingle-island-twins,medium,"pack-speaker:GBAconnection; decided by the user, the text does not prove it"
 03514,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
 03515,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
 03516,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
@@ -659,8 +659,8 @@ message_id,speaker,listener,scene,confidence,notes
 05308,Aldo,Deku Tree,05301-forest-haven-ceremony,high,
 05309,Irch,Deku Tree,05301-forest-haven-ceremony,medium,goes on from 05308
 05310,Olivio,Koroks,05301-forest-haven-ceremony,high,
-05311,Drona,UNCLEAR,05301-forest-haven-ceremony,low,"reason:a farewell to several persons; the other departing Koroks or those who stay (Deku Tree, Makar, Link); suggested Koroks"
-05312,Linder,UNCLEAR,05301-forest-haven-ceremony,low,"reason:a farewell without an addressee; the other departing Koroks, the Deku Tree, Makar or Link; suggested Koroks"
+05311,Drona,Koroks,05301-forest-haven-ceremony,medium,"decided by the user, the text does not prove it"
+05312,Linder,Koroks,05301-forest-haven-ceremony,medium,"decided by the user, the text does not prove it"
 05313,Rown,Link,05301-forest-haven-ceremony,high,
 05314,Makar,Link,05314-forest-haven-makar,high,
 05315,Makar,Link,05314-forest-haven-makar,high,
@@ -808,7 +808,7 @@ message_id,speaker,listener,scene,confidence,notes
 06004,Quill,Link,06001-dragon-roost-quill,high,
 06005,Quill,Link,06001-dragon-roost-quill,high,
 06006,Quill,Link,06001-dragon-roost-quill,high,
-06007,Rito Chieftain,UNCLEAR,06007-dragon-roost-hall,low,"reason:he notices Link only in 06008, and the text does not show whom he asks before; Quill or other Rito in the hall; suggested Quill"
+06007,Rito Chieftain,Quill,06007-dragon-roost-hall,medium,he notices Link only in 06008; decided by the user
 06008,Rito Chieftain,Link,06007-dragon-roost-hall,high,
 06009,Rito Chieftain,Link,06007-dragon-roost-hall,high,
 06010,Rito Chieftain,Link,06007-dragon-roost-hall,high,
