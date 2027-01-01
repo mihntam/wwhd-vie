@@ -27,6 +27,9 @@ is one to keep: between choices, after a price, around a filled-in value that ha
 lines of a figurine. A line that starts with "~" is an empty line inside a box. Signs, letters and menus keep all
 breaks.
 
+export leaves out the lines of layout texts that are the same as their source: the mod shows English without them, and
+data/translation/ is public. It removes them from an earlier export, and deletes a file that ends up without lines.
+
 export wraps the paragraphs of dialogue to the width of the window, with the widths of the built CKingMsg font
 (build_font.py --write), and starts every paragraph in a new box. All other texts keep their line breaks.
 """
@@ -445,12 +448,16 @@ def stale_error(batch, corpus, sources):
 
 
 def export(data_dir, work, widths):
-    """Write the approved batches without errors. Return (number of exported lines, parked lines, errors, warnings)."""
+    """Write the approved batches without errors.
+
+    Return (number of exported lines, parked lines, errors, warnings, number of lines kept as in the source).
+    """
     with (work / "corpus.jsonl").open(encoding="utf-8") as file:
         corpus = {entry["id"]: entry for entry in map(json.loads, file)}
     sources = read_sources(data_dir)
     changes, parked, errors, warnings = defaultdict(dict), [], [], []
     widths = with_units(widths, data_dir)
+    kept = 0
     for batch in read_manifest(work):
         if stale := stale_error(batch, corpus, sources):
             errors.append(stale)
@@ -480,19 +487,25 @@ def export(data_dir, work, widths):
             errors += [f"{batch['name']}: {error}" for error in found]
             continue
         for (archive, message_id), text in texts.items():
+            entry = corpus[f"{archive}:{message_id}"]
+            if entry["kind"] == "text" and text == entry["source"]:
+                text = None
+                kept += 1
             changes[archive][message_id] = text
     count = 0
     for archive, texts in changes.items():
         path = data_dir / f"translation/{archive}.json"
         merged = {key: text for key, text in (exported(data_dir, archive) | texts).items() if text is not None}
         count += sum(text is not None for text in texts.values())
-        if merged or path.is_file():
+        if merged:
             path.write_text(json.dumps(dict(sorted(merged.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        else:
+            path.unlink(missing_ok=True)
     report = ["# Parked lines", "", "These lines stay English until the user decides.", ""]
     for message, reason, suggestion in parked:
         report += [f"- `{message}`: {reason or 'no reason given'}"] + ([f"  - Suggestion: {suggestion}"] if suggestion else [])
     (work / "parked.md").write_text("\n".join(report) + "\n", encoding="utf-8")
-    return count, parked, errors, warnings
+    return count, parked, errors, warnings, kept
 
 
 def check_batches(data_dir, work, widths, names):
@@ -563,10 +576,10 @@ def main():
             print(f"{len(errors)} errors, {len(warnings)} warnings")
             return 1 if errors else 0
         elif command == "export":
-            count, parked, errors, warnings = export(data_dir, work, built_widths())
+            count, parked, errors, warnings, kept = export(data_dir, work, built_widths())
             for line in [f"warning: {w}" for w in warnings] + [f"error: {e}" for e in errors]:
                 print(line)
-            print(f"{count} lines exported, {len(parked)} parked (work/parked.md), {len(errors)} errors")
+            print(f"{count} lines exported, {kept} kept as in the source, {len(parked)} parked (work/parked.md), {len(errors)} errors")
             return 1 if errors else 0
         else:
             sys.exit("Usage: python3 tools/batches.py make|status|check <batch>...|export")

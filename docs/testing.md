@@ -26,6 +26,20 @@ Record the mod version, game version, result and a screenshot for each failure.
 - [ ] Untranslated messages still show in English.
 - [ ] Pronouns fit the speaker and listener in each tested scene.
 
+## Long menu texts
+
+These texts of ticket 18 have at least 1.3 times as many characters as the English line. `tools/validate.py` does not
+measure layout texts, so check in the game that each one fits its place.
+
+- [ ] Wind Waker song list: "Khúc cầu hồn của gió", "Khúc ca thời gian trôi", "Giai điệu điều khiển"
+- [ ] Boat race: "BẮT ĐẦU!", "Không được Rupee nào..."
+- [ ] Dungeon map without a map: "Chưa có bản đồ khu vực"
+- [ ] Map screen without data: "Không có dữ liệu"
+- [ ] Pause title: "Tạm dừng"
+- [ ] Warp question: "Dịch chuyển đến địa điểm này?"
+- [ ] File copy: "Đang sao chép..."
+- [ ] Units after a number: "thước Anh", "mũi tên", "thạch Chu", "huy hiệu"
+
 ## Scenes
 
 - [ ] Title screen, file select and name entry.

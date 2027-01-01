@@ -1,0 +1,22 @@
+{
+ "T_Msg_00_ContEnter01": "Cài đặt tay cầm đã được thay đổi.\nVui lòng dùng Wii U Pro Controller.",
+ "T_Msg_00_ContEnter02": "Cài đặt tay cầm đã được thay đổi.\nVui lòng dùng Wii U GamePad.",
+ "T_Msg_00_Continue": "Đã lưu game.\nBạn có muốn tiếp tục chơi không?",
+ "T_Msg_00_Continue2": "Bạn có muốn tiếp tục chơi không?",
+ "T_Msg_00_DrcOn01": "Vui lòng bật Wii U GamePad.",
+ "T_Msg_00_E3Continue": "Thoát game và quay về\nmàn hình chọn chế độ?",
+ "T_Msg_00_Miiverse01": "Tạm dừng game và mở ứng dụng Miiverse?\n(Tiến trình chơi sẽ không bị mất.)",
+ "T_Msg_00_Miiverse02": "Tạm dừng game và mở ứng dụng Miiverse?\n(Tiến trình chơi sẽ không bị mất.)",
+ "T_Msg_00_Miiverse_info00": "Giờ bạn có thể gửi thư qua chai Tingle\nbằng Miiverse!\n\n\nGán chai Tingle vào <c:3:6:>, <c:3:5:>, hoặc <c:3:4:>\nđể gửi thư của riêng bạn. Bạn còn có thể\ndùng hộp chụp ảnh để kèm <c:0:3:0001>ảnh<c:0:3:ffff>\ntrong tin nhắn.\n\nNhặt các chai Tingle nằm trên bãi biển\nhoặc trôi trên biển để đọc thư\ndo người khác viết.\n\nBạn có thể chỉnh cài đặt tin nhắn\nbất cứ lúc nào trong <c:0:3:0001>màn hình Settings<c:0:3:ffff>.",
+ "T_Msg_00_NowSave": "Đang lưu...",
+ "T_Msg_00_ProCon01": "Vui lòng kết nối Wii U Pro Controller.",
+ "T_Msg_00_SAVE": "Bạn có muốn lưu không?",
+ "T_Msg_00_SaveInit00": "Đã tạo dữ liệu lưu.",
+ "T_Msg_00_SaveInit01": "Dữ liệu lưu có vẻ bị hỏng\nnên không đọc được. Dữ liệu hiện tại sẽ\nbị xóa và tạo dữ liệu mới.",
+ "T_Msg_00_SaveInit02": "Đang tạo dữ liệu lưu...",
+ "T_Msg_00_SecondInfo00": "Game sẽ được lưu và tạo một file\ncho hành trình thứ hai.",
+ "T_Msg_00_SecondInfo01": "Bạn có chắc muốn quay về\nTitle Screen mà không lưu?",
+ "T_Msg_00_SecondInfo02": "Để giữ dữ liệu hiện tại,\nchọn một Quest Log mới.\nBạn có muốn lưu không?",
+ "T_Msg_00_WARP": "Dịch chuyển đến địa điểm này?",
+ "T_Msg_00_hardmode00": "Ở <c:0:3:0001>Hero Mode<c:0:3:ffff>, bạn chịu gấp đôi sát thương\nvà không bao giờ được nhận tim hồi phục.\nChế độ này chỉ dành cho anh hùng thực sự!"
+}

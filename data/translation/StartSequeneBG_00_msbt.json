@@ -1,0 +1,13 @@
+{
+ "T_Header_00_Save_01": "Xóa dữ liệu này?",
+ "T_Header_00_Save_02": "Đang xóa dữ liệu...",
+ "T_Header_00_Save_03": "Dữ liệu đã được xóa.",
+ "T_Header_00_Save_04": "Sao chép vào đâu?",
+ "T_Header_00_Save_05": "Ghi đè dữ liệu này?",
+ "T_Header_00_Save_06": "Đang sao chép...",
+ "T_Header_00_Save_07": "Dữ liệu đã được sao chép.",
+ "T_Header_Second00": "Lưu vào file nào?",
+ "T_Header_Second01": "Ghi đè dữ liệu này và lưu?",
+ "T_Header_Second02": "Đang lưu...",
+ "T_Header_Second03": "Đã lưu game. Đang quay về Title Screen."
+}
