@@ -65,6 +65,14 @@ class BuildFontTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no cell"):
             build(font_data(64), used="一丁")
 
+    def test_unused_kana_make_room_after_kanji(self):
+        font = Font(font_data(64))
+        font.characters = {"A": 0, "B": 1, "C": 2, "一": 3, "ア": 4, "あ": 5}
+        data = font.to_bytes()
+        for used, expected in (("", "一"), ("一", "ア"), ("一ア", "あ")):
+            with self.subTest(used=used):
+                self.assertEqual(build(data, used=used)[1], [expected])
+
     def test_other_characters_are_checked(self):
         data = font_data()
         font = Font(data)
@@ -94,7 +102,8 @@ class BuildFontTest(unittest.TestCase):
 
     def test_recipes_use_known_letters_and_marks(self):
         recipes = json.loads((ROOT / "fonts/offsets.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(recipes["CKingMsg"]["letters"]), 102)
+        self.assertEqual({name: len(recipe["letters"]) for name, recipe in recipes.items()},
+                         {"CKingMsg": 102, "CKingMain": 123, "CKingMainL": 15})
         for recipe in recipes.values():
             self.assertLessEqual(recipe["letters"].keys(), set(build_font.vietnamese_letters()))
             for letter in recipe["letters"].values():
@@ -106,21 +115,33 @@ class BuildFontTest(unittest.TestCase):
         rows = build(font_data(), {**RECIPE, "letters": letters})[0].glyph(34)
         self.assertEqual([y for y, row in enumerate(rows) if 255 in row], [8, 9, 10, 11])
 
-    def test_stroke_is_drawn(self):
-        recipe = {"outline": 1, "marks": {"line": {"stroke": [[0, 0], [6, 0]], "width": [2, 2]}},
-                  "letters": {"ạ": {"base": "A", "marks": [["line", 3, 2]]}}}
-        rows = build(font_data(), recipe)[0].glyph(34)
-        # The line is 2 pixels wide around the middle of row 3, so rows 2 and 4 are half white.
-        self.assertGreaterEqual(rows[3].count(255), 6)
-        self.assertEqual(rows[5].count(255), 0)
+    def test_cut_removes_the_top_of_the_base(self):
+        letters = {"ạ": {"base": "A", "marks": [], "cut": 9}}
+        rows = build(font_data(), {**RECIPE, "letters": letters})[0].glyph(34)
+        self.assertEqual([y for y, row in enumerate(rows) if 255 in row], [9, 10, 11])
+
+    def test_mark_is_turned_to_the_left(self):
+        # The left edge of the glyph becomes the bottom of the mark.
+        corner = [bytes(4) + b"\xff" * 2 + bytes(8)] * 4 + [bytes(4) + b"\xff" * 6 + bytes(4)] * 2 + [bytes(14)] * 8
+        font = Font(font_data())
+        font.draw(1, corner)
+        recipe = {"outline": 1, "marks": {"turned": {"from": "B", "turn": True}},
+                  "letters": {"ạ": {"base": "C", "marks": [["turned", 3, 3]]}}}
+        font.draw(2, [bytes(14)] * 12 + [bytes(4) + b"\xff" * 2 + bytes(8)] + [bytes(14)])
+        rows = build(font.to_bytes(), recipe)[0].glyph(34)
+        self.assertEqual([row.count(255) for row in rows[3:9]], [2, 2, 2, 2, 6, 6])
 
     def test_layout_text(self):
         text = "日本\0".encode("utf-16-be")
+        names = b"CKingMsg.bffnt\0CKingMain.bffnt\0\0"
+        fonts = struct.pack(">4sI2H2I", b"fnl1", 20 + len(names), 2, 0, 8, 23) + names
         pane = bytearray(0xA0)
         pane[:8] = struct.pack(">4sI", b"txt1", 0xA0 + len(text))
+        struct.pack_into(">H", pane, 0x5A, 1)
         struct.pack_into(">I", pane, 0x64, 0xA0)
-        layout = b"FLYT\xfe\xff" + struct.pack(">H12x", 20) + b"lyt1" + struct.pack(">I", 8) + pane + text
-        self.assertEqual(build_font.layout_text(layout), "日本\0")
+        layout = b"FLYT\xfe\xff" + struct.pack(">H12x", 20) + b"lyt1" + struct.pack(">I", 8) + fonts + pane + text
+        self.assertEqual(build_font.layout_text(layout, "CKingMain"), "日本\0")
+        self.assertEqual(build_font.layout_text(layout, "CKingMsg"), "")
 
 
 if __name__ == "__main__":

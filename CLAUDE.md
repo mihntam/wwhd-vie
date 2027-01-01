@@ -66,14 +66,15 @@ together with the layout texts, final pass. The groundwork runs while the user t
 
 ## Git
 
-- Never commit directly to `dev`, and never push.
+- Never commit or push directly to `dev`. The remote is public: check the pushed files for game data first.
 - A ticket gets a branch `task/NN-name`, and its own worktree if it changes code or runs beside another
   ticket. A wave gets one branch `wave/NN-name`.
 - A new worktree lacks the git-ignored files. The lead links `original/`, `data/source/` and
   `work/` into it.
-- The lead squash-merges into `dev` locally, as one commit, when the tests pass, `tools/validate.py` reports
-  no errors and an independent review agrees: the reviewer for batches, a code review for other tickets. Then
-  delete the branch and its worktree.
+- The lead pushes the branch, opens a pull request into `dev` and squash-merges it on GitHub, as one commit,
+  when the tests pass, `tools/validate.py` reports no errors and an independent review agrees: the reviewer for
+  batches, a code review for other tickets. Then update the local `dev`, and delete the branch, locally and on
+  GitHub, and its worktree.
 - Font previews, the pronoun and glossary tables, the style guide and the pilot also need the user's approval
   before the merge.
 
@@ -87,8 +88,7 @@ together with the layout texts, final pass. The groundwork runs while the user t
 3. `python3 tools/validate.py` checks the translation.
 4. `python3 tools/build_font.py` adds the letters of `fonts/offsets.json` to the fonts, checks the result and
    renders previews to `dist/preview/`. With `--write` it also writes `dist/fonts/`, which the next step puts
-   into the mod: use it only after the user approved the previews. The two menu fonts have no letters yet
-   (ticket 04).
+   into the mod: use it only after the user approved the previews.
 5. `python3 tools/build_mod.py` validates and writes `dist/wind-waker-vi.wwhdmod`. Untranslated
    messages stay in English.
 6. The user installs the build (`docs/mod-setup.md`) and tests it (`docs/testing.md`).
@@ -177,7 +177,9 @@ because it needs both. The measurements are in `docs/pack-findings.md`.
 - Compose Vietnamese letters from the game's own glyphs plus diacritics.
 - Reuse marks already in each font: grave, circumflex, tilde, period, hyphen, and acute in `CKingMsg`.
   `CKingMain` and `CKingMainL` have no separate acute: take it from a letter such as É.
-- Draw only the missing marks (hook above, horn, breve), matching stroke weight.
+- Take the missing marks from glyphs of the same font, so that they keep its style: in `CKingMsg` the
+  hook above from `²`, the breve and horn from parts of `O`; in the menu fonts the hook from `?` without its dot,
+  the breve from `(` turned on its side, the horn from the comma. Do not draw them freehand.
 - Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
 - For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
   a slightly shorter base letter.
