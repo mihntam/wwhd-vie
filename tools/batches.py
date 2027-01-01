@@ -22,9 +22,12 @@ Outputs:
 Everything in work/ may hold English text and is git-ignored. Batches d... are dialogue, l... are layout texts.
 
 Text in a batch: in dialogue, soft line breaks are joined, and a blank line starts a new text box. A single line break
-is one to keep: between choices, after a price, and in the label lines of a figurine. Signs, letters, menus and dialogue with unusual gaps keep all breaks.
+is one to keep: between choices, after a price, around a filled-in value that has a line of its own, and in the label
+lines of a figurine. A line that starts with "~" is an empty line inside a box. Signs, letters and menus keep all
+breaks.
 
-shortcut: export writes every paragraph as one long line, until ticket 15 wraps it to the width of the box.
+export wraps the paragraphs of dialogue to the width of the window, with the widths of the built CKingMsg font
+(build_font.py --write), and starts every paragraph in a new box. All other texts keep their line breaks.
 """
 
 import hashlib
@@ -34,65 +37,105 @@ import sys
 from collections import defaultdict
 
 from extract import ROOT
+from linewrap import CHOICE, LIMITS, SPACER, check_boxes, check_widths, font_widths, with_units, wrap
 from validate import BOX_LINES, DIALOGUE, check_message, plain, read_csv, used_terms
 
 SMALLEST, LARGEST = 20, 40
 CONTEXT = 5
 # The message window and the item window. docs/pack-findings.md has the styles.
 FLOWING_STYLES = (293, 298)
-CHOICE = re.compile(r"<c:1:(?:7|8|9|10):")
 PRICE = re.compile(r"  \d+ Rupees$|: MSRP")
 LAYOUT_ROW = {"speaker": "-", "listener": "-", "notes": ""}
 
 
 def is_blank(line):
-    return not plain(line).strip()
+    """Tell whether a line shows nothing: values, icons and <u:...> characters are something."""
+    return not plain(line).strip() and not re.search(r"<(?:c:[23]:|u:)", line)
 
 
 def flow(text, labels=False):
-    """Join the soft line breaks of dialogue. Return None if the text must keep its breaks.
+    """Join the soft line breaks of dialogue. Return None if there is no text to join.
 
-    With labels, the lines of the first box are a name and labels such as "Birthplace: ...", and stay apart.
+    A blank run that reaches a box boundary starts a new box. The other blank lines become lines with SPACER. Line
+    breaks at the end are dropped; check_line puts them back. With labels, the lines of the first box are a name and
+    labels such as "Birthplace: ...", and stay apart.
     """
-    lines = text.split("\n")
+    lines = text.rstrip("\n").split("\n")
     choice = next((i for i, line in enumerate(lines) if CHOICE.search(line)), len(lines))
-    paragraphs = []
-    for i, line in enumerate(lines[:choice]):
+    paragraphs, blanks = [], []
+
+    def alone(line):
+        """Tell whether a line has no words, such as the amount selector."""
+        return not plain(line).strip()
+
+    for i, line in enumerate(lines[:choice + 1]):
         if is_blank(line):
-            if not paragraphs or i == choice - 1 == len(lines) - 1:
-                return None
-            # A blank line can hold tokens.
-            paragraphs[-1] += line.strip()
+            blanks.append((i, line.strip()))
             continue
-        gap = i > 0 and is_blank(lines[i - 1])
-        if gap and i % BOX_LINES:
-            return None
-        full_box = i and i % BOX_LINES == 0 and plain(lines[i - 1]).rstrip().endswith(tuple(".!?…\"”~)"))
-        if not paragraphs or gap or full_box or labels and i == BOX_LINES:
-            paragraphs.append(line)
-        elif labels and i < BOX_LINES or PRICE.search(plain(lines[i - 1]).rstrip()):
-            paragraphs[-1] += f"\n{line}"
+        boundary = i - i % BOX_LINES
+        new = bool(paragraphs and blanks) and (boundary == i or boundary >= blanks[0][0])
+        if new:
+            # Tokens of the blank lines before the boundary stay at the end of the box.
+            paragraphs[-1] += "".join(tokens for at, tokens in blanks if at < boundary)
+            blanks = [blank for blank in blanks if blank[0] >= boundary]
+        block = "\n".join([SPACER + tokens for _, tokens in blanks] + [line])
+        full_box = 0 < i < choice and i % BOX_LINES == 0 and plain(lines[i - 1]).rstrip().endswith(tuple(".!?…\"”~)"))
+        if not paragraphs or new or not blanks and (full_box or labels and i == BOX_LINES):
+            paragraphs.append(block)
+        elif (blanks or i == choice or labels and i < BOX_LINES or alone(line) or alone(lines[i - 1])
+              or PRICE.search(plain(lines[i - 1]).rstrip())):
+            paragraphs[-1] += f"\n{block}"
         else:
             paragraphs[-1] = f"{paragraphs[-1].rstrip(' ')} {line.lstrip(' ')}"
-    if choice == len(lines):
-        return "\n\n".join(paragraphs)
-    choices = "\n".join(lines[choice:])
+        blanks = []
     if not paragraphs:
-        return choices
-    gap = is_blank(lines[choice - 1])
-    if gap and choice % BOX_LINES:
         return None
-    return "\n\n".join(paragraphs) + ("\n\n" if gap else "\n") + choices
+    # Only tokens are left: they stay at the end.
+    paragraphs[-1] += "".join(tokens for _, tokens in blanks)
+    return "\n".join(["\n\n".join(paragraphs), *(line if not is_blank(line) else SPACER + line.strip()
+                                                  for line in lines[choice + 1:])])
 
 
-def lay_out(text):
-    """Turn the text of a batch into message text: every paragraph starts at a multiple of 4 lines."""
-    lines = []
+def lay_out(text, widths, limit, move_choices=True):
+    """Turn the text of a batch into message text: wrap it, and start every paragraph at a multiple of 4 lines.
+
+    Choices are not wrapped. With move_choices, they stay in one box with as much of the question as fits.
+    """
+    lines, size = [], 100
+
+    def new_box():
+        lines.extend([""] * (-len(lines) % BOX_LINES))
+
     for paragraph in text.split("\n\n"):
-        while len(lines) % BOX_LINES:
-            lines.append("")
-        lines += paragraph.split("\n")
+        new_box()
+        spoken, choices = split_choices(paragraph)
+        wrapped, leading = [], True
+        # The line break before the choices ends the spoken part.
+        for line in spoken.removesuffix("\n").split("\n") if spoken else []:
+            if line.startswith(SPACER):
+                # An empty line that wrapping pushed to the top of a box is dropped.
+                if leading or line != SPACER or (len(lines) + len(wrapped)) % BOX_LINES:
+                    wrapped.append(line.removeprefix(SPACER))
+                continue
+            parts, size = wrap(line, widths, limit, size)
+            wrapped += parts
+            leading = False
+        choices = [line.removeprefix(SPACER) for line in choices.split("\n")] if choices else []
+        cut = len(wrapped)
+        if move_choices and choices and (len(lines) + cut) % BOX_LINES + len(choices) > BOX_LINES:
+            cut = max(0, cut - max(0, BOX_LINES - len(choices)))
+            lines += wrapped[:cut]
+            new_box()
+            wrapped = wrapped[cut:]
+        lines += wrapped + choices
     return "\n".join(lines)
+
+
+def choices_cross(text):
+    """Tell whether the choices of a message go over the end of a box, as a few of the original do."""
+    lines = text.rstrip("\n").split("\n")
+    choice = next((i for i, line in enumerate(lines) if CHOICE.search(line)), None)
+    return choice is not None and choice % BOX_LINES + len(lines) - choice > BOX_LINES
 
 
 def split_choices(text):
@@ -178,7 +221,7 @@ def load(data_dir):
                 labels = message.get("speaker") == "Figurine"
                 flowing = flow(message["text"], labels) if spoken and message["style"] in FLOWING_STYLES and not letter else None
                 entry |= {"kind": "dlg" if spoken else "text", "en": flowing or message["text"], "vi": "",
-                          "flow": flowing is not None, "speaker": row["speaker"], "listener": row["listener"],
+                          "flow": flowing is not None, "style": message["style"] if spoken else None, "speaker": row["speaker"], "listener": row["listener"],
                           "scene": row["scene"] if spoken else archive, "notes": row["notes"]}
                 (dialogue if spoken else layouts)[archive, entry["scene"]].append(entry)
     if missing:
@@ -232,6 +275,8 @@ def batch_text(name, batch, before, pronouns, glossary):
     lines = [f"# {name}", "", "## Pronouns", ""]
     lines += table([row for row in pronouns if row["status"] == "approved" and (row["speaker"], row["listener"]) in pairs],
                    ["speaker", "listener", "self", "address", "forbidden", "scope", "notes"])
+    if any(line.startswith(SPACER) for entry in entries for line in entry["en"].split("\n")):
+        lines[1:1] = ["", f"A line that starts with {SPACER} is an empty line: keep it where it is."]
     lines += ["", "## Glossary", ""] + table(terms, ["source", "meaning", "vietnamese", "forbidden", "notes"])
 
     def block(entry):
@@ -354,7 +399,7 @@ def state(work, batch):
     return verdict
 
 
-def check_line(entry, line):
+def check_line(entry, line, widths):
     """Return (text for the game, errors, warnings) of a translated line."""
     errors, warnings = [], []
     text = line["vi"]
@@ -371,10 +416,14 @@ def check_line(entry, line):
             errors.append(f"{entry['id']}: dialogue has other single line breaks than the source")
         if text.count("\n\n") < entry["en"].count("\n\n"):
             warnings.append(f"{entry['id']}: fewer text boxes than the source")
-        text = lay_out(text)
+        text = lay_out(text, widths, LIMITS[entry["style"]], not choices_cross(entry["source"]))
+        source = entry["source"]
+        text = text.rstrip("\n") + source[len(source.rstrip("\n")):]
+        check_boxes(entry["source"], text, entry["id"], warnings)
     elif text.count("\n") != entry["source"].count("\n"):
         errors.append(f"{entry['id']}: does not keep the line breaks of the source")
     check_message(entry["source"], text, entry["id"], errors, warnings)
+    check_widths(text, entry.get("style"), widths, entry["id"], warnings)
     return text, errors, warnings
 
 
@@ -383,13 +432,14 @@ def exported(data_dir, archive):
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
-def export(data_dir, work):
+def export(data_dir, work, widths):
     """Write the approved batches without errors. Return (number of exported lines, parked lines, errors, warnings)."""
     with (work / "corpus.jsonl").open(encoding="utf-8") as file:
         corpus = {entry["id"]: entry for entry in map(json.loads, file)}
     sources = {f"{path.stem}:{m['id']}": m["text"] for path in (data_dir / "source").glob("*.json")
                for f in json.loads(path.read_text(encoding="utf-8"))["files"] for m in f["messages"]}
     changes, parked, errors, warnings = defaultdict(dict), [], [], []
+    widths = with_units(widths, data_dir)
     for batch in read_manifest(work):
         stale = [i for i in batch["ids"] + batch["parked"] if sources.get(i) != corpus[i]["source"]]
         if stale:
@@ -412,7 +462,7 @@ def export(data_dir, work):
                 parked.append((message, line.get("reason", ""), line.get("suggestion", "")))
                 texts[archive, message_id] = None
                 continue
-            text, wrong, unusual = check_line(corpus[message], line)
+            text, wrong, unusual = check_line(corpus[message], line, widths)
             texts[archive, message_id] = text
             found += wrong
             warnings += unusual
@@ -435,6 +485,13 @@ def export(data_dir, work):
     return count, parked, errors, warnings
 
 
+def built_widths():
+    path = ROOT / "dist/fonts/CKingMsg_bffnt.szs"
+    if not path.is_file():
+        raise FileNotFoundError(f"{path} not found; run tools/build_font.py --write first")
+    return font_widths(path.read_bytes())
+
+
 def main():
     data_dir, work = ROOT / "data", ROOT / "work"
     command = sys.argv[1] if len(sys.argv) == 2 else None
@@ -452,7 +509,7 @@ def main():
             for name in ("todo", "partial", "translated", "changes", "approved"):
                 print(f"{name}: {len(states[name])} {' '.join(states[name])}".rstrip())
         elif command == "export":
-            count, parked, errors, warnings = export(data_dir, work)
+            count, parked, errors, warnings = export(data_dir, work, built_widths())
             for line in [f"warning: {w}" for w in warnings] + [f"error: {e}" for e in errors]:
                 print(line)
             print(f"{count} lines exported, {len(parked)} parked (work/parked.md), {len(errors)} errors")

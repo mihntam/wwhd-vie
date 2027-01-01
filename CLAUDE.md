@@ -59,13 +59,32 @@ together with the layout texts, final pass. The groundwork runs while the user t
 
 - Two levels only: the lead is the main session; translators, reviewers and other subagents work under it.
   Subagents start no subagents. At most 4 run at once.
-- The reviewer of a batch is never its translator. Technical checks run before the review.
-- A subagent writes only its own batch or result files and does not run git.
+- The lead is a thin orchestrator. It reads ticket status, batch status and short reports, not source texts, code or
+  full diffs. Exception: the check for game data before a commit or push.
+- Hand over a whole ticket or batch, never small chores: the lead does a chore of a few commands itself. The prompt
+  names the ticket or batch, the worktree, the files the subagent may write and the model. The subagent reads the
+  rest itself.
+- The reviewer of a batch or ticket is never its worker. Technical checks run before the review.
+- A subagent writes only the files named in its prompt and runs no git command that changes anything.
 - Only the lead writes shared tables, exports and commits, and talks to the user.
-- A batch gets at most two correction rounds. Lines that still fail are parked.
+- The worker runs the tests and technical checks and fixes its own errors before it reports.
+- One reviewer covers both the standards and the spec. It runs the checks again on its own, writes its findings to a
+  file and ends with the verdict `approved` or `changes`. The file of a batch is `work/R/<batch>.json`, that of a
+  ticket `work/reviews/NN-name.md`; never a temporary folder.
+- On `changes`, the lead sends the path of the review file to the same worker, then asks the same reviewer to check the
+  fix. The lead does not read the findings.
+- A subagent reports in at most 10 lines: status or verdict, checks run, kinds of errors found, open questions.
+- After an export, the lead runs `tools/validate.py` once and passes any errors to the worker of that batch.
+- A batch or ticket gets at most two correction rounds. Then park the lines that still fail, or ask the user about the
+  ticket.
 - If the same kind of error appears in 3 or more batches, open no new batch until the cause is fixed.
 - Keep progress in files, so that a new session can resume from them alone: ticket status in `docs/tasks/`,
   batch state in `work/`.
+- Always pass `model` when starting a subagent; without it the subagent inherits the lead's model.
+  - `haiku`: menu, item and sign texts, and large mechanical jobs.
+  - `sonnet`: tool code, code review, research, dialogue translation, and review of haiku's texts.
+  - `opus`: dialogue review and story-critical scenes only.
+  - If a model fails a task twice, move that task up one model.
 - Parked lines do not stop the work. Collect them in one list, each with its reason and a suggested answer.
 - After each wave, report briefly to the user: about 10 sample lines and the open questions.
 
@@ -166,15 +185,15 @@ the pack: fonts, speaker ids and text boxes.
   removed and an altered token before the first batch. This value passed such a test:
   `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
 - After the skill's `validate.js`, run `tools/validate.py` to check pronouns per speaker and listener,
-  token order, missing glyphs and line width. Line width is not implemented yet.
+  token order, missing glyphs and line width.
 - Do not use the cheapest worker models for dialogue.
 - Do not run the skill's install step: this environment has no game.
 - The lead exports reviewed batches to `data/translation/` (ids and Vietnamese only).
 
 ## Line breaks
 
-Planned, not implemented. Write the tool after the user confirmed the fonts and the line width in the game,
-because it needs both. The measurements are in `docs/pack-findings.md`.
+`tools/linewrap.py` does this on export and needs `dist/fonts/` (`build_font.py --write`). The measurements, and which
+of them were seen in the game, are in `docs/pack-findings.md`.
 
 - A translation may have more or fewer lines than the source.
 - In `work/corpus.jsonl`, join soft line breaks in dialogue into running text and mark only where a new

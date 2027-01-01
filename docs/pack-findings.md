@@ -38,6 +38,43 @@ messages that change the text size and without counting icons or values that the
 Use 862 as the limit, the widest line seen to fit in the game (see below). The message layout agrees: its pane is 700 wide and draws `CKingMsg` at 0.8 of
 its size, which is 875 of these units.
 
+### Window widths
+
+Measured on 2027-01-01 from the style list of `CKing_msbp.szs` and the layouts. The dialogue windows draw `CKingMsg`
+at 0.8 of its size, so a pane holds width / 0.8 units. Only style 298 was tried in the game.
+
+| Style | Window | Pane width | Lines | Units | Widest original line |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 298 | main message window | 700 | 4 | 875 | 862 seen to fit |
+| 293, 294, 295 | event window (item get and others) | 650 | 4, 1, 2 | 812 | 805 |
+| 299 | scroll (signs, posters, letters) | 650 | 4 | 812 | 812 |
+| 220, 221 | item menu explanations | 706 | 4 | 882 | 877 with reserves |
+| 292 | message without a window | 1100 | 3 | 1375 | 838 |
+| 302 | opening narration | 1100 | 2 | 1375 | 808 |
+| 403 | warp question | 700 | 4 | 875 | 551 |
+
+The choices of the main window have panes of their own (`T_Choise2_00`, `T_Choise3_00`), 410 wide, which is 512
+units. The widest original choice line is 505.
+
+### Values that the game fills in
+
+`tools/linewrap.py` reserves room for them. None of these reserves was checked in the game:
+
+- The player's name: 272 units, 8 characters as wide as "W", the widest letter or digit (34; a few symbols are 35). The
+  limit of 8 characters is not in the pack.
+- Names of a bidder, items and a password: 354, the widest `ItemName` message.
+- Numbers: 96, 4 digits. Where the sentence around a number has no unit word, the widest form of the unit in
+  `unitString` is added (148 for Rupees). The pack does not say which value gets which unit.
+- The amount selectors: 269, the widest selector template in `unitString`.
+- Icons: 54, the widest advance in `CKingPic`.
+
+A translated unit that is wider than the English one raises its reserve.
+
+### Text size and choices
+
+`<c:0:2:XXXX>` sets the text size in percent. Four choice messages of the original have 5 lines in a box of 4 (07208, 07313,
+07316 and 10210); how the game shows them is not checked.
+
 ### Long lines in the game
 
 Seen in the game with the font test mod, main message window:
