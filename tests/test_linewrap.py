@@ -58,6 +58,11 @@ class WrapTest(unittest.TestCase):
         self.assertEqual(self.wrap("aaa  bbb  ccc", 80), ["aaa  bbb", "ccc"])
         self.assertEqual(self.wrap("aaa bbb "), ["aaa bbb"])
 
+    def test_compounds_stay_on_one_line(self):
+        self.assertEqual(self.wrap("aa kiếm thuật", 90), ["aa", "kiếm thuật"])
+        self.assertEqual(self.wrap("aa Kiếm thuật.", 100), ["aa", "Kiếm thuật."])
+        self.assertEqual(self.wrap("aa kiếm thuậtx", 90), ["aa kiếm", "thuậtx"])
+
     def test_tokens_stay_in_place(self):
         self.assertEqual(self.wrap(f"aaa {RED}bbbb{PLAIN} c"), ["aaa", f"{RED}bbbb{PLAIN} c"])
         # Tokens alone never start a line, and never stand on a line before a long word.

@@ -8,7 +8,7 @@ import json
 import re
 
 from bffnt import Font
-from extract import TOKEN, sarc_files, yaz0_decompress
+from extract import ROOT, TOKEN, sarc_files, yaz0_decompress
 
 BOX_LINES = 4
 # In the text of a batch, a line that starts with this is an empty line inside a box. The original text has no "~".
@@ -23,10 +23,10 @@ LIMITS = {298: 862, 293: 805, 294: 805, 295: 805, 299: 812, 220: 877, 221: 877, 
 # The player's name: 8 characters, each as wide as "W", the widest letter or digit (34). The limit of 8 is not in
 # the pack and not verified: the console's keyboard enforces it.
 NAME_WIDTH = 8 * 34
-# The values <c:2:TYPE:> that the sentences around them show to be names: a bidder, items and a password. They stay
-# English; the widest item name of the pack, "Triforce of Courage", is 354.
+# The values <c:2:TYPE:> that the sentences around them show to be names: a bidder, items and a password. The
+# widest item name of data/glossary.csv, with a capital first letter, is 461.
 NAMED_VALUES = {"3", "4", "9", "12", "21", "26"}
-VALUE_WIDTH = 354
+VALUE_WIDTH = 461
 # All other values are numbers: 4 digits of 24, enough for the largest wallet.
 NUMBER_WIDTH = 4 * 24
 # Where the sentence has no unit word of its own, the game probably adds one from unitString to the number. Which unit
@@ -42,6 +42,12 @@ SELECTORS = {str(kind) for kind in range(34, 40)}
 SELECTOR_WIDTH = 269
 # An icon (<c:3:...>): the widest advance in the icon font CKingPic, whose line height is that of CKingMsg.
 ICON_WIDTH = 54
+# Words of several syllables that stay on one line, one per line of the file.
+# shortcut: a list, not a dictionary; add a word when a break inside it shows up.
+COMPOUNDS = (ROOT / "data/compounds.txt").read_text(encoding="utf-8").split("\n")
+COMPOUND = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(word) for word in sorted(COMPOUNDS, key=len, reverse=True) if word)
+                      + r")(?!\w)", re.IGNORECASE)
+GLUE = "\x00"
 
 
 def font_widths(member):
@@ -106,7 +112,8 @@ def wrap(line, widths, limit, size=100):
     Tokens stay with their word. A word that is wider than the limit gets a line of its own.
     """
     lines, current = [], None
-    for word in line.split(" "):
+    line = COMPOUND.sub(lambda match: match.group().replace(" ", GLUE), line)
+    for word in (part.replace(GLUE, " ") for part in line.split(" ")):
         joined = word if current is None else f"{current} {word}"
         # Never break before spaces or tokens alone, and never leave a line without anything to see.
         if (current is not None and measure(word, widths)[0] and measure(current, widths, size)[0]
