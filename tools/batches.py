@@ -434,18 +434,26 @@ def exported(data_dir, archive):
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
+def read_sources(data_dir):
+    return {f"{path.stem}:{m['id']}": m["text"] for path in (data_dir / "source").glob("*.json")
+            for f in json.loads(path.read_text(encoding="utf-8"))["files"] for m in f["messages"]}
+
+
+def stale_error(batch, corpus, sources):
+    stale = [i for i in batch["ids"] + batch["parked"] if sources.get(i) != corpus[i]["source"]]
+    return f"{batch['name']}: the source text changed since the batch was made, such as {stale[0]}" if stale else None
+
+
 def export(data_dir, work, widths):
     """Write the approved batches without errors. Return (number of exported lines, parked lines, errors, warnings)."""
     with (work / "corpus.jsonl").open(encoding="utf-8") as file:
         corpus = {entry["id"]: entry for entry in map(json.loads, file)}
-    sources = {f"{path.stem}:{m['id']}": m["text"] for path in (data_dir / "source").glob("*.json")
-               for f in json.loads(path.read_text(encoding="utf-8"))["files"] for m in f["messages"]}
+    sources = read_sources(data_dir)
     changes, parked, errors, warnings = defaultdict(dict), [], [], []
     widths = with_units(widths, data_dir)
     for batch in read_manifest(work):
-        stale = [i for i in batch["ids"] + batch["parked"] if sources.get(i) != corpus[i]["source"]]
-        if stale:
-            errors.append(f"{batch['name']}: the source text changed since the batch was made, such as {stale[0]}")
+        if stale := stale_error(batch, corpus, sources):
+            errors.append(stale)
             continue
         for message in batch["parked"]:
             parked.append((message, reason_of(corpus[message]), ""))
@@ -488,16 +496,22 @@ def export(data_dir, work, widths):
 
 
 def check_batches(data_dir, work, widths, names):
-    """Run the checks of export and validate.py on batches, whatever their state. Return (errors, warnings)."""
+    """Run the checks of export and validate.py on batches, whatever their state. Return (errors, warnings).
+
+    Only validate.py checks the letters of layout texts, because each pane has its own font.
+    """
     with (work / "corpus.jsonl").open(encoding="utf-8") as file:
         corpus = {entry["id"]: entry for entry in map(json.loads, file)}
-    errors, warnings = [], []
+    errors, warnings, sources = [], [], read_sources(data_dir)
     pronouns, glossary = (read_csv(data_dir / name, errors) for name in ("pronouns.csv", "glossary.csv"))
     widths = with_units(widths, data_dir)
     manifest = {batch["name"]: batch for batch in read_manifest(work)}
     for name in names:
         if name not in manifest:
             errors.append(f"{name}: no such batch")
+            continue
+        if stale := stale_error(manifest[name], corpus, sources):
+            errors.append(stale)
             continue
         lines, found = read_lines(work, manifest[name])
         errors += found + [f"{message}: not translated" for message in manifest[name]["ids"] if message not in lines]
