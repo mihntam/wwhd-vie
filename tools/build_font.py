@@ -1,41 +1,127 @@
-"""Check that the game's Latin fonts can be rewritten, and render them for a look.
+"""Add the Vietnamese letters to the game's fonts, and render them for a look.
 
-Usage: python3 tools/build_font.py
-
-Reads the three Latin fonts from original/permanent_2d_UsEnglish.pack, checks that each one comes back byte
-for byte and that its free cells are blank, and writes dist/preview/<font>.png with A-Z and a-z.
-
-NOT IMPLEMENTED: the Vietnamese letters. What follows is the plan for them. Follow "Font approach" in
-CLAUDE.md: new letters are composed from each font's own glyphs and marks.
+Usage: python3 tools/build_font.py [--write]
 
 Inputs:
-  original/permanent_2d_UsEnglish.pack  the CKing* fonts (BFFNT with GX2-tiled sheets), read-only
-  fonts/offsets.json                    mark offsets per letter, tuned by hand
-  data/source/*.json                    to see which kanji and kana no message uses
+  original/permanent_2d_UsEnglish.pack  the CKing* fonts, messages and layouts, read-only
+  fonts/offsets.json                    how to compose each letter, tuned by hand (see tools/glyphs.py)
 
 Outputs:
-  a PNG per font with its new letters next to the original a-z and A-Z, for the user's approval
-  (all 134 letters for CKingMsg and CKingMain, only the added ones for CKingMainL)
-  dist/fonts/<name>_bffnt.szs           after approval: changed font archives for build_mod.py
+  dist/preview/<font>.png        A-Z, a-z, the Vietnamese letters and sample text
+  dist/fonts/<font>_bffnt.szs    only with --write, for build_mod.py. Use it after the user approved the
+                                 preview.
 
-Checks:
-  - all 134 accented Vietnamese letters map to a glyph (CKingMainL: only the letters its texts need)
-  - every original Latin glyph, and every character that a message uses, is unchanged
-  - sheet size, sheet count and texture format stay as they were
-  - no glyph is clipped by its cell, and widths are set for every new glyph
-  - decoding and re-encoding an unchanged sheet gives the original bytes
+Letters go to free cells first, and then to kanji cells that no message and no layout uses. Before anything is
+written, the new font is read back: every letter must have its glyph and width, and every other character must
+be unchanged. Each original font must also come back byte for byte.
+
+Only fonts with an entry in fonts/offsets.json get letters. CKingMain and CKingMainL have none yet (ticket 04).
 """
 
+import argparse
+import json
 import struct
 import sys
+import unicodedata
 import zlib
 
-from bffnt import Font
-from extract import ROOT, FormatError, sarc_files, yaz0_decompress
+from bffnt import Font, sections
+from build_mod import sarc_replace, yaz0_compress
+from extract import ROOT, TOKEN, FormatError, msbt_files, parse_msbt, sarc_files, yaz0_decompress
+from glyphs import Composer
 
 FONTS = ("CKingMsg", "CKingMain", "CKingMainL")
 PREVIEW = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"]
 MARGIN = 8
+SAMPLES = ["Ngày xửa ngày xưa, có một vương quốc ẩn giấu",
+           "quyền năng của các vị thần. Lễ hội bắt đầu!",
+           "Nghỉ ngơi đi, chiếc thuyền đỏ sẽ đưa cậu đi.",
+           "THANH KIẾM BẬC THẦY - ĐẢO TIỀN ĐỒN - NỮ THẦN"]
+
+
+def vietnamese_letters():
+    """Return the 67 accented letters of each case, lower case first."""
+    tones = ["", "\u0300", "\u0301", "\u0309", "\u0303", "\u0323"]
+    lower = [unicodedata.normalize("NFC", base + tone) for base in "aăâeêioôơuưy" for tone in tones
+             if tone or base not in "aeiouy"] + ["đ"]
+    return lower + [letter.upper() for letter in lower]
+
+
+def used_characters(pack):
+    """Return every character in the messages and in the default texts of the layouts."""
+    used = set()
+    for member in pack.values():
+        for name, data in sarc_files(yaz0_decompress(member)).items():
+            if name.endswith(".msbt"):
+                for message in parse_msbt(data)["messages"]:
+                    used.update(TOKEN.sub("", message["text"]))
+            elif name.endswith(".bflyt"):
+                used.update(layout_text(data))
+    return used
+
+
+def layout_text(layout):
+    """Return the default texts of a layout, joined."""
+    if layout[:6] != b"FLYT\xfe\xff":
+        raise FormatError("not a big-endian layout")
+    texts = []
+    pos = struct.unpack_from(">H", layout, 6)[0]
+    while pos < len(layout):
+        magic, size = struct.unpack_from(">4sI", layout, pos)
+        if size < 8:
+            raise FormatError("a layout section has a bad size")
+        if magic == b"txt1":
+            # The text runs from its offset to the end of the section.
+            start = struct.unpack_from(">I", layout, pos + 0x64)[0]
+            texts.append(layout[pos + start:pos + size].decode("utf-16-be", errors="replace"))
+        pos += size
+    return "".join(texts)
+
+
+def add_letters(font, recipe, used):
+    """Add the letters of the recipe to the font. Return {letter: pixel rows} and the replaced characters."""
+    composer = Composer(font, recipe)
+    # Compose everything first, because drawing may overwrite a cell.
+    glyphs = {letter: composer.glyph(letter) for letter in recipe["letters"]}
+    present = glyphs.keys() & font.characters.keys()
+    if present:
+        raise ValueError(f"the font already has {''.join(sorted(present))}")
+    unused = sorted(c for c in font.characters if "\u4e00" <= c <= "\u9fff" and c not in used)
+    replaced = []
+    for letter, (rows, width) in glyphs.items():
+        if len(font.widths) < font.cell_count:
+            cell = len(font.widths)
+            font.widths.append(width)
+        elif unused:
+            replaced.append(unused.pop())
+            cell = font.characters.pop(replaced[-1])
+            font.widths[cell] = width
+        else:
+            raise ValueError("no cell is left for more letters")
+        font.characters[letter] = cell
+        font.draw(cell, rows)
+    return {letter: rows for letter, (rows, _) in glyphs.items()}, replaced
+
+
+def check_font(before, after, letters, replaced):
+    """Raise FormatError unless the font data differs only by the letters and the replaced characters."""
+    old, new = Font(before), Font(after)
+    if new.characters.keys() != old.characters.keys() - set(replaced) | letters.keys():
+        raise FormatError("the new font has other characters than planned")
+    for character, cell in old.characters.items():
+        if character not in replaced and (new.characters[character] != cell or new.widths[cell] != old.widths[cell]
+                                          or new.glyph(cell) != old.glyph(cell)):
+            raise FormatError(f"{character!r} was changed by mistake")
+    for letter, rows in letters.items():
+        drawn = new.glyph(new.characters[letter])
+        # The texture format loses most where two glyphs share a block: up to 63 in a few edge pixels.
+        if max(abs(a - b) for r, q in zip(rows, drawn) for a, b in zip(r, q)) > 64:
+            raise FormatError(f"{letter} does not read back as drawn")
+    # Sheet size, sheet count, format and position
+    sheets = [next(data[pos:pos + 32] for magic, pos, _ in sections(data) if magic == b"TGLP")
+              for data in (before, after)]
+    if sheets[0] != sheets[1]:
+        raise FormatError("the sheets changed their layout")
 
 
 def text_image(font, lines):
@@ -69,29 +155,51 @@ def png(width, height, pixels):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Add the Vietnamese letters to the game's fonts.")
+    parser.add_argument("--write", action="store_true", help="also write dist/fonts for build_mod.py")
+    args = parser.parse_args()
     path = ROOT / "original/permanent_2d_UsEnglish.pack"
     if not path.is_file():
         sys.exit(f"Pack not found: {path}")
-    out = ROOT / "dist/preview"
-    out.mkdir(parents=True, exist_ok=True)
-    failed = False
+    previews, out = ROOT / "dist/preview", ROOT / "dist/fonts"
+    previews.mkdir(parents=True, exist_ok=True)
     try:
+        recipes = json.loads((ROOT / "fonts/offsets.json").read_text(encoding="utf-8"))
         pack = sarc_files(path.read_bytes())
+        used = used_characters(pack)
+        built = {}
         for name in FONTS:
-            data = sarc_files(yaz0_decompress(pack[f"{name}_bffnt.szs"]))[f"{name}.bffnt"]
+            member = pack[f"{name}_bffnt.szs"]
+            archive = yaz0_decompress(member)
+            data = sarc_files(archive)[f"{name}.bffnt"]
             font = Font(data)
-            same = font.to_bytes() == data
-            free = range(len(font.widths), font.cell_count)
-            inked = [i for i in free if any(map(any, font.glyph(i)))]
-            failed |= not same or bool(inked)
-            (out / f"{name}.png").write_bytes(png(*text_image(font, PREVIEW)))
-            print(f"{name}: {'same bytes' if same else 'DIFFERS'} after rewriting, "
-                  f"{len(free)} free cells, {len(inked)} of them not blank")
-    except (FormatError, KeyError, struct.error) as error:
-        sys.exit(f"Error: cannot read the fonts of the pack: {error!r}")
-    print(f"Previews: {out}")
-    return 1 if failed else 0
+            if font.to_bytes() != data:
+                raise FormatError(f"{name} does not come back byte for byte")
+            lines = PREVIEW
+            if name in recipes:
+                letters, replaced = add_letters(font, recipes[name], used)
+                new = font.to_bytes()
+                check_font(data, new, letters, replaced)
+                font = Font(new)
+                wanted = vietnamese_letters()
+                missing = [letter for letter in wanted if letter not in font.characters]
+                if missing:
+                    raise ValueError(f"{name} has no {''.join(missing)}")
+                lines = PREVIEW + [" ".join(wanted[i:i + 23]) for i in range(0, len(wanted), 23)] + SAMPLES
+                built[f"{name}_bffnt.szs"] = yaz0_compress(sarc_replace(archive, {f"{name}.bffnt": new}), member[8:16])
+                print(f"{name}: {len(letters)} new letters, {len(replaced)} of them in cells of unused kanji")
+            else:
+                print(f"{name}: no letters yet")
+            (previews / f"{name}.png").write_bytes(png(*text_image(font, lines)))
+    except (FormatError, KeyError, ValueError, OSError, struct.error) as error:
+        sys.exit(f"Error: cannot build the fonts: {error!r}")
+    print(f"Previews: {previews}")
+    if args.write:
+        out.mkdir(parents=True, exist_ok=True)
+        for name, data in built.items():
+            (out / name).write_bytes(data)
+        print(f"Fonts: {out}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

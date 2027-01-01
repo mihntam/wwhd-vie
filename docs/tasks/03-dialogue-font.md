@@ -11,9 +11,9 @@ sees them in a preview next to the original letters and approves them.
 
 **Status:** ready-for-agent
 
-- [ ] All 134 accented letters map to a glyph with a width
-- [ ] Every original Latin glyph, and every character that a message uses, is unchanged
-- [ ] Reused kanji or kana cells are checked against all messages and the default texts in the layouts
-- [ ] Sheet size, sheet count and format are unchanged, and no glyph is clipped by its cell
-- [ ] Mark offsets are data that can be tuned by hand
+- [x] All 134 accented letters map to a glyph with a width
+- [x] Every original Latin glyph, and every character that a message uses, is unchanged
+- [x] Reused kanji or kana cells are checked against all messages and the default texts in the layouts
+- [x] Sheet size, sheet count and format are unchanged, and no glyph is clipped by its cell
+- [x] Mark offsets are data that can be tuned by hand
 - [ ] **The user approved the preview image**
