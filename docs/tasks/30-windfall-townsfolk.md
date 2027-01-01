@@ -18,6 +18,8 @@ one file per batch.
 | --- | --- | --- | --- |
 | d082, d083, d084, d085, d090, d086, d087, d088, d089 | 270 | haiku | haiku |
 
+d082 was translated, reviewed and exported together with wave 29. Eight batches are left.
+
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 
 - [ ] Every batch was approved by a reviewer who did not translate it
