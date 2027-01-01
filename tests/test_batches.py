@@ -177,6 +177,27 @@ class WorkflowTest(unittest.TestCase):
             self.assertTrue(any(error in e for e in errors), errors)
             self.assertEqual(self.exported(), {})
 
+    def test_check_before_the_review(self):
+        batches.make(self.data, self.work)
+        self.table("pronouns.csv", ["Orca,Link,ta,con,mày,all,approved,"])
+        self.table("glossary.csv", ["sword,,kiếm,,approved,"])
+        text = "{} <c:0:3:0001>kiếm<c:0:3:ffff>."
+        self.translate("d001", {f"message_msbt:{i:05}": {"vi": text.format("Dòng")} for i in range(25)}, verdict=None)
+        self.assertEqual(batches.check_batches(self.data, self.work, WIDTHS, ["d001"]), ([], []))
+        self.translate("d001", {"message_msbt:00001": {"vi": text.format("mày")}, "message_msbt:00002": {"vi": "Dòng"},
+                                "message_msbt:00003": {"vi": "UNCLEAR"}, "message_msbt:00004": {"id": "message_msbt:00006"},
+                                "message_msbt:00005": {"vi": text.format("\uffff")}}, verdict=None)
+        errors, warnings = batches.check_batches(self.data, self.work, WIDTHS, ["d001", "d999"])
+        for part in ("00001: forbidden pronoun 'mày'", "00002: tokens differ", "00003: parked without a reason", "00004: not translated",
+                     "d999: no such batch"):
+            self.assertTrue(any(part in e for e in errors), (part, errors))
+        self.assertTrue(any("00000: glossary term 'kiếm' is not used" in w for w in warnings), warnings)
+        self.assertTrue(any("00005: letters missing" in w for w in warnings), warnings)
+        self.assertEqual(self.exported(), {})
+        self.source("message_msbt", {"00001": "New"})
+        errors, _ = batches.check_batches(self.data, self.work, WIDTHS, ["d001"])
+        self.assertTrue(any("source text changed" in e for e in errors), errors)
+
     def test_kept_line_breaks(self):
         batches.make(self.data, self.work)
         self.translate("l001", {"Menu_00_msbt:T_A": {"vi": "Thoát?"}})

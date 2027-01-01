@@ -188,7 +188,7 @@ Bomb Shop,place,Bomb Shop,,approved,
 Chu Jelly Juice Shop,place,Chu Jelly Juice Shop,,approved,
 Mail Center,place,Mail Center,,approved,
 Beedle's Shop Ship,place,Beedle's Shop Ship,,approved,
-Aryll's Lookout,place,Aryll's Lookout,,approved,
+Aryll's Lookout,place,Đài quan sát của Aryll,,approved,Nickname that Aryll made up
 Telescope,item,Telescope,ống nhòm; kính viễn vọng,approved,User rule: names of items stay in English
 Grappling Hook,item,Grappling Hook,,approved,
 Pirate's Charm,item,Pirate's Charm,,approved,
@@ -389,7 +389,8 @@ sunken treasure,term,kho báu chìm,,approved,
 lighthouse,term,hải đăng,,approved,
 Rat,animal,Chuột,,approved,"Common animal, not a name"
 Crab,animal,Cua,,approved,"Common animal, not a name"
-Seagull,animal,Hải âu,,approved,"Common animal, not a name"
+seagull,animal,hải âu,mòng biển,approved,"Common animal, not a name"
+gull,animal,hải âu,mòng biển,approved,
 Wild Pig,animal,Lợn rừng,,approved,"Common animal, not a name"
 Compass,item,Compass,,approved,
 Big Key,item,Big Key,,approved,
@@ -405,3 +406,5 @@ Little Tipsters,proper name,Little Tipsters,,approved,Nickname of Potova and Joa
 goddess,term,nữ thần,,approved,
 ceremony,term,nghi lễ,,approved,
 Ferris wheel,term,vòng đu quay,,approved,
+targeting,term,nhắm mục tiêu,,approved,Locking the view on an enemy
+backflip,term,nhảy lộn ra sau,nhảy lộn ngược,approved,

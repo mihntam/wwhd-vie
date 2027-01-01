@@ -6,7 +6,7 @@ installed and run in the game; no build with a translation has been tested yet.
 ## Package layout
 
 ```
-wind-waker-vi.wwhdmod            (ZIP, renamed)
+wind-waker-vi-<version>.wwhdmod  (ZIP, renamed)
 ├─ manifest.json
 └─ content/Common/Pack/permanent_2d_UsEnglish.pack
 ```
@@ -40,7 +40,7 @@ Run `python3 tools/build_mod.py`. It stops if `tools/validate.py` finds an error
 
 ## Install on the game machine
 
-1. Copy `dist/wind-waker-vi.wwhdmod` to the game machine.
+1. Copy `dist/wind-waker-vi-<version>.wwhdmod` to the game machine.
 2. Open the settings (`F1`) > Mods > More > Install from a file or folder, and choose the file.
 3. Enable the mod. It is installed disabled unless you accept the review that opens.
 4. Choose English in Settings > Language. This is the language that the mod replaces.

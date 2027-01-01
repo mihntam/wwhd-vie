@@ -1,6 +1,6 @@
 # Hướng dẫn văn phong
 
-Trạng thái: đã duyệt ngày 2027-01-01. Chưa có câu mẫu nào được duyệt.
+Trạng thái: đã duyệt ngày 2027-01-01, kể cả các câu mẫu.
 
 ## Giọng văn
 
@@ -33,6 +33,7 @@ Trạng thái: đã duyệt ngày 2027-01-01. Chưa có câu mẫu nào được
 
 - Luôn tra `data/glossary.csv`. Gặp thuật ngữ mới thì báo cho lead; chỉ lead thêm dòng với trạng thái `proposed` để chờ duyệt.
 - Giữ tiếng Anh cho tên nhân vật, địa danh và vật phẩm, kể cả trong lời thoại: "Telescope", không phải "ống nhòm".
+- Biệt danh có nghĩa do nhân vật tự đặt thì dịch: "Aryll's Lookout" là "Đài quan sát của Aryll".
 - Chữ hoa trong bản gốc quyết định: "Bombs" là tên vật phẩm nên thành "Bomb", còn "bombs" trong câu là danh từ chung nên thành "bom".
 - Tên tiếng Anh không mang "s" số nhiều và không mang "'s" sở hữu: "20 Rupee", "các Korok", "lời nguyền của Ganon". Ngoại lệ: khi chúng nằm trong tên ở `data/glossary.csv`, như "Hero's Bow", "Iron Boots" hay "Killer Bees".
 - Không ghi kèm nghĩa trong ngoặc. Được thêm danh từ chung trước tên ngắn, như "đảo Windfall", nhưng không lặp nghĩa: không viết "đảo Windfall Island".
@@ -63,6 +64,7 @@ Trạng thái: đã duyệt ngày 2027-01-01. Chưa có câu mẫu nào được
 - Killer Bees: trẻ con ra vẻ giang hồ, dùng tiếng lóng nhẹ, không tục. Candy: 17 tuổi mà nói như thủy thủ già.
 - Salvatore: chán chường khi là chính mình. Khi đóng đô đốc có giọng ngoại quốc: nhại nhẹ bằng vài chữ, vẫn phải dễ đọc.
 - Tiếng lóng và phương ngữ chỉ gợi bằng từ ngữ, không viết sai chính tả hàng loạt.
+- Dùng từ phổ thông, không dùng từ riêng của một vùng: "nhanh" không "lẹ", "dùng" không "xài", "giúp" không "giùm", "trẻ con" không "con nít", "xem" không "coi", "to" không "bự", "nhé" không "ha".
 
 ## Mã điều khiển và xuống dòng
 
@@ -74,4 +76,15 @@ Trạng thái: đã duyệt ngày 2027-01-01. Chưa có câu mẫu nào được
 
 ## Câu mẫu đã duyệt
 
-Chưa có.
+Đã bỏ mã điều khiển và xuống dòng.
+
+- Aryll (`message_msbt:03006`): Sao? Sao nào?! Anh thích không? Vì anh là anh trai em nên em mới cho mượn món quà đặc biệt này! Anh sướng nhất rồi còn gì?! Hi hi hi!
+- Aryll (`message_msbt:03015`): L-Lỡ anh vào rừng rồi bị con chim to đùng đó tấn công thì làm sao?! Anh phải có gì để đánh đuổi nó chứ!!!
+- Grandma (`message_msbt:02003`): Đừng xịu mặt thế, cháu ngoan của bà! Cứ mặc thử đi. Hôm nay là ngày vui mà! Từ hôm nay, cháu đã bằng tuổi người anh hùng trẻ trong các truyền thuyết rồi đấy. Chỉ mặc một ngày thôi, đừng ỉu xìu thế. Phải hãnh diện lên chứ, cháu!
+- Grandma (`message_msbt:02058`): Quái vật nào lại nỡ bắt đi một đứa bé ngoan hiền, thơ dại như thế chứ?
+- Orca (`message_msbt:02383`): Kiếm có thể làm điều thiện, cũng có thể gây điều ác. Nó phản chiếu trái tim người cầm nó. ...Nhưng e là con chưa thể có kiếm khi chưa học xong những điều căn bản!
+- Sturgeon (`message_msbt:02420`): Ầm ĩ quá! Chú không im lặng được à!? Đồ đạc trên kệ của tôi rơi hết cả rồi, cái đồ phá làng phá xóm!
+- Tetra (`message_msbt:03110`): Còn đứng ngây ra đó làm gì! Đi thôi! Phải trả con chim đó cả vốn lẫn lời!
+- Quill (`message_msbt:03205`): Thôi nào! Ý tôi chỉ là, giá mà đám hải tặc to xác, dữ dằn các anh đừng mò đến hòn đảo yên bình này... Thì cô bé tội nghiệp kia đã chẳng bị con chim đó quắp đi.
+- Gonzo (`message_msbt:03221`): Nghe này, nhóc tép, cô chủ bảo sao thì là vậy, nên có gì cần làm thì làm cho nhanh, nghe chưa?
+- Niko (`message_msbt:03222`): Ê, nhóc tép! Nhóc sắp làm lính mới trên tàu hải tặc bọn anh hả? ...Vì lính mới nào cũng phải nghe lệnh anh đấy!

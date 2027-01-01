@@ -4,7 +4,7 @@ Record the mod version, game version, result and a screenshot for each failure.
 
 ## Install
 
-- [ ] The mod manager accepts `wind-waker-vi.wwhdmod` and shows the right name and version.
+- [ ] The mod manager accepts `wind-waker-vi-<version>.wwhdmod` and shows the right name and version.
 - [ ] The mod is enabled, English is selected, and the game was restarted.
 - [ ] The log has a `[text]` line for `permanent_2d_UsEnglish.pack` with the expected number of our
       messages. If the pack has every message, the file is read unmerged and this line may be absent.

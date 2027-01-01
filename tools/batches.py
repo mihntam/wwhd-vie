@@ -3,6 +3,7 @@
 Usage:
   python3 tools/batches.py make     write the corpus and the batches; refuses to change a batch that was started
   python3 tools/batches.py status   show the state of every batch
+  python3 tools/batches.py check <batch>...  check translated batches before the review; writes nothing
   python3 tools/batches.py export   write the reviewed batches to data/translation/ and list the parked lines
 
 Inputs:
@@ -38,7 +39,8 @@ from collections import defaultdict
 
 from extract import ROOT
 from linewrap import CHOICE, LIMITS, SPACER, check_boxes, check_widths, font_widths, with_units, wrap
-from validate import BOX_LINES, DIALOGUE, check_message, plain, read_csv, used_terms
+from validate import (BOX_LINES, DIALOGUE, check_glossary, check_message, check_pronouns, plain, read_csv,
+                      used_terms)
 
 SMALLEST, LARGEST = 20, 40
 CONTEXT = 5
@@ -432,18 +434,26 @@ def exported(data_dir, archive):
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
+def read_sources(data_dir):
+    return {f"{path.stem}:{m['id']}": m["text"] for path in (data_dir / "source").glob("*.json")
+            for f in json.loads(path.read_text(encoding="utf-8"))["files"] for m in f["messages"]}
+
+
+def stale_error(batch, corpus, sources):
+    stale = [i for i in batch["ids"] + batch["parked"] if sources.get(i) != corpus[i]["source"]]
+    return f"{batch['name']}: the source text changed since the batch was made, such as {stale[0]}" if stale else None
+
+
 def export(data_dir, work, widths):
     """Write the approved batches without errors. Return (number of exported lines, parked lines, errors, warnings)."""
     with (work / "corpus.jsonl").open(encoding="utf-8") as file:
         corpus = {entry["id"]: entry for entry in map(json.loads, file)}
-    sources = {f"{path.stem}:{m['id']}": m["text"] for path in (data_dir / "source").glob("*.json")
-               for f in json.loads(path.read_text(encoding="utf-8"))["files"] for m in f["messages"]}
+    sources = read_sources(data_dir)
     changes, parked, errors, warnings = defaultdict(dict), [], [], []
     widths = with_units(widths, data_dir)
     for batch in read_manifest(work):
-        stale = [i for i in batch["ids"] + batch["parked"] if sources.get(i) != corpus[i]["source"]]
-        if stale:
-            errors.append(f"{batch['name']}: the source text changed since the batch was made, such as {stale[0]}")
+        if stale := stale_error(batch, corpus, sources):
+            errors.append(stale)
             continue
         for message in batch["parked"]:
             parked.append((message, reason_of(corpus[message]), ""))
@@ -485,6 +495,44 @@ def export(data_dir, work, widths):
     return count, parked, errors, warnings
 
 
+def check_batches(data_dir, work, widths, names):
+    """Run the checks of export and validate.py on batches, whatever their state. Return (errors, warnings).
+
+    Only validate.py checks the letters of layout texts, because each pane has its own font.
+    """
+    with (work / "corpus.jsonl").open(encoding="utf-8") as file:
+        corpus = {entry["id"]: entry for entry in map(json.loads, file)}
+    errors, warnings, sources = [], [], read_sources(data_dir)
+    pronouns, glossary = (read_csv(data_dir / name, errors) for name in ("pronouns.csv", "glossary.csv"))
+    widths = with_units(widths, data_dir)
+    manifest = {batch["name"]: batch for batch in read_manifest(work)}
+    for name in names:
+        if name not in manifest:
+            errors.append(f"{name}: no such batch")
+            continue
+        if stale := stale_error(manifest[name], corpus, sources):
+            errors.append(stale)
+            continue
+        lines, found = read_lines(work, manifest[name])
+        errors += found + [f"{message}: not translated" for message in manifest[name]["ids"] if message not in lines]
+        for message, line in lines.items():
+            entry = corpus[message]
+            if "UNCLEAR" in line["vi"]:
+                if not line.get("reason"):
+                    errors.append(f"{message}: parked without a reason")
+                continue
+            text, wrong, unusual = check_line(entry, line, widths)
+            errors += wrong
+            warnings += unusual
+            check_glossary(entry["source"], text, glossary, message, errors, warnings)
+            if DIALOGUE.fullmatch(message.split(":")[0]):
+                check_pronouns(text, entry, pronouns, message, errors)
+                missing = set(plain(text)) - widths.keys() - {"\n"}
+                if missing:
+                    warnings.append(f"{message}: letters missing from the font: {''.join(sorted(missing))}")
+    return errors, warnings
+
+
 def built_widths():
     path = ROOT / "dist/fonts/CKingMsg_bffnt.szs"
     if not path.is_file():
@@ -494,7 +542,7 @@ def built_widths():
 
 def main():
     data_dir, work = ROOT / "data", ROOT / "work"
-    command = sys.argv[1] if len(sys.argv) == 2 else None
+    command = sys.argv[1] if len(sys.argv) == 2 or sys.argv[1:2] == ["check"] and len(sys.argv) > 2 else None
     try:
         if command == "make":
             manifest, silent = make(data_dir, work)
@@ -508,6 +556,12 @@ def main():
                 states[state(work, batch)].append(batch["name"])
             for name in ("todo", "partial", "translated", "changes", "approved"):
                 print(f"{name}: {len(states[name])} {' '.join(states[name])}".rstrip())
+        elif command == "check" and len(sys.argv) > 2:
+            errors, warnings = check_batches(data_dir, work, built_widths(), sys.argv[2:])
+            for line in [f"warning: {w}" for w in warnings] + [f"error: {e}" for e in errors]:
+                print(line)
+            print(f"{len(errors)} errors, {len(warnings)} warnings")
+            return 1 if errors else 0
         elif command == "export":
             count, parked, errors, warnings = export(data_dir, work, built_widths())
             for line in [f"warning: {w}" for w in warnings] + [f"error: {e}" for e in errors]:
@@ -515,7 +569,7 @@ def main():
             print(f"{count} lines exported, {len(parked)} parked (work/parked.md), {len(errors)} errors")
             return 1 if errors else 0
         else:
-            sys.exit("Usage: python3 tools/batches.py make|status|export")
+            sys.exit("Usage: python3 tools/batches.py make|status|check <batch>...|export")
     except (ValueError, FileNotFoundError) as error:
         sys.exit(f"error: {error}")
     return 0
