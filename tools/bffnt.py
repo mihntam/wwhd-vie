@@ -116,7 +116,7 @@ def encode_block(pixels, original):
 class Font:
     """characters is {character: glyph index}; widths is a list of (left, glyph width, advance) per glyph.
 
-    Both are only for reading: to_bytes() writes the sheets, not the tables.
+    Both can be changed. to_bytes() then writes new tables and keeps the sheets where they are.
     """
 
     def __init__(self, data):
@@ -149,6 +149,7 @@ class Font:
         if first or following:
             raise FormatError("unsupported width table")
         self.widths = [struct.unpack_from(">b2B", data, found[b"CWDH"] + 16 + 3 * i) for i in range(last + 1)]
+        self._read_tables = dict(self.characters), list(self.widths)
         self._addresses = [block_addresses(self.sheet_width // 4, self.sheet_height // 4, i)
                            for i in range(sheet_count)]
         self.sheets = [self._read_sheet(i) for i in range(sheet_count)]
@@ -181,7 +182,58 @@ class Font:
                 original = self._data[at:at + 8]
                 pixels = b"".join(image[row:row + 4] for row in rows)
                 out[at:at + 8] = original if pixels == decode_block(original) else encode_block(pixels, original)
+        return bytes(out) if (self.characters, self.widths) == self._read_tables else self._with_tables(out)
+
+    def _with_tables(self, font):
+        """Return the font with its width table and character tables written anew."""
+        if len(self.widths) > self.cell_count:
+            raise ValueError("more widths than glyph cells")
+        if any(not 0 <= glyph < len(self.widths) for glyph in self.characters.values()):
+            raise ValueError("a character has no glyph width")
+        left = {ord(character): glyph for character, glyph in self.characters.items()}
+        if any(code > 0xFFFF for code in left):
+            raise ValueError("the font format has no characters above U+FFFF")
+        out = bytearray()
+        tables = {b"CWDH": [], b"CMAP": []}
+        found = list(sections(self._data))
+        last_map = max(pos for magic, pos, _ in found if magic == b"CMAP")
+        out += font[:found[0][1]]
+        for magic, pos, size in found:
+            if magic == b"CWDH":
+                body = struct.pack(">2HI", 0, len(self.widths) - 1, 0)
+                body += b"".join(struct.pack(">b2B", *width) for width in self.widths)
+            elif magic == b"CMAP":
+                body = self._character_table(pos, size, left, pos == last_map)
+            else:
+                out += font[pos:pos + size]
+                continue
+            tables[magic].append(len(out))
+            body += bytes(-len(body) % 4)
+            out += magic + struct.pack(">I", 8 + len(body)) + body
+        # Pointers lead to the content of a section, 8 bytes after its start.
+        for at, following in zip(tables[b"CMAP"], tables[b"CMAP"][1:] + [None]):
+            struct.pack_into(">I", out, at + 16, following + 8 if following else 0)
+        info = next(pos for magic, pos, _ in found if magic == b"FINF")
+        struct.pack_into(">2I", out, info + 24, tables[b"CWDH"][0] + 8, tables[b"CMAP"][0] + 8)
+        struct.pack_into(">I", out, 12, len(out))
         return bytes(out)
+
+    def _character_table(self, pos, size, left, is_last):
+        """Return the body of one character table, and take its characters out of left.
+
+        Tables keep their ranges. The last one lists all characters that the others do not cover.
+        """
+        first, last, method = struct.unpack_from(">3H", self._data, pos + 8)
+        if method == 2 and not is_last or is_last and method != 2:
+            raise FormatError("unsupported character tables")
+        if is_last:
+            pairs = sorted(left.items())
+            return (struct.pack(">4HIH", first, last, 2, 0, 0, len(pairs))
+                    + b"".join(struct.pack(">2H", *pair) for pair in pairs))
+        glyphs = [left.pop(code, 0xFFFF) for code in range(first, last + 1)]
+        if glyphs == list(range(glyphs[0], glyphs[0] + len(glyphs))):
+            return struct.pack(">4HIH", first, last, 0, 0, 0, glyphs[0])
+        return struct.pack(f">4HI{len(glyphs)}H", first, last, 1, 0, 0, *glyphs)
 
     def _cell(self, index):
         """Return (sheet image, offset of the first pixel of each row of the cell)."""
