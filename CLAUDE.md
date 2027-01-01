@@ -80,6 +80,8 @@ together with the layout texts, final pass. The groundwork runs while the user t
   when the tests pass, `tools/validate.py` reports no errors and an independent review agrees: the reviewer for
   batches, a code review for other tickets. Then update the local `dev`, and delete the branch, locally and on
   GitHub, and its worktree.
+- If a finished ticket still has a question for the user, leave its pull request open and ask first. Never merge and
+  ask afterwards.
 - Font previews, the pronoun and glossary tables, the style guide and the pilot also need the user's approval
   before the merge.
 
