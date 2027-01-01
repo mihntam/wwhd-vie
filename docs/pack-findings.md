@@ -157,8 +157,8 @@ The approach is in `CLAUDE.md`. "Unused" means that no message in the pack conta
 - In `CKingMsg`, the white part of a letter can use rows 3 to 46 of the 50 rows. Capitals start at row 11, and lower case
   without ascenders at row 19. So a capital has room for one mark above it: two marks stand side by side, with
   the circumflex or breve centered as in Â and Ă (the user asked for that) and the tone mark to its right.
-  All capitals keep their full height. In `CKingMain`, Ẵ, Ẫ, Ễ and Ỗ are 6 or 7 rows shorter, with flatter marks
-  above each other.
+  A tilde never stands beside another mark (the user ruled that out): Ẵ, Ẫ, Ễ and Ỗ have it centered on top, with
+  flatter marks on a letter that is 3 rows shorter in `CKingMsg`, and 6 or 7 rows shorter in `CKingMain`.
 - A few edge pixels differ by up to 77 of 255 from the drawn letter, because of the texture format.
 
 ## Message counts per speaker value
