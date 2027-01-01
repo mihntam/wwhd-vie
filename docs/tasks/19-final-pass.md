@@ -7,7 +7,7 @@ game.
 
 **Blocked by:**
 
-- [18 Translate menus and labels](18-layout-texts.md)
+- [18 Translate menu texts](18-layout-texts.md)
 - every wave ticket written by ticket 17
 
 **Status:** ready-for-agent

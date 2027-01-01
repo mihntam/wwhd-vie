@@ -134,8 +134,11 @@ the pack: fonts, speaker ids and text boxes.
   its second copy is empty. Keep one row for it.
 - Tone: a warm fairy tale, with pronouns that follow age and relationship. "Ta - ngươi" is for gods, Ganon and
   other majestic characters. "Mày - tao" needs separate approval.
-- Names of characters and places stay as they are. Items, titles and names with a clear meaning are
-  translated. Each one is still a glossary row that the user approves.
+- Names stay in English everywhere, also inside dialogue: characters, places and items, such as Telescope. So do
+  menu buttons and labels, such as Items, Back, Select, Save and Options. Translate the rest: dialogue, letters, signs,
+  item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
+  and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
+  Each name and title is still a glossary row that the user approves.
 - Only the user approves entries. New rows in `data/pronouns.csv` and `data/glossary.csv` start as
   `proposed`.
 - A batch has 20-40 messages and never cuts a scene. A scene of more than 40 messages is its own batch, or
