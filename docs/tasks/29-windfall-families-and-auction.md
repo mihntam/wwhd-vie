@@ -16,8 +16,7 @@ one file per batch.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d074, d075, d076, d077, d078 | 135 | sonnet | opus |
-| d079, d080, d081 | 91 | sonnet | opus |
+| d074, d075, d076, d077, d078, d079, d080, d081 | 226 | haiku | haiku |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

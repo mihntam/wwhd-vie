@@ -68,8 +68,11 @@ together with the layout texts, final pass. The groundwork runs while the user t
 - Hand over a whole ticket or batch, never small chores: the lead does a chore of a few commands itself. The prompt
   names the ticket or batch, the worktree, the files the subagent may write and the model. The subagent reads the
   rest itself.
-- Give one translator several batches of a wave, up to about 150 messages together, and give all of them to one
-  reviewer. Both still write one file per batch. The wave tickets name the groups.
+- Save tokens by grouping work. One translator takes all batches of a wave and one reviewer reviews them all, up to
+  about 300 messages each; split a larger wave. Both still write one file per batch. This rule wins over smaller groups.
+- Collect all corrections of a wave first, then ask for one second review that reads only the corrected lines.
+- Never start or resume an agent for a single line: collect such changes until the next review. Replace a term that
+  changes everywhere with a script, and give one reviewer a list of only the changed lines.
 - The lead writes no tool code or tests, not even a small fix in the middle of a ticket: a `sonnet` worker does.
 - The reviewer of a batch or ticket is never its worker. Technical checks run before the review.
 - A subagent writes only the files named in its prompt and runs no git command that changes anything.
@@ -88,10 +91,10 @@ together with the layout texts, final pass. The groundwork runs while the user t
 - Keep progress in files, so that a new session can resume from them alone: ticket status in `docs/tasks/`,
   batch state in `work/`.
 - Always pass `model` when starting a subagent; without it the subagent inherits the lead's model.
-  - `haiku`: menu, item and sign texts, and large mechanical jobs.
-  - `sonnet`: tool code, code review, research, dialogue translation, and review of haiku's texts.
-  - `opus`: dialogue review and story-critical scenes only.
-  - If a model fails a task twice, move that task up one model.
+  - `haiku`: all translation work, which is translating, correcting and reviewing batches, dialogue included.
+  - `sonnet`: investigate and fix a check, test or build that fails or shows a new warning, when the haiku worker could
+    not clear it. A `changes` verdict alone is no reason for it. Also tool code, its review and research.
+  - Do not use `opus` for subagents.
 - Parked lines do not stop the work. Collect them in one list, each with its reason and a suggested answer.
 - After each wave, report briefly to the user: about 10 sample lines and the open questions.
 
@@ -174,6 +177,7 @@ the pack: fonts, speaker ids and text boxes.
   Select, Save, Options and Sea Chart, stay in English too. Translate the rest: dialogue, letters, signs,
   item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
   and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
+  Exception: a place whose approved glossary row has a translation uses it, such as Hyrule Castle, "Lâu đài Hyrule".
   A descriptive nickname that a character makes up, such as Aryll's Lookout, is translated too.
   Each name and title is still a glossary row that the user approves.
 - Only the user approves entries. New rows in `data/pronouns.csv` and `data/glossary.csv` start as
@@ -200,7 +204,7 @@ the pack: fonts, speaker ids and text boxes.
   `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
 - After the skill's `validate.js`, run `tools/validate.py` to check pronouns per speaker and listener,
   token order, missing glyphs and line width.
-- Do not use the cheapest worker models for dialogue.
+- Choose worker models by the list in Roles, also for dialogue.
 - Do not run the skill's install step: this environment has no game.
 - The lead exports reviewed batches to `data/translation/` (ids and Vietnamese only).
 

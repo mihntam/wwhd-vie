@@ -130,7 +130,7 @@ Work in three stages.
 ### Orchestration
 
 - Two levels: the lead, and under it translators and reviewers. The reviewer of a batch is never its translator.
-- At most 4 subagents run at once. The cheapest models are not used for dialogue.
+- At most 4 subagents run at once. `haiku` does all translation work, dialogue included.
 - A subagent writes only its own batch files and does not run git.
 - A batch gets at most two correction rounds. Lines that still fail are parked.
 - If the same kind of error appears in 3 or more batches, the lead opens no new batch until the cause is fixed.
