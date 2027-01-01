@@ -65,6 +65,14 @@ class BuildFontTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no cell"):
             build(font_data(64), used="一丁")
 
+    def test_unused_kana_make_room_after_kanji(self):
+        font = Font(font_data(64))
+        font.characters = {"A": 0, "B": 1, "C": 2, "一": 3, "ア": 4, "あ": 5}
+        data = font.to_bytes()
+        for used, expected in (("", "一"), ("一", "ア"), ("一ア", "あ")):
+            with self.subTest(used=used):
+                self.assertEqual(build(data, used=used)[1], [expected])
+
     def test_other_characters_are_checked(self):
         data = font_data()
         font = Font(data)

@@ -11,8 +11,8 @@ Outputs:
   dist/fonts/<font>_bffnt.szs    only with --write, for build_mod.py. Use it after the user approved the
                                  preview.
 
-Letters go to free cells first, and then to cells of kanji and kana that no message uses, and no layout in this
-font. Before anything is
+Letters go to free cells first, and then to cells of kanji and kana that no message uses, and no layout that
+shows this font. Before anything is
 written, the new font is read back: every letter must have its glyph and width, and every other character must
 be unchanged. Each original font must also come back byte for byte.
 
@@ -208,7 +208,7 @@ def main():
             else:
                 print(f"{name}: no letters yet")
             (previews / f"{name}.png").write_bytes(png(*text_image(font, lines)))
-    except (FormatError, KeyError, ValueError, OSError, RecursionError, ZeroDivisionError,
+    except (FormatError, LookupError, ValueError, OSError, RecursionError, ZeroDivisionError,
             struct.error) as error:
         sys.exit(f"Error: cannot build the fonts: {error!r}")
     print(f"Previews: {previews}")

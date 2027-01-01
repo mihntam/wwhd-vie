@@ -66,14 +66,15 @@ together with the layout texts, final pass. The groundwork runs while the user t
 
 ## Git
 
-- Never commit directly to `dev`, and never push.
+- Never commit or push directly to `dev`. The remote is public: check the pushed files for game data first.
 - A ticket gets a branch `task/NN-name`, and its own worktree if it changes code or runs beside another
   ticket. A wave gets one branch `wave/NN-name`.
 - A new worktree lacks the git-ignored files. The lead links `original/`, `data/source/` and
   `work/` into it.
-- The lead squash-merges into `dev` locally, as one commit, when the tests pass, `tools/validate.py` reports
-  no errors and an independent review agrees: the reviewer for batches, a code review for other tickets. Then
-  delete the branch and its worktree.
+- The lead pushes the branch, opens a pull request into `dev` and squash-merges it on GitHub, as one commit,
+  when the tests pass, `tools/validate.py` reports no errors and an independent review agrees: the reviewer for
+  batches, a code review for other tickets. Then update the local `dev`, and delete the branch, locally and on
+  GitHub, and its worktree.
 - Font previews, the pronoun and glossary tables, the style guide and the pilot also need the user's approval
   before the merge.
 

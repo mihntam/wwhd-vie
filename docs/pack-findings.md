@@ -145,7 +145,8 @@ The approach is in `CLAUDE.md`. "Unused" means that no message in the pack conta
 
 ### How the fonts are built
 
-- The 102 new letters take the 9 free cells and 93 kanji cells. The sheets keep their size, count and format.
+- The 102 new letters of `CKingMsg` take its 9 free cells and 93 kanji cells. In all three fonts the sheets keep
+  their size, count and format.
 - White strokes with a gray outline of about 3.6 pixels match the original glyphs of `CKingMsg`. The
   best fit is about 4.8 for `CKingMain` and 4.5 for `CKingMainL`.
 - `CKingMain` gets 123 letters: 30 in free cells, 48 in kanji cells and 45 in kana cells.
@@ -154,7 +155,8 @@ The approach is in `CLAUDE.md`. "Unused" means that no message in the pack conta
   used. The other texts of those layouts use another font.
 - Writing the width and character tables of the three Latin fonts anew gives the original bytes.
 - In `CKingMsg`, the white part of a letter can use rows 3 to 46 of the 50 rows. Capitals start at row 11, and lower case
-  without ascenders at row 19. So a capital has room for one mark above it: two marks stand side by side, and
+  without ascenders at row 19. So a capital has room for one mark above it: two marks stand side by side, with
+  the circumflex or breve centered as in Â and Ă (the user asked for that) and the tone mark to its right, and
   only Ẵ, Ẫ, Ễ and Ỗ use flatter marks on a letter that is 5 rows shorter.
 - A few edge pixels differ by up to 77 of 255 from the drawn letter, because of the texture format.
 

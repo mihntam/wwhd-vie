@@ -55,7 +55,8 @@ Work in three stages.
 20. As the owner, I want open questions collected in one list with a suggested answer, so that I can decide fast.
 21. As the owner, I want a short report after each wave with about 10 sample lines, so that I can spot problems early.
 22. As the owner, I want work to go on while a few lines wait for me, so that my absence does not stop it.
-23. As the owner, I want no push to a remote without my consent, so that nothing leaves my machine.
+23. As the owner, I want no push to a remote without my consent, so that nothing leaves my machine unasked. (Given
+    on 2027-01-01 for the pull requests of tickets and waves.)
 24. As the owner, I want no game data in git, so that the repository stays safe to share.
 25. As the owner, I want to be asked before a library is installed or a file is downloaded, so that I control dependencies.
 
@@ -66,7 +67,7 @@ Work in three stages.
 28. As the lead, I want to be the only writer of shared tables, exports and commits, so that decisions stay consistent.
 29. As the lead, I want progress kept in files, so that a new session can resume after an interruption.
 30. As the lead, I want a clear rule for repeated failures, so that one systematic error does not spoil many batches.
-31. As the lead, I want each wave squash-merged as one local commit, so that it is easy to revert.
+31. As the lead, I want each wave squash-merged as one commit, so that it is easy to revert.
 
 ### Translator and reviewer
 
@@ -134,9 +135,9 @@ Work in three stages.
 
 - Nobody commits directly to `dev`. A code task has its own branch and worktree; a wave has one branch.
 - A new worktree lacks the git-ignored game input and extracted text, so the lead links them in.
-- The lead squash-merges locally when the tests pass, the validator reports no errors and the reviewer agrees.
-  Font previews, the pronoun and glossary tables, and the pilot also need the user's approval.
-- Nothing is pushed.
+- The lead squash-merges a pull request into `dev` when the tests pass, the validator reports no errors and the
+  reviewer agrees. Font previews, the pronoun and glossary tables, and the pilot also need the user's approval.
+- Only ticket and wave branches are pushed, for their pull requests. Game data is never pushed.
 
 ### Order of work
 
@@ -175,7 +176,7 @@ Tests cannot judge appearance, tone or behavior in the game. The user's approval
 ## Out of Scope
 
 - Publishing or sharing the mod. Whether a build may be distributed is still open.
-- Pushing to a remote, hosted issue trackers and CI.
+- Hosted issue trackers and CI.
 - Voice, textures with drawn text, and any text outside the English 2D pack.
 - Other language slots and other versions of the game.
 - Replacing the fonts with a new typeface.
