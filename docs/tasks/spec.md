@@ -2,13 +2,7 @@
 
 Status: ready-for-agent
 
-Terms used here:
-
-- **Scene**: messages that belong to one conversation or one place, in reading order.
-- **Batch**: 20-40 messages that one translator handles. It never cuts a scene.
-- **Wave**: about 8 batches that are merged together.
-- **Parked line**: a message that waits for a decision. It is marked `UNCLEAR` and stays English in the build.
-- **Lead**: the main session. **Translator** and **reviewer** are subagents.
+Terms such as scene, batch, wave and parked line are defined in [GLOSSARY.md](../../GLOSSARY.md).
 
 ## Problem Statement
 

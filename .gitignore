@@ -1,7 +1,8 @@
 # Game data and anything built from it
-original/
-data/source/
-work/
+# No trailing slash: worktrees link these folders, and a slash would not match a link
+/original
+/data/source
+/work
 mod/*/content/
 dist/
 *.pack

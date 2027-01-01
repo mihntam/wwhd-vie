@@ -9,11 +9,11 @@ is separate from the game glossary table.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every orchestration, git and groundwork decision of the spec is in the project rules, without
+- [x] Every orchestration, git and groundwork decision of the spec is in the project rules, without
       contradicting older rules
-- [ ] `GLOSSARY.md` defines scene, batch, wave, parked line, lead, translator and reviewer, and holds no
+- [x] `GLOSSARY.md` defines scene, batch, wave, parked line, lead, translator and reviewer, and holds no
       implementation details
-- [ ] The rules point to the task folder and say how a new session finds the next ticket
-- [ ] The batch size is stated in messages: 20-40, never cutting a scene
+- [x] The rules point to the task folder and say how a new session finds the next ticket
+- [x] The batch size is stated in messages: 20-40, never cutting a scene

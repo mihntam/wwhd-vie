@@ -4,6 +4,7 @@ Trạng thái: bản nháp, chờ duyệt. Chưa có câu mẫu nào được du
 
 ## Giọng văn
 
+- Không khí chung: truyện cổ tích ấm áp, xưng hô theo tuổi tác và quan hệ.
 - Viết tiếng Việt tự nhiên như lời nói, không dịch từng chữ.
 - Giữ cá tính của từng nhân vật: cách nói, độ tuổi, mức trang trọng.
 - Ưu tiên câu ngắn. Khung thoại nhỏ và tiếng Việt thường dài hơn tiếng Anh.
@@ -13,14 +14,16 @@ Trạng thái: bản nháp, chờ duyệt. Chưa có câu mẫu nào được du
 ## Xưng hô
 
 - Xưng hô phụ thuộc vào cả người nói lẫn người nghe. Luôn tra `data/pronouns.csv`.
-- Chưa rõ người nói hoặc người nghe thì ghi `UNCLEAR`, không đoán.
-- Chưa có cặp xưng hô thì thêm dòng mới với trạng thái `proposed` và chờ duyệt.
+- Chưa rõ người nói hoặc người nghe thì ghi `UNCLEAR` kèm lý do, không đoán.
+- Người nghe là `-` khi câu không nói với ai (biển báo, vật phẩm, menu). Câu dành cho người chơi thì bỏ chủ ngữ hoặc dùng "bạn".
+- "Ta - ngươi" dành cho thần linh, Ganon và các nhân vật uy nghi khác. "Mày - tao" phải được duyệt riêng.
+- Chưa có cặp xưng hô thì ghi `UNCLEAR` và báo cho agent chính (lead). Chỉ lead thêm dòng mới với trạng thái `proposed` để chờ duyệt.
 - Không đổi xưng hô giữa chừng, trừ khi `scope` của dòng đó cho phép.
 
 ## Tên riêng và thuật ngữ
 
-- Luôn tra `data/glossary.csv`. Thuật ngữ mới phải có trạng thái `proposed` và chờ duyệt.
-- Chưa quyết định: giữ nguyên, phiên âm hay dịch nghĩa tên nhân vật, địa danh, vật phẩm.
+- Luôn tra `data/glossary.csv`. Gặp thuật ngữ mới thì báo cho lead; chỉ lead thêm dòng với trạng thái `proposed` để chờ duyệt.
+- Giữ nguyên tên nhân vật và địa danh. Dịch vật phẩm, danh hiệu và tên có nghĩa rõ ràng. Mỗi tên vẫn là một dòng thuật ngữ cần duyệt.
 
 ## Chính tả và trình bày
 
