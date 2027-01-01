@@ -83,6 +83,8 @@ The first attribute byte is the pack's `CharacterName` value. `tools/extract.py`
 It is reliable enough to start from: names fit the text in all sampled lines, including the characters who
 introduce themselves. That was a sample, not a check of every line. Its limits:
 
+- `Sturgeon` and `Orca` are swapped: the 115 messages of `Sturgeon` are spoken by Orca, and the 26 of `Orca` by
+  Sturgeon. `data/speakers.csv` gives the right name for every value, and `docs/story.md` lists single wrong lines.
 - It never names the listener.
 - 1013 messages have a system or group value: `-`, `GettingItems`, `ItemName`, `ItemExplanation`,
   `Options`, `OptionExplanation`, `Narration`, `Sign`, `Poster`, `StoneTablet`, `Letter`, `MapScreen`,
