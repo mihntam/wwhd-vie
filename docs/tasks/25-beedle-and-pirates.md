@@ -11,17 +11,18 @@ Branch: `wave/25-beedle-and-pirates`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d041 | 38 | sonnet | opus |
-| d042 | 32 | sonnet | opus |
-| d043, d044 | 51 | sonnet | opus |
-| d045 | 32 | sonnet | opus |
-| d046 | 40 | sonnet | opus |
-| d047 | 39 | sonnet | opus |
-| d048 | 27 | sonnet | opus |
+| d041 | 38 | sonnet | R1 (opus) |
+| d042 | 32 | sonnet | R1 (opus) |
+| d043, d044 | 51 | sonnet | R2 (opus) |
+| d045 | 32 | sonnet | R1 (opus) |
+| d046 | 40 | sonnet | R2 (opus) |
+| d047 | 39 | sonnet | R3 (opus) |
+| d048 | 27 | sonnet | R2 (opus) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

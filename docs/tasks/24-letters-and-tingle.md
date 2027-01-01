@@ -11,15 +11,16 @@ Branch: `wave/24-letters-and-tingle`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d035, d036 | 42 | sonnet | opus |
-| d037 | 38 | sonnet | opus |
-| d038 | 40 | sonnet | opus |
-| d039 | 34 | sonnet | opus |
-| d040 | 30 | sonnet | opus |
+| d035, d036 | 42 | sonnet | R1 (opus) |
+| d037 | 38 | sonnet | R1 (opus) |
+| d038 | 40 | sonnet | R1 (opus) |
+| d039 | 34 | sonnet | R2 (opus) |
+| d040 | 30 | sonnet | R2 (opus) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

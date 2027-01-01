@@ -11,16 +11,17 @@ Branch: `wave/36-gallery-and-figurines`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d132, d133 | 49 | sonnet | opus |
-| d134, d135 | 52 | sonnet | opus |
-| d136 | 26 | sonnet | opus |
-| d137 | 40 | haiku | sonnet |
-| d138 | 40 | haiku | sonnet |
-| d139, d140 | 54 | haiku | sonnet |
+| d132, d133 | 49 | sonnet | R1 (opus) |
+| d134, d135 | 52 | sonnet | R1 (opus) |
+| d136 | 26 | sonnet | R2 (opus) |
+| d137 | 40 | haiku | R3 (sonnet) |
+| d138 | 40 | haiku | R3 (sonnet) |
+| d139, d140 | 54 | haiku | R4 (sonnet) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

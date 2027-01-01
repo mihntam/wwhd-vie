@@ -11,15 +11,16 @@ Branch: `wave/20-item-texts`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d001, d002 | 52 | haiku | sonnet |
-| d003 | 40 | haiku | sonnet |
-| d004 | 40 | haiku | sonnet |
-| d005 | 40 | haiku | sonnet |
-| d006 | 34 | haiku | sonnet |
+| d001, d002 | 52 | haiku | R1 (sonnet) |
+| d003 | 40 | haiku | R1 (sonnet) |
+| d004 | 40 | haiku | R2 (sonnet) |
+| d005 | 40 | haiku | R2 (sonnet) |
+| d006 | 34 | haiku | R2 (sonnet) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

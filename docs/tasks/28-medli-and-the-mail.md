@@ -11,16 +11,17 @@ Branch: `wave/28-medli-and-the-mail`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d067, d068 | 57 | sonnet | opus |
-| d069 | 39 | sonnet | opus |
-| d070 | 28 | sonnet | opus |
-| d071 | 36 | sonnet | opus |
-| d072 | 30 | sonnet | opus |
-| d073 | 37 | sonnet | opus |
+| d067, d068 | 57 | sonnet | R1 (opus) |
+| d069 | 39 | sonnet | R1 (opus) |
+| d070 | 28 | sonnet | R2 (opus) |
+| d071 | 36 | sonnet | R2 (opus) |
+| d072 | 30 | sonnet | R2 (opus) |
+| d073 | 37 | sonnet | R3 (opus) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

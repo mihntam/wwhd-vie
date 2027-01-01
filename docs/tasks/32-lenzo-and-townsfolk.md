@@ -11,16 +11,17 @@ Branch: `wave/32-lenzo-and-townsfolk`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d100, d101 | 53 | sonnet | opus |
-| d102 | 30 | sonnet | opus |
-| d103, d104 | 55 | sonnet | opus |
-| d105 | 38 | sonnet | opus |
-| d106 | 28 | sonnet | opus |
-| d107 | 40 | sonnet | opus |
+| d100, d101 | 53 | sonnet | R1 (opus) |
+| d102 | 30 | sonnet | R1 (opus) |
+| d103, d104 | 55 | sonnet | R2 (opus) |
+| d105 | 38 | sonnet | R2 (opus) |
+| d106 | 28 | sonnet | R1 (opus) |
+| d107 | 40 | sonnet | R3 (opus) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

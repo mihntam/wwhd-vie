@@ -11,19 +11,20 @@ Branch: `wave/31-zunari-and-merchants`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d091 | 32 | sonnet | opus |
-| d092 | 34 | sonnet | opus |
-| d093 | 32 | sonnet | opus |
-| d094 | 29 | sonnet | opus |
-| d095 | 32 | sonnet | opus |
-| d096 | 29 | sonnet | opus |
-| d097 | 38 | sonnet | opus |
-| d098 | 29 | sonnet | opus |
-| d099 | 32 | sonnet | opus |
+| d091 | 32 | sonnet | R1 (opus) |
+| d092 | 34 | sonnet | R1 (opus) |
+| d093 | 32 | sonnet | R1 (opus) |
+| d094 | 29 | sonnet | R2 (opus) |
+| d095 | 32 | sonnet | R2 (opus) |
+| d096 | 29 | sonnet | R2 (opus) |
+| d097 | 38 | sonnet | R3 (opus) |
+| d098 | 29 | sonnet | R2 (opus) |
+| d099 | 32 | sonnet | R3 (opus) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

@@ -11,18 +11,19 @@ Branch: `wave/27-dragon-roost`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d058 | 40 | sonnet | opus |
-| d059 | 40 | sonnet | opus |
-| d060 | 27 | sonnet | opus |
-| d061 | 39 | sonnet | opus |
-| d062, d063 | 59 | sonnet | opus |
-| d064 | 22 | sonnet | opus |
-| d065 | 40 | sonnet | opus |
-| d066 | 33 | sonnet | opus |
+| d058 | 40 | sonnet | R1 (opus) |
+| d059 | 40 | sonnet | R1 (opus) |
+| d060 | 27 | sonnet | R1 (opus) |
+| d061 | 39 | sonnet | R2 (opus) |
+| d062, d063 | 59 | sonnet | R2 (opus) |
+| d064 | 22 | sonnet | R2 (opus) |
+| d065 | 40 | sonnet | R3 (opus) |
+| d066 | 33 | sonnet | R3 (opus) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 

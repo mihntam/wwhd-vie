@@ -11,14 +11,15 @@ Branch: `wave/22-king-of-red-lions`.
 
 **Status:** ready-for-agent
 
-Each row is one translator and one reviewer. Run at most 4 subagents at once.
+Each row is one translator. Rows with the same R number share one reviewer, who starts when all of them are translated
+and writes one review file per batch. Run at most 4 subagents at once.
 
 | Batches | Messages | Translator | Reviewer |
 | --- | --- | --- | --- |
-| d015, d016 | 55 | sonnet | opus |
-| d017 | 36 | sonnet | opus |
-| d018, d019 | 49 | sonnet | opus |
-| d021, d022 | 55 | sonnet | opus |
+| d015, d016 | 55 | sonnet | R1 (opus) |
+| d017 | 36 | sonnet | R1 (opus) |
+| d018, d019 | 49 | sonnet | R2 (opus) |
+| d021, d022 | 55 | sonnet | R2 (opus) |
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 
