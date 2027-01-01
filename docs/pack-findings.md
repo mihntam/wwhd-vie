@@ -23,8 +23,29 @@ one is empty. Layout archives reuse ids such as `T_Btn_00`.
 ## Text boxes
 
 The dialogue style has 4 lines and a width of 700. In 1280 of 1328 cases, text after a blank line starts at
-a multiple of 4 lines: blank lines fill up a box so that the next sentence starts a new one. The unit of the
-width, and how the game wraps long lines, are unverified.
+a multiple of 4 lines: blank lines fill up a box so that the next sentence starts a new one. How the game
+wraps long lines is unverified.
+
+Line width, as the sum of the `CKingMsg` character widths in the main message window (style 298), without
+messages that change the text size and without counting icons or values that the game fills in:
+
+| Text | Longest line | 99% of lines are at most |
+| --- | ---: | ---: |
+| English | 872 | 812 |
+| PT-BR 1.0.9 | 889 | 858 |
+
+So about 870 is a working limit. These units are not those of the style's width of 700. Test it in the game.
+
+### How the PT-BR translation handles line breaks
+
+Measured on 2027-01-01 from the published text of https://github.com/fabricioply/Wind-Waker-HD-PT-BR, commit
+`ec93ad9bb5104d74805b6de5970b5331c8fa327b`. The repository has no license: nothing was copied from it. Its
+wrapping tool is not published, and its authors say that they have not checked every screen in the game.
+
+- Of 3598 messages in the main window, 2776 keep the English line count, 554 have fewer lines and 268 have
+  more. 47 need one more text box.
+- After a blank line, 25% of its paragraphs do not start at a multiple of 4 lines, against 3% in English. That
+  may split sentences between boxes; the effect in the game is unverified.
 
 ## Control codes
 

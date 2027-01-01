@@ -83,6 +83,20 @@ the pack: fonts, speaker ids and text boxes.
 - Do not run the skill's install step: this environment has no game.
 - After the user's approval, export results to `data/translation/` (ids and Vietnamese only).
 
+## Line breaks
+
+Planned, not implemented. Write the tool after the fonts are approved, because it needs the widths of the
+new letters. The measurements are in `docs/pack-findings.md`.
+
+- A translation may have more or fewer lines than the source.
+- In `work/corpus.jsonl`, join soft line breaks in dialogue into running text and mark only where a new
+  text box starts. The skill's `validate.js` then does not force the source's line count.
+- On export to `data/translation/`, wrap dialogue to the measured width (about 870 `CKingMsg` units for
+  now) and add blank lines so that each new box starts at a multiple of 4 lines. Leave room for the
+  player's name and other values that the game fills in.
+- An extra text box is allowed when a line is too long. `tools/validate.py` must warn about it.
+- Choices, signs, letters and menus keep the source's line breaks and are handled separately.
+
 ## Font approach
 
 - Keep the game's original Latin glyphs unchanged. Do not replace them with a TTF.
