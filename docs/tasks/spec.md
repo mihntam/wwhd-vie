@@ -185,11 +185,13 @@ Tests cannot judge appearance, tone or behavior in the game. The user's approval
 
 ## Further Notes
 
-- Nothing has been tested in the game yet. The line width of about 870 units is a working value.
+- The fonts and the line width were tested in the game with the font test mod; see `docs/pack-findings.md`. No
+  translated text has been tested yet.
 - The greatest technical risk was the texture layout of the font sheets, so font reading and writing comes first.
   Ticket 02 decoded it.
 - Reusing kanji cells removes those characters from the dialogue font. The name entry screen reads its allowed
-  characters from that font, so the test build must also check name entry.
+  characters from that font, so the test build must also check name entry. The recomp's
+  name keyboard takes them from the original pack instead, so a name cannot hold letters such as ư. The user accepted that.
 - A message can hold both a character's line and the player's choices. The validator knows one speaker and one
   listener per message, so the 224 messages with choices need care in review.
 - The translation takes many sessions. Progress must be readable from files alone.
