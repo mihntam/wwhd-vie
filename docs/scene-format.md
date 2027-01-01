@@ -2,6 +2,7 @@
 
 The rules for tickets 10-13. Each agent reads one dialogue archive and writes one file,
 `data/characters/<archive>.csv`, for example `data/characters/message2_msbt.csv`. All examples below are invented.
+Ticket 14 merged the four files into `data/characters.csv`, which the tools read, and removed them; changes go there.
 
 ## The file
 

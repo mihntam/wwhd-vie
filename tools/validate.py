@@ -66,6 +66,20 @@ def contains(text, word):
     return re.search(rf"(?<!\w){re.escape(word.casefold())}(?!\w)", text.casefold()) is not None
 
 
+def used_terms(source, glossary):
+    """Return the glossary rows whose term is in an English message, also in the plural.
+
+    A term with a capital is a name: "Rose" is not "rose". The longest term wins: "Mr. Fairy" does not use "Fairy".
+    """
+    rest, found = " ".join(plain(source).split()), set()
+    for term in sorted({row["source"] for row in glossary} - {""}, key=len, reverse=True):
+        pattern = re.sub("man$", "m[ae]n", re.sub("y$", "(?:y|ies)", re.escape(term))) + "(?:e?s)?"
+        rest, count = re.subn(rf"(?<!\w){pattern}(?!\w)", "\0", rest, flags=re.IGNORECASE if term == term.lower() else 0)
+        if count:
+            found.add(term)
+    return [row for row in glossary if row["source"] in found]
+
+
 def words(cell):
     """Split a list cell such as "mày; tao"."""
     return {word.strip() for word in cell.split(";") if word.strip()}
@@ -143,9 +157,7 @@ def check_pronouns(text, row, pronouns, where, errors):
 
 
 def check_glossary(source, text, glossary, where, errors, warnings):
-    for row in glossary:
-        if not row["source"] or not contains(plain(source).replace("\n", " "), row["source"]):
-            continue
+    for row in used_terms(source, glossary):
         if row["status"] != "approved":
             warnings.append(f"{where}: glossary term {row['source']!r} is not approved")
             continue
