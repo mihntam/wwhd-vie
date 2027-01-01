@@ -36,7 +36,8 @@ MARGIN = 8
 SAMPLES = ["Ngày xửa ngày xưa, có một vương quốc ẩn giấu",
            "quyền năng của các vị thần. Lễ hội bắt đầu!",
            "Nghỉ ngơi đi, chiếc thuyền đỏ sẽ đưa cậu đi.",
-           "THANH KIẾM BẬC THẦY - ĐẢO TIỀN ĐỒN - NỮ THẦN"]
+           "Gửi lưu cứu mứt, ngửi mưa, người ơi, bớt",
+           "SỨT MƯU CỬU - THANH KIẾM BẬC THẦY - ĐẢO TIỀN ĐỒN"]
 
 
 def vietnamese_letters():
@@ -79,7 +80,7 @@ def layout_text(layout):
 
 
 def add_letters(font, recipe, used):
-    """Add the letters of the recipe to the font. Return {letter: pixel rows} and the replaced characters."""
+    """Add the letters of the recipe to the font. Return {letter: (pixel rows, width)} and the replaced characters."""
     composer = Composer(font, recipe)
     # Compose everything first, because drawing may overwrite a cell.
     glyphs = {letter: composer.glyph(letter) for letter in recipe["letters"]}
@@ -100,7 +101,7 @@ def add_letters(font, recipe, used):
             raise ValueError("no cell is left for more letters")
         font.characters[letter] = cell
         font.draw(cell, rows)
-    return {letter: rows for letter, (rows, _) in glyphs.items()}, replaced
+    return glyphs, replaced
 
 
 def check_font(before, after, letters, replaced):
@@ -112,7 +113,9 @@ def check_font(before, after, letters, replaced):
         if character not in replaced and (new.characters[character] != cell or new.widths[cell] != old.widths[cell]
                                           or new.glyph(cell) != old.glyph(cell)):
             raise FormatError(f"{character!r} was changed by mistake")
-    for letter, rows in letters.items():
+    for letter, (rows, width) in letters.items():
+        if new.widths[new.characters[letter]] != width:
+            raise FormatError(f"{letter} has the wrong width")
         drawn = new.glyph(new.characters[letter])
         # The texture format loses most where two glyphs share a block: up to 63 in a few edge pixels.
         if max(abs(a - b) for r, q in zip(rows, drawn) for a, b in zip(r, q)) > 64:
@@ -191,7 +194,8 @@ def main():
             else:
                 print(f"{name}: no letters yet")
             (previews / f"{name}.png").write_bytes(png(*text_image(font, lines)))
-    except (FormatError, KeyError, ValueError, OSError, struct.error) as error:
+    except (FormatError, KeyError, ValueError, OSError, RecursionError, ZeroDivisionError,
+            struct.error) as error:
         sys.exit(f"Error: cannot build the fonts: {error!r}")
     print(f"Previews: {previews}")
     if args.write:

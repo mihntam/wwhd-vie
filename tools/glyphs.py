@@ -141,6 +141,8 @@ class Composer:
             width = max(x for x, _ in shape) + 1 - x
             height = max(y for _, y in shape) + 1 - y - letter["squeeze"]
             shape = moved(scaled(shape, width, height), x, y + letter["squeeze"])
+        if any(type(at) is not int for _, *place in letter["marks"] for at in place):
+            raise ValueError(f"{character}: mark positions must be whole pixels")
         marks = [moved(self._marks[name], x, y) for name, x, y in letter["marks"]]
         return merged(shape, *marks), left, advance + letter.get("advance", 0)
 

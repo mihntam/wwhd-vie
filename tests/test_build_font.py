@@ -1,5 +1,6 @@
 """Tests for tools/build_font.py and tools/glyphs.py with a small synthetic font."""
 
+import json
 import struct
 import sys
 import unittest
@@ -77,6 +78,28 @@ class BuildFontTest(unittest.TestCase):
             letters = {"ạ": {"base": "A", "marks": [["dot", x, y]]}}
             with self.subTest(x=x, y=y), self.assertRaisesRegex(ValueError, "does not fit"):
                 build(font_data(), {**RECIPE, "letters": letters})
+
+    def test_wrong_width_is_found(self):
+        data = font_data()
+        font = Font(data)
+        letters, replaced = build_font.add_letters(font, RECIPE, set())
+        font.widths[font.characters["ạ"]] = (0, 0, 0)
+        with self.assertRaisesRegex(FormatError, "wrong width"):
+            build_font.check_font(data, font.to_bytes(), letters, replaced)
+
+    def test_fractional_position_is_refused(self):
+        letters = {"ạ": {"base": "A", "marks": [["dot", 5.5, 2]]}}
+        with self.assertRaisesRegex(ValueError, "whole pixels"):
+            build(font_data(), {**RECIPE, "letters": letters})
+
+    def test_recipes_use_known_letters_and_marks(self):
+        recipes = json.loads((ROOT / "fonts/offsets.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(recipes["CKingMsg"]["letters"]), 102)
+        for recipe in recipes.values():
+            self.assertLessEqual(recipe["letters"].keys(), set(build_font.vietnamese_letters()))
+            for letter in recipe["letters"].values():
+                self.assertLessEqual({mark for mark, _, _ in letter["marks"]}, recipe["marks"].keys())
+                self.assertTrue(all(type(at) is int for _, *place in letter["marks"] for at in place))
 
     def test_squeezed_base_keeps_its_bottom(self):
         letters = {"ạ": {"base": "A", "marks": [], "squeeze": 2}}
