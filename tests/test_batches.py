@@ -33,6 +33,12 @@ class FlowTest(unittest.TestCase):
     def test_tokens_on_blank_lines_survive(self):
         self.assertEqual(batches.flow("a\n<c:0:3:ffff>\n\n\nb"), "a<c:0:3:ffff>\n\nb")
 
+    def test_labels_and_prices_keep_their_lines(self):
+        self.assertEqual(batches.flow("Aryll\nBirthplace: Outset\n\n\nShe is\nkind.", labels=True),
+                         "Aryll\nBirthplace: Outset\n\nShe is kind.")
+        self.assertEqual(batches.flow("a\nb: 1\nc: 2\nd: 3\nShe is\nkind.", labels=True), "a\nb: 1\nc: 2\nd: 3\n\nShe is kind.")
+        self.assertEqual(batches.flow("Bag  20 Rupees\nIt holds\nbait."), "Bag  20 Rupees\nIt holds bait.")
+
     def test_lay_out(self):
         self.assertEqual(batches.lay_out("a\n\nb\n<c:1:7:>Yes\nNo"), "a\n\n\n\nb\n<c:1:7:>Yes\nNo")
 
@@ -151,7 +157,7 @@ class WorkflowTest(unittest.TestCase):
 
     def test_bad_lines_stop_their_batch(self):
         for text, error in (("Dòng 2 <c:0:3:0001>sword.", "tokens differ"), ("Dòng 2 <c:0:3:0002>sword<c:0:3:ffff>.", "tokens differ"),
-                            ("Dòng 2\n<c:0:3:0001>sword<c:0:3:ffff>.", "line break"), ("", "empty")):
+                            ("Dòng 2\n<c:0:3:0001>sword<c:0:3:ffff>.", "line break"), ("", "empty"), ("Dòng 2\\n<c:0:3:0001>sword<c:0:3:ffff>.", "backslash")):
             batches.make(self.data, self.work)
             self.translate("d001", {"message_msbt:00002": {"vi": text}})
             errors = batches.export(self.data, self.work)[2]
@@ -188,6 +194,48 @@ class WorkflowTest(unittest.TestCase):
         review = self.work / "R/d001.json"
         os.utime(review, (2, 2))
         self.assertEqual(self.states()["d001"], "translated")
+
+    def test_bad_review_is_named(self):
+        batches.make(self.data, self.work)
+        for text in ("{broken", "[]", '{"verdict": "ok"}'):
+            self.translate("d001")
+            (self.work / "R/d001.json").write_text(text)
+            with self.assertRaisesRegex(ValueError, "d001.json"):
+                self.states()
+
+    def change_rows(self, old, new):
+        path = self.data / "characters.csv"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new), encoding="utf-8")
+
+    def test_changed_batch_needs_a_new_review(self):
+        batches.make(self.data, self.work)
+        self.translate("d001")
+        batches.make(self.data, self.work)
+        self.assertEqual(self.states()["d001"], "approved")
+        self.change_rows("00003,Orca,Link", "00003,Orca,Aryll")
+        batches.make(self.data, self.work)
+        self.assertEqual(self.states()["d001"], "translated")
+
+    def test_decided_line_reopens_its_batch(self):
+        batches.make(self.data, self.work)
+        self.translate("d002")
+        self.change_rows("00051,UNCLEAR,Link,00051-outset-y,low,reason:two people near", "00051,Orca,Link,00051-outset-y,high,")
+        batches.make(self.data, self.work)
+        self.assertEqual(self.states()["d002"], "partial")
+        # The other way round: the translation of a line that became UNCLEAR is ignored.
+        self.translate("d002")
+        self.change_rows("00050,Sign,-,00050-menu-sign,high,", "00050,UNCLEAR,-,00050-menu-sign,low,reason:x")
+        batches.make(self.data, self.work)
+        self.assertEqual(self.states()["d002"], "translated")
+
+    def test_bad_rows_are_refused(self):
+        rows = (self.data / "characters.csv").read_text(encoding="utf-8")
+        for old, new, error in (("00001,Orca", "00000,Orca", "twice"), ("00050-menu-sign", "-", "no scene")):
+            (self.data / "characters.csv").write_text(rows.replace(old, new), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, error):
+                batches.make(self.data, self.work)
 
     def test_started_batch_is_protected(self):
         batches.make(self.data, self.work)

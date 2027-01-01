@@ -7,10 +7,12 @@ Usage:
 
 Inputs:
   data/source/*.json, data/characters.csv, data/pronouns.csv, data/glossary.csv
-  work/E/<batch>.*.jsonl  from the translator: {"id": "message_msbt:01506", "vi": "..."}; a later file wins. A line that
-                          cannot be decided is {"id": ..., "vi": "UNCLEAR", "reason": "...", "suggestion": "..."}
+  work/E/<batch>.*.jsonl  from the translator: {"id": "message_msbt:01506", "vi": "..."}; the file whose name sorts last
+                          wins, so corrections go to <batch>.partz_fix.jsonl. A line that cannot be decided is
+                          {"id": ..., "vi": "UNCLEAR", "reason": "...", "suggestion": "..."}
   work/R/<batch>.json     from the reviewer: {"verdict": "approved" or "changes", "round": 1, "findings": [...]}
-                          A review counts only while it is newer than the translation.
+                          A review counts only while it is newer than the translation. If the text, speaker, listener
+                          or notes of a batch change, make renames its review to <batch>.outdated.json.
 
 Outputs:
   work/corpus.jsonl, work/B/manifest.json, work/B/<batch>.txt  in the format of the game-localization-vi skill
@@ -18,12 +20,13 @@ Outputs:
 
 Everything in work/ may hold English text and is git-ignored. Batches d... are dialogue, l... are layout texts.
 
-Text in a batch: in dialogue, soft line breaks are joined, and a blank line starts a new text box. The lines from the
-first choice on keep their breaks. Signs, letters, menus and dialogue with unusual gaps keep all breaks.
+Text in a batch: in dialogue, soft line breaks are joined, and a blank line starts a new text box. A single line break
+is one to keep: between choices, after a price, and in the label lines of a figurine. Signs, letters, menus and dialogue with unusual gaps keep all breaks.
 
 shortcut: export writes every paragraph as one long line, until ticket 15 wraps it to the width of the box.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -37,6 +40,7 @@ CONTEXT = 5
 # The message window and the item window. docs/pack-findings.md has the styles.
 FLOWING_STYLES = (293, 298)
 CHOICE = re.compile(r"<c:1:(?:7|8|9|10):")
+PRICE = re.compile(r"  \d+ Rupees$|: MSRP")
 LAYOUT_ROW = {"speaker": "-", "listener": "-", "notes": ""}
 
 
@@ -44,8 +48,11 @@ def is_blank(line):
     return not plain(line).strip()
 
 
-def flow(text):
-    """Join the soft line breaks of dialogue. Return None if the text must keep its breaks."""
+def flow(text, labels=False):
+    """Join the soft line breaks of dialogue. Return None if the text must keep its breaks.
+
+    With labels, the lines of the first box are a name and labels such as "Birthplace: ...", and stay apart.
+    """
     lines = text.split("\n")
     choice = next((i for i, line in enumerate(lines) if CHOICE.search(line)), len(lines))
     paragraphs = []
@@ -60,8 +67,10 @@ def flow(text):
         if gap and i % BOX_LINES:
             return None
         full_box = i and i % BOX_LINES == 0 and plain(lines[i - 1]).rstrip().endswith(tuple(".!?…\"”~)"))
-        if not paragraphs or gap or full_box:
+        if not paragraphs or gap or full_box or labels and i == BOX_LINES:
             paragraphs.append(line)
+        elif labels and i < BOX_LINES or PRICE.search(plain(lines[i - 1]).rstrip()):
+            paragraphs[-1] += f"\n{line}"
         else:
             paragraphs[-1] = f"{paragraphs[-1].rstrip(' ')} {line.lstrip(' ')}"
     if choice == len(lines):
@@ -140,7 +149,11 @@ def group(scenes):
 def load(data_dir):
     """Return (corpus in reading order as a list of scenes, ids without text). Raise ValueError on bad tables."""
     errors = []
-    characters = {row["message_id"]: row for row in read_csv(data_dir / "characters.csv", errors)}
+    characters = {}
+    for row in read_csv(data_dir / "characters.csv", errors):
+        if row["message_id"] in characters:
+            errors.append(f"characters.csv: {row['message_id']} appears twice")
+        characters[row["message_id"]] = row
     dialogue, layouts, silent, missing = defaultdict(list), defaultdict(list), [], []
     for path in sorted((data_dir / "source").glob("*.json")):
         archive = path.stem
@@ -156,10 +169,13 @@ def load(data_dir):
                     missing.append(entry["id"])
                     continue
                 if spoken and row["scene"] == "-":
+                    if "hylian:" not in row["notes"]:
+                        errors.append(f"{entry['id']}: has text but no scene")
                     silent.append(entry["id"])
                     continue
                 letter = message.get("speaker") == "Letter" or re.search(r"(?:^|; )letter(?:;|$)", row["notes"])
-                flowing = flow(message["text"]) if spoken and message["style"] in FLOWING_STYLES and not letter else None
+                labels = message.get("speaker") == "Figurine"
+                flowing = flow(message["text"], labels) if spoken and message["style"] in FLOWING_STYLES and not letter else None
                 entry |= {"kind": "dlg" if spoken else "text", "en": flowing or message["text"], "vi": "",
                           "flow": flowing is not None, "speaker": row["speaker"], "listener": row["listener"],
                           "scene": row["scene"] if spoken else archive, "notes": row["notes"]}
@@ -207,7 +223,8 @@ def table(rows, columns):
 def batch_text(name, batch, before, pronouns, glossary):
     """Return what a translator reads: tables, the end of the previous scene, and the messages."""
     entries = [entry for scene in batch for entry in scene]
-    pairs = {(entry["speaker"], entry["listener"]) for entry in entries}
+    pairs = {(entry["speaker"], listener) for entry in entries
+             for listener in [entry["listener"], *re.findall(r"(?:^|; )also:([^;]+)", entry["notes"])]}
     terms = [row for row in glossary if row["status"] == "approved" and row["source"]
              and any(contains(" ".join(plain(entry["source"]).split()), row["source"]) for entry in entries)]
     lines = [f"# {name}", "", "## Pronouns", ""]
@@ -220,19 +237,19 @@ def batch_text(name, batch, before, pronouns, glossary):
             [f"NOTE: {entry['notes']}"] if entry["notes"] else [])
 
     def english(entry):
-        return "EN: " + entry["en"].replace("\n", "\\n")
+        return entry["en"].replace("\n", "\\n")
     if before:
         lines += ["", f"## End of the previous scene, {before[0]['scene']}: context, do not translate", ""]
         for entry in before[-CONTEXT:]:
-            lines += [f"{entry['speaker']} to {entry['listener']}: {english(entry)[4:]}"]
+            lines += [f"{entry['speaker']} to {entry['listener']}: {english(entry)}"]
     for scene in batch:
         lines += ["", f"## Scene {scene[0]['scene']}", ""]
         for entry in scene:
             if is_unclear(entry):
                 lines += [f"PARKED, do not translate: {entry['id']} | {entry['speaker']} | to {entry['listener']}",
-                          f"REASON: {reason_of(entry)}", english(entry), ""]
+                          f"REASON: {reason_of(entry)}", f"EN: {english(entry)}", ""]
             else:
-                lines += block(entry) + [english(entry), "VI: ", ""]
+                lines += block(entry) + [f"EN: {english(entry)}", "VI: ", ""]
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -259,18 +276,28 @@ def make(data_dir, work):
         for number, batch in enumerate(group(scenes), 1):
             name = f"{letter}{number:03}"
             entries = [entry for scene in batch for entry in scene]
+            shown = [[entry[key] for key in ("id", "source", "en", "speaker", "listener", "notes")] for entry in entries]
             # validate.js and missing.js of the skill read name and ids.
             manifest.append({"name": name, "type": "dialogue" if letter == "d" else "text", "lines": len(entries),
                              "chars": sum(len(entry["en"]) for entry in entries),
                              "ids": [entry["id"] for entry in entries if not is_unclear(entry)],
-                             "parked": [entry["id"] for entry in entries if is_unclear(entry)]})
+                             "parked": [entry["id"] for entry in entries if is_unclear(entry)],
+                             "hash": hashlib.sha256(json.dumps(shown).encode()).hexdigest()})
             texts[name] = batch_text(name, batch, before if letter == "d" else None, pronouns, glossary)
             before = batch[-1]
     new = {batch["name"]: batch for batch in manifest}
+    outdated = []
     for old in read_manifest(work):
-        started = outputs(work, old["name"]) or (work / f"R/{old['name']}.json").exists()
-        if started and (old["name"] not in new or any(new[old["name"]][key] != old[key] for key in ("ids", "parked"))):
+        review, batch = work / f"R/{old['name']}.json", new.get(old["name"])
+        if not outputs(work, old["name"]) and not review.exists():
+            continue
+        # A line may become UNCLEAR or be decided without changing the batch.
+        if batch is None or {*batch["ids"], *batch["parked"]} != {*old["ids"], *old["parked"]}:
             raise ValueError(f"{old['name']} was started and would get other messages; nothing was written")
+        if batch["hash"] != old["hash"] and review.exists():
+            outdated.append(review)
+    for review in outdated:
+        review.replace(review.with_suffix(".outdated.json"))
     for folder in ("B", "E", "R"):
         (work / folder).mkdir(parents=True, exist_ok=True)
     for path in (work / "B").glob("*.txt"):
@@ -300,7 +327,7 @@ def read_lines(work, batch):
                 continue
             if line["id"] in batch["ids"]:
                 lines[line["id"]] = line
-            else:
+            elif line["id"] not in batch["parked"]:
                 errors.append(f"{path.name} line {number}: {line['id']} is not in this batch")
     return lines, errors
 
@@ -316,8 +343,13 @@ def state(work, batch):
     review = work / f"R/{batch['name']}.json"
     if not review.is_file() or any(path.stat().st_mtime_ns > review.stat().st_mtime_ns for path in files):
         return "translated"
-    verdict = json.loads(review.read_text(encoding="utf-8")).get("verdict")
-    return verdict if verdict in ("approved", "changes") else "translated"
+    try:
+        verdict = json.loads(review.read_text(encoding="utf-8"))["verdict"]
+    except (ValueError, KeyError, TypeError) as error:
+        raise ValueError(f"{review.name}: {error!r}") from error
+    if verdict not in ("approved", "changes"):
+        raise ValueError(f"{review.name}: verdict {verdict!r} is not 'approved' or 'changes'")
+    return verdict
 
 
 def check_line(entry, line):
@@ -326,12 +358,17 @@ def check_line(entry, line):
     text = line["vi"]
     if not text.strip():
         errors.append(f"{entry['id']}: empty")
+    if "\\" in text:
+        errors.append(f"{entry['id']}: has a backslash; write a line break as \\n in the JSON, not as \\\\n")
     if entry["flow"]:
         (spoken, choices), (spoken_source, choices_source) = split_choices(text), split_choices(entry["en"])
         if choices.count("\n") != choices_source.count("\n") or bool(spoken) != bool(spoken_source):
             errors.append(f"{entry['id']}: the choices do not keep their lines")
-        if re.search(r"(?<!\n)\n(?!\n)", spoken.rstrip("\n")) or "\n\n\n" in text:
-            errors.append(f"{entry['id']}: dialogue has a line break that is no blank line")
+        single, single_source = (len(re.findall(r"(?<!\n)\n(?!\n)", part.rstrip("\n"))) for part in (spoken, spoken_source))
+        if single != single_source or "\n\n\n" in text:
+            errors.append(f"{entry['id']}: dialogue has other single line breaks than the source")
+        if text.count("\n\n") < entry["en"].count("\n\n"):
+            warnings.append(f"{entry['id']}: fewer text boxes than the source")
         text = lay_out(text)
     elif text.count("\n") != entry["source"].count("\n"):
         errors.append(f"{entry['id']}: does not keep the line breaks of the source")
