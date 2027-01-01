@@ -109,8 +109,10 @@ Work in three stages.
   keeps its current columns: among the dialogue archives only `07444` repeats, and its second copy is empty.
 - Tone: a warm fairy tale, with pronouns that follow age and relationship. "Ta - ngươi" is for gods, Ganon and
   other majestic characters. "Mày - tao" needs separate approval.
-- Names stay in English everywhere, also inside dialogue: characters, places and items, such as Telescope. So do
-  menu buttons and labels, such as Items, Back, Select, Save and Options. Translate the rest: dialogue, letters, signs,
+- Names of characters, places, peoples and monsters stay in English, also inside dialogue. So do Wind Waker, Master
+  Sword, Triforce and Rupee. Names of other items, charts and songs are translated: Telescope is "kính viễn vọng", in
+  lower case inside a sentence and with a capital first letter as a label. Menu buttons and labels, such as Items, Back,
+  Select, Save, Options and Sea Chart, stay in English too. Translate the rest: dialogue, letters, signs,
   item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
   and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
   Each name and title is still a glossary row that the user approves.

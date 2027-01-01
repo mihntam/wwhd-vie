@@ -62,7 +62,8 @@ units. The widest original choice line is 505.
 
 - The player's name: 272 units, 8 characters as wide as "W", the widest letter or digit (34; a few symbols are 35). The
   limit of 8 characters is not in the pack.
-- Names of a bidder, items and a password: 354, the widest `ItemName` message.
+- Names of a bidder, items and a password: 461, the widest item name of `data/glossary.csv`. The widest `ItemName`
+  message of the original is 354.
 - Numbers: 96, 4 digits. Where the sentence around a number has no unit word, the widest form of the unit in
   `unitString` is added (148 for Rupees). The pack does not say which value gets which unit.
 - The amount selectors: 269, the widest selector template in `unitString`.

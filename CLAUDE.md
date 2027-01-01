@@ -167,8 +167,10 @@ the pack: fonts, speaker ids and text boxes.
   its second copy is empty. Keep one row for it.
 - Tone: a warm fairy tale, with pronouns that follow age and relationship. "Ta - ngươi" is for gods, Ganon and
   other majestic characters. "Mày - tao" needs separate approval.
-- Names stay in English everywhere, also inside dialogue: characters, places and items, such as Telescope. So do
-  menu buttons and labels, such as Items, Back, Select, Save and Options. Translate the rest: dialogue, letters, signs,
+- Names of characters, places, peoples and monsters stay in English, also inside dialogue. So do Wind Waker, Master
+  Sword, Triforce and Rupee. Names of other items, charts and songs are translated: Telescope is "kính viễn vọng", in
+  lower case inside a sentence and with a capital first letter as a label. Menu buttons and labels, such as Items, Back,
+  Select, Save, Options and Sea Chart, stay in English too. Translate the rest: dialogue, letters, signs,
   item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
   and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
   A descriptive nickname that a character makes up, such as Aryll's Lookout, is translated too.
@@ -212,6 +214,7 @@ of them were seen in the game, are in `docs/pack-findings.md`.
 - On export to `data/translation/`, wrap dialogue to the measured width (862 `CKingMsg` units) and add
   blank lines so that each new box starts at a multiple of 4 lines. Leave room for the player's name and other
   values that the game fills in.
+- Words of `data/compounds.txt` are never broken. Add a compound there when a break inside it shows up.
 - An extra text box is allowed when a line is too long. `tools/validate.py` must warn about it.
 - Choices, signs, letters and menus keep the source's line breaks and are handled separately.
 
