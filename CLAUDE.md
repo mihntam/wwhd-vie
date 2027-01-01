@@ -8,11 +8,12 @@ Reply to the user in Vietnamese. Write code, file names, comments and docs in En
 
 ## Environment
 
-- This project lives in WSL. The game is not installed here. Do not search for it, ask for its path
-  or try to run it.
-- Exception: when the user has started the game with `--editor --mcp`, the lead may work it through its MCP server
-  `wwhd-editor` to test a build: press buttons, touch, warp and take screenshots. Use an empty Quest Log, never
-  the user's own save. The user installs builds and restarts the game.
+- This project lives in WSL. The game runs on Windows, not here. Do not search for it, ask for its path or run it,
+  except to test a build as the next rule allows.
+- To test a build, the lead may start and restart the game from WSL through PowerShell, with
+  `& '.\Wind Waker HD.exe' --editor -- --mcp` in the game folder that the user gave. It may then work the game through
+  its MCP server `wwhd-editor`: press buttons, touch, warp and take screenshots. Use an empty Quest Log, never the
+  user's own save. The user installs the builds.
 - The MCP token is a secret: never print it, write it to a file of this project or commit it.
 - Only game input: `original/permanent_2d_UsEnglish.pack`, copied in by hand.
 - Only output: `dist/wind-waker-vi.wwhdmod`, installed by the user on the game machine.
