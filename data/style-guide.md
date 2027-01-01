@@ -39,6 +39,7 @@ Trạng thái: đã duyệt ngày 2027-01-01, kể cả các câu mẫu.
 - Luôn tra `data/glossary.csv`. Gặp thuật ngữ mới thì báo cho lead; chỉ lead thêm dòng với trạng thái `proposed` để chờ duyệt.
 - Giữ tiếng Anh cho tên nhân vật, địa danh, giống loài và quái vật, kể cả trong lời thoại. Cũng giữ Wind Waker, Master Sword, Triforce và Rupee.
 - Dịch tên các vật phẩm, hải đồ và bài nhạc khác: "Telescope" là "kính viễn vọng". Trong câu thì viết thường, làm nhãn thì viết hoa chữ cái đầu. Phần tên riêng vẫn viết hoa: "lá Deku".
+- Ngoại lệ: địa danh nào đã có bản dịch được duyệt trong `data/glossary.csv` thì dùng bản dịch đó, như "Lâu đài Hyrule", "Đền thờ Gió".
 - Biệt danh có nghĩa do nhân vật tự đặt thì dịch: "Aryll's Lookout" là "Đài quan sát của Aryll".
 - Tên tiếng Anh không mang "s" số nhiều và không mang "'s" sở hữu: "20 Rupee", "các Korok", "lời nguyền của Ganon". Ngoại lệ: khi chúng nằm trong tên ở `data/glossary.csv`, như "Killer Bees".
 - Không ghi kèm nghĩa trong ngoặc. Được thêm danh từ chung trước tên ngắn, như "đảo Windfall", nhưng không lặp nghĩa: không viết "đảo Windfall Island".

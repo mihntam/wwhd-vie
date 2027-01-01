@@ -2,8 +2,8 @@ speaker,listener,self,address,forbidden,scope,status,notes
 Aryll,Link,em,anh,mày; tao; tôi,all,approved,Little sister to her big brother
 Grandma,Link,bà,cháu,mày; tao; tôi,all,approved,Grandmother to grandson; she speaks of herself as Grandma
 Grandma,Aryll & Link,bà,các cháu,mày; tao; tôi,all,approved,She talks in her sleep; to Aryll alone: cháu
-Orca,Link,ta,con,mày; tao,all except 02451; 02466-02473; 02476-02477,approved,"Old sword master to his pupil; calls him con, then hiệp sĩ and kiếm sĩ. Also in 02461, where he begins to respect him"
-Orca,Link,ta,cậu,mày; tao,02451; 02466-02473; 02476-02477,approved,He now calls Link Master and respects him as an equal: kiếm sư
+Orca,Link,ta,con,mày; tao,all except 02450-02452; 02466-02473; 02476-02477,approved,"Old sword master to his pupil; calls him con, then hiệp sĩ and kiếm sĩ. Also in 02461, where he begins to respect him"
+Orca,Link,ta,cậu,mày; tao,02450-02452; 02466-02473; 02476-02477,approved,He now calls Link Master and respects him as an equal: kiếm sư
 Sturgeon,Link,ông,cháu,mày; tao,all,approved,Village elder to a boy whom he has known for long
 Sturgeon,Orca,tôi,chú,mày; tao,all,approved,Older brother scolds the younger one; both are old men
 Tetra,Link,tôi,cậu,mày; tao,all,approved,Same age; bossy and mocking through the wording. Teases him with nhóc

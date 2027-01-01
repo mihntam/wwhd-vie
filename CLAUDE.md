@@ -174,6 +174,7 @@ the pack: fonts, speaker ids and text boxes.
   Select, Save, Options and Sea Chart, stay in English too. Translate the rest: dialogue, letters, signs,
   item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
   and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
+  Exception: a place whose approved glossary row has a translation uses it, such as Hyrule Castle, "Lâu đài Hyrule".
   A descriptive nickname that a character makes up, such as Aryll's Lookout, is translated too.
   Each name and title is still a glossary row that the user approves.
 - Only the user approves entries. New rows in `data/pronouns.csv` and `data/glossary.csv` start as
