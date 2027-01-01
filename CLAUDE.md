@@ -10,6 +10,10 @@ Reply to the user in Vietnamese. Write code, file names, comments and docs in En
 
 - This project lives in WSL. The game is not installed here. Do not search for it, ask for its path
   or try to run it.
+- Exception: when the user has started the game with `--editor --mcp`, the lead may work it through its MCP server
+  `wwhd-editor` to test a build: press buttons, touch, warp and take screenshots. Use an empty Quest Log, never
+  the user's own save. The user installs builds and restarts the game.
+- The MCP token is a secret: never print it, write it to a file of this project or commit it.
 - Only game input: `original/permanent_2d_UsEnglish.pack`, copied in by hand.
 - Only output: `dist/wind-waker-vi.wwhdmod`, installed by the user on the game machine.
 - Python 3 standard library only, unless the user approves a dependency. Exception: the translation
