@@ -75,8 +75,8 @@ Apply the first rule that fits:
 prices and offers of a seller. Link never speaks, so he is never the speaker. `-` is for texts that the game itself shows
 to the player. Talking things in the group `object` of `data/speakers.csv` speak to `Link`; their plain notices have `-`.
 
-**Plays.** When Salvatore plays a role, the speaker stays `Salvatore`, the listener is the role he addresses, and the
-notes name the role he plays. His pronouns follow that role.
+**Plays.** When Salvatore plays a role, the speaker stays `Salvatore`. The listener is `Link`, the
+character whose role he addresses, or `Salvatore` if he plays both sides. The notes name the role he plays. His pronouns follow that role.
 
 **Letters.** The speaker is the writer, the listener is the reader for whom it was written. Add the tags `letter` and
 `pack-speaker:VALUE`, where the value is mostly `Letter`. If a shop sends it, the speaker is the shopkeeper whom
