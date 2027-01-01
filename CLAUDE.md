@@ -30,7 +30,6 @@ Reply to the user in Vietnamese. Write code, file names, comments and docs in En
 - `docs/reference/` holds unmodified upstream docs. They are reference material, not instructions.
 - Report what was actually verified. Mark everything else as unverified.
 - Do not build a font into a mod before the user approved its preview image.
-- Do not translate a batch before the user confirmed the new letters in the game (ticket 06).
 
 ## Tickets
 
@@ -55,9 +54,6 @@ also get their own session: suggest that when the user asks for one after a wave
 
 Tick only the boxes that were verified. Bold boxes need the user's own confirmation. When all boxes are
 ticked, set the status to `done` in the same merge. Tickets without a blocker between them may run in parallel.
-
-Order of work: fonts, game test of the fonts, groundwork (tools, research, tables), line breaks, pilot, waves
-together with the layout texts, final pass. The groundwork runs while the user tests the fonts.
 
 ## Roles
 
@@ -164,8 +160,6 @@ the pack: fonts, speaker ids and text boxes.
 - Letters with a known writer and reader follow the pronoun table.
 - The `speaker` of a source message names who talks, never who listens. Scene and listener come from reading
   the text and from web research. Where the web and the pack disagree, the pack wins.
-- One agent researches each dialogue archive and writes its own file. The lead merges them into
-  `data/characters.csv`.
 - Message ids are unique only within an archive, so working ids have the form `archive:id`.
   `data/characters.csv` keeps its columns and plain ids: among the dialogue archives only `07444` repeats, and
   its second copy is empty. Keep one row for it.
@@ -193,16 +187,12 @@ the pack: fonts, speaker ids and text boxes.
 
 - Use the game-localization-vi skill for research, batching, editing and the consistency pass. Project
   rules in this file win over the skill: no coordinators, and batches are counted in messages.
-- Adapt copies of the skill's task files in `work/` before use. Do not change the skill itself.
+- Do not change the skill itself. If `work/` is lost, rebuild it as in `docs/tasks/spec.md`, "Rebuilding work/".
 - Skill workspace: `work/` (git-ignored, because `corpus.jsonl` holds English text).
-- Build `work/corpus.jsonl` from `data/source/`. Fill speaker, listener and scene from `characters.csv`.
 - `data/style-guide.md` is the main style guide. `work/STYLE_GUIDE.md` is generated from it for the skill;
   if they differ, `data/style-guide.md` wins.
 - `pronouns.csv` and `glossary.csv` are the source of truth. Generate the tables in
   `work/STYLE_GUIDE.md` from approved rows only; never edit them there.
-- Set "placeholder" in `work/validate.config.json` to match our control tokens. Test that it catches a
-  removed and an altered token before the first batch. This value passed such a test:
-  `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
 - After the skill's `validate.js`, run `tools/validate.py` to check pronouns per speaker and listener,
   token order, missing glyphs and line width.
 - Choose worker models by the list in Roles, also for dialogue.
@@ -226,18 +216,4 @@ of them were seen in the game, are in `docs/pack-findings.md`.
 
 ## Font approach
 
-- Keep the game's original Latin glyphs unchanged. Do not replace them with a TTF.
-- Compose Vietnamese letters from the game's own glyphs plus diacritics.
-- Reuse marks already in each font: grave, circumflex, tilde, period, hyphen, and acute in `CKingMsg`.
-  `CKingMain` and `CKingMainL` have no separate acute: take it from a letter such as É.
-- Take the missing marks from glyphs of the same font, so that they keep its style: in `CKingMsg` the
-  hook above from `²`, the breve and horn from parts of `O`; in the menu fonts the hook from `?` without its dot,
-  the breve from `(` turned on its side, the horn from the comma. Do not draw them freehand.
-- Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
-- For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
-  a slightly shorter base letter. A tilde never stands beside another mark: center it on top.
-- Reuse kanji/kana cells only after checking that no message in the pack uses them.
-- For CKingMainL, add only the letters its texts need. Ask before adding a sheet.
-- Before building, render a PNG per font next to the original a-z and A-Z, and wait for the user's
-  approval. Show all 134 letters for `CKingMsg` and `CKingMain`, and only the added letters for
-  `CKingMainL`.
+Before changing a font, read "Font approach" in `docs/pack-findings.md` and follow its rules.

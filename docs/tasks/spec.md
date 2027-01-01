@@ -137,6 +137,16 @@ Work in three stages.
 - Project rules win over the installed translation skill. Its task files are adapted before use, and its install
   step is not run.
 
+### Rebuilding work/
+
+`work/` is git-ignored. To set it up again:
+
+- Adapt copies of the skill's task files in `work/` before use.
+- Build `work/corpus.jsonl` from `data/source/`. Fill speaker, listener and scene from `characters.csv`.
+- Set "placeholder" in `work/validate.config.json` to match our control tokens. Test that it catches a
+  removed and an altered token before the first batch. This value passed such a test:
+  `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
+
 ### Git
 
 - Nobody commits directly to `dev`. A code task has its own branch and worktree; a wave has one branch.
