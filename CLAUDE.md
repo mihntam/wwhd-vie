@@ -48,9 +48,10 @@ To find the next ticket:
 Start ticket work only when the user asks for it. Once the user asked for a wave, run it to the end
 without asking again; only parked lines go to the user.
 
-One session handles one wave, because the lead's context grows with every batch. After the merge and the report, stop
-and ask the user to type `/clear` and start the next wave. Side jobs, such as a glossary review or a manifest change,
-also get their own session: suggest that when the user asks for one after a wave.
+One session handles at most two waves, because the lead's context grows with every batch. After the second wave, or when
+the context is near 150,000 tokens, stop after the merge and the report and ask the user to type `/clear` and start the
+next wave. Side jobs, such as a glossary review or a manifest change, also get their own session: suggest that when the
+user asks for one after a wave.
 
 Tick only the boxes that were verified. Bold boxes need the user's own confirmation. When all boxes are
 ticked, set the status to `done` in the same merge. Tickets without a blocker between them may run in parallel.
@@ -117,9 +118,8 @@ ticked, set the status to `done` in the same merge. Tickets without a blocker be
 
 1. `python3 tools/extract.py` exports the English text to `data/source/`, one JSON file per archive,
    and checks that every MSBT rebuilds byte for byte.
-2. Translate with the `game-localization-vi` skill (see Translation skill), only as part of a
-   ticket. `data/translation/<archive>.json` is `{"message id": "Vietnamese text"}`, named like the source
-   file.
+2. Translate with the `game-localization-vi` skill (see Translation skill), only as part of a ticket.
+   `data/translation/<archive>.json` is `{"message id": "Vietnamese text"}`, named like the source file.
    `python3 tools/batches.py make` writes the batches to `work/B/`, `status` shows the state of each one,
    `check <batch>` runs the technical checks on a translated batch before its review, and
    `export` writes the batches with an approved review to `data/translation/` and the parked lines to `work/parked.md`.
@@ -185,19 +185,12 @@ the pack: fonts, speaker ids and text boxes.
 
 ## Translation skill
 
-- Use the game-localization-vi skill for research, batching, editing and the consistency pass. Project
-  rules in this file win over the skill: no coordinators, and batches are counted in messages.
-- Do not change the skill itself. If `work/` is lost, rebuild it as in `docs/tasks/spec.md`, "Rebuilding work/".
-- Skill workspace: `work/` (git-ignored, because `corpus.jsonl` holds English text).
-- `data/style-guide.md` is the main style guide. `work/STYLE_GUIDE.md` is generated from it for the skill;
-  if they differ, `data/style-guide.md` wins.
-- `pronouns.csv` and `glossary.csv` are the source of truth. Generate the tables in
-  `work/STYLE_GUIDE.md` from approved rows only; never edit them there.
-- After the skill's `validate.js`, run `tools/validate.py` to check pronouns per speaker and listener,
-  token order, missing glyphs and line width.
-- Choose worker models by the list in Roles, also for dialogue.
-- Do not run the skill's install step: this environment has no game.
-- The lead exports reviewed batches to `data/translation/` (ids and Vietnamese only).
+- The `game-localization-vi` skill is the workflow of this project, adapted from a public skill (see its `SOURCE.md`). The
+  lead loads it to run a wave, to rebuild `work/` and for the consistency pass. Rules in this file win over the skill.
+- Translators and reviewers do not load the skill. Their prompt names `AGENT_TASK.md` or `REVIEW_TASK.md` in its `assets/`.
+- Workspace: `work/` (git-ignored, because `corpus.jsonl` holds English text).
+- `data/style-guide.md`, `pronouns.csv` and `glossary.csv` are the source of truth. `batches.py make` puts the approved
+  rows of a batch at the top of its file.
 
 ## Line breaks
 

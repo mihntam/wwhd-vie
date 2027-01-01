@@ -134,18 +134,8 @@ Work in three stages.
 - A subagent writes only its own batch files and does not run git.
 - A batch gets at most two correction rounds. Lines that still fail are parked.
 - If the same kind of error appears in 3 or more batches, the lead opens no new batch until the cause is fixed.
-- Project rules win over the installed translation skill. Its task files are adapted before use, and its install
-  step is not run.
-
-### Rebuilding work/
-
-`work/` is git-ignored. To set it up again:
-
-- Adapt copies of the skill's task files in `work/` before use.
-- Build `work/corpus.jsonl` from `data/source/`. Fill speaker, listener and scene from `characters.csv`.
-- Set "placeholder" in `work/validate.config.json` to match our control tokens. Test that it catches a
-  removed and an altered token before the first batch. This value passed such a test:
-  `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
+- The translation skill in the repository is adapted to this workflow and holds the task files of the translators and
+  reviewers. Project rules win over it.
 
 ### Git
 
@@ -196,7 +186,6 @@ Tests cannot judge appearance, tone or behavior in the game. The user's approval
 - Voice, textures with drawn text, and any text outside the English 2D pack.
 - Other language slots and other versions of the game.
 - Replacing the fonts with a new typeface.
-- Changing the installed translation skill itself.
 
 ## Further Notes
 

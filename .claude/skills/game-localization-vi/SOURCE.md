@@ -5,4 +5,5 @@
 - Retrieved: 2027-01-01
 - License: MIT, see `LICENSE` (copied from the repository root)
 
-The files are unmodified. Project rules in `CLAUDE.md` win over the skill.
+Modified for this project: `SKILL.md` and the task files in `assets/` are rewritten for the workflow in `CLAUDE.md`, and the
+parts that the project does not use are removed. `scripts/validate.js`, `missing.js` and `show.js` are unmodified.
