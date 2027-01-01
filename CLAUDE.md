@@ -109,6 +109,9 @@ together with the layout texts, final pass. The groundwork runs while the user t
   ask afterwards.
 - Font previews, the pronoun and glossary tables, the style guide and the pilot also need the user's approval
   before the merge.
+- Merge a pull request that needs the user's approval only after the user said to merge it. Approval of its content is
+  not approval to merge: ask for both in the same question.
+- Before a merge, fetch and read the commits on the branch that this session did not make, and name them to the user.
 
 ## Workflow
 
