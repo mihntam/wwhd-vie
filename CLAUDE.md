@@ -171,13 +171,14 @@ the pack: fonts, speaker ids and text boxes.
   its second copy is empty. Keep one row for it.
 - Tone: a warm fairy tale, with pronouns that follow age and relationship. "Ta - ngươi" is for gods, Ganon and
   other majestic characters. "Mày - tao" needs separate approval.
-- Names of characters, places, peoples and monsters stay in English, also inside dialogue. So do Wind Waker, Master
+- Names of characters, peoples and monsters stay in English, also inside dialogue. So do Wind Waker, Master
   Sword, Triforce and Rupee. Names of other items, charts and songs are translated: Telescope is "kính viễn vọng", in
   lower case inside a sentence and with a capital first letter as a label. Menu buttons and labels, such as Items, Back,
   Select, Save, Options and Sea Chart, stay in English too. Translate the rest: dialogue, letters, signs,
   item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
   and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
-  Exception: a place whose approved glossary row has a translation uses it, such as Hyrule Castle, "Lâu đài Hyrule".
+  Names of places are translated as in the glossary, with a capital on every word: Wind Temple is "Thánh Điện Gió".
+  Only the proper names in them stay, such as Hyrule, Windfall, Outset, Tingle and Ganon.
   A descriptive nickname that a character makes up, such as Aryll's Lookout, is translated too.
   Each name and title is still a glossary row that the user approves.
 - Only the user approves entries. New rows in `data/pronouns.csv` and `data/glossary.csv` start as
