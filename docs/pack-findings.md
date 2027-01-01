@@ -141,18 +141,22 @@ The approach is in `CLAUDE.md`. "Unused" means that no message in the pack conta
 - All three have grave, circumflex, tilde, period and hyphen. Only `CKingMsg` has a separate acute; the
   other two have it only as part of letters such as É.
 - Layout files hold their own default text, and some of it is Japanese. `tools/build_font.py` counts those
-  characters as used, together with the characters of all messages. Other packs of the game were not checked.
+  characters as used in the font that shows them, together with the characters of all messages. Other packs of the game were not checked.
 
-### How the dialogue font is built
+### How the fonts are built
 
 - The 102 new letters take the 9 free cells and 93 kanji cells. The sheets keep their size, count and format.
-- White strokes with a gray outline of about 3.6 pixels match the original glyphs of `CKingMsg`. For
-  `CKingMain` about 4.8 fits best.
+- White strokes with a gray outline of about 3.6 pixels match the original glyphs of `CKingMsg`. The
+  best fit is about 4.8 for `CKingMain` and 4.5 for `CKingMainL`.
+- `CKingMain` gets 123 letters: 30 in free cells, 48 in kanji cells and 45 in kana cells.
+- `CKingMainL` shows only 5 texts: the pause title, game over, and the start, perfect result and failure of the
+  boat race. Their proposed Vietnamese needs 13 new letters, and ợ is built on ơ, so 14 of its 17 free cells are
+  used. The other texts of those layouts use another font.
 - Writing the width and character tables of the three Latin fonts anew gives the original bytes.
-- The white part of a letter can use rows 3 to 46 of the 50 rows. Capitals start at row 11, and lower case
+- In `CKingMsg`, the white part of a letter can use rows 3 to 46 of the 50 rows. Capitals start at row 11, and lower case
   without ascenders at row 19. So a capital has room for one mark above it: two marks stand side by side, and
   only Ẵ, Ẫ, Ễ and Ỗ use flatter marks on a letter that is 5 rows shorter.
-- A few edge pixels differ by up to 63 of 255 from the drawn letter, because of the texture format.
+- A few edge pixels differ by up to 77 of 255 from the drawn letter, because of the texture format.
 
 ## Message counts per speaker value
 

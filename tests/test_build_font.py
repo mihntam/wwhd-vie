@@ -94,7 +94,8 @@ class BuildFontTest(unittest.TestCase):
 
     def test_recipes_use_known_letters_and_marks(self):
         recipes = json.loads((ROOT / "fonts/offsets.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(recipes["CKingMsg"]["letters"]), 102)
+        self.assertEqual({name: len(recipe["letters"]) for name, recipe in recipes.items()},
+                         {"CKingMsg": 102, "CKingMain": 123, "CKingMainL": 14})
         for recipe in recipes.values():
             self.assertLessEqual(recipe["letters"].keys(), set(build_font.vietnamese_letters()))
             for letter in recipe["letters"].values():
@@ -106,6 +107,11 @@ class BuildFontTest(unittest.TestCase):
         rows = build(font_data(), {**RECIPE, "letters": letters})[0].glyph(34)
         self.assertEqual([y for y, row in enumerate(rows) if 255 in row], [8, 9, 10, 11])
 
+    def test_cut_removes_the_top_of_the_base(self):
+        letters = {"ạ": {"base": "A", "marks": [], "cut": 9}}
+        rows = build(font_data(), {**RECIPE, "letters": letters})[0].glyph(34)
+        self.assertEqual([y for y, row in enumerate(rows) if 255 in row], [9, 10, 11])
+
     def test_stroke_is_drawn(self):
         recipe = {"outline": 1, "marks": {"line": {"stroke": [[0, 0], [6, 0]], "width": [2, 2]}},
                   "letters": {"ạ": {"base": "A", "marks": [["line", 3, 2]]}}}
@@ -116,11 +122,15 @@ class BuildFontTest(unittest.TestCase):
 
     def test_layout_text(self):
         text = "日本\0".encode("utf-16-be")
+        names = b"CKingMsg.bffnt\0CKingMain.bffnt\0\0"
+        fonts = struct.pack(">4sI2H2I", b"fnl1", 20 + len(names), 2, 0, 8, 23) + names
         pane = bytearray(0xA0)
         pane[:8] = struct.pack(">4sI", b"txt1", 0xA0 + len(text))
+        struct.pack_into(">H", pane, 0x5A, 1)
         struct.pack_into(">I", pane, 0x64, 0xA0)
-        layout = b"FLYT\xfe\xff" + struct.pack(">H12x", 20) + b"lyt1" + struct.pack(">I", 8) + pane + text
-        self.assertEqual(build_font.layout_text(layout), "日本\0")
+        layout = b"FLYT\xfe\xff" + struct.pack(">H12x", 20) + b"lyt1" + struct.pack(">I", 8) + fonts + pane + text
+        self.assertEqual(build_font.layout_text(layout, "CKingMain"), "日本\0")
+        self.assertEqual(build_font.layout_text(layout, "CKingMsg"), "")
 
 
 if __name__ == "__main__":

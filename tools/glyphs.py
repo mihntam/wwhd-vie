@@ -11,10 +11,11 @@ Each font in fonts/offsets.json has:
                  size scales it
                {"stroke": [[x, y], ...], "width": [start, end]}
                  a curve through the points, with the line width at both ends
-  "letters"  {letter: {"base": character, "marks": [[mark, x, y], ...], "advance": n, "squeeze": n}}
+  "letters"  {letter: {"base": character, "marks": [[mark, x, y], ...], "advance": n, "squeeze": n, "cut": n}}
                x and y are the left and top of the mark's white part in the cell of the base. The base can be
                a letter from this list. "advance" adds space after the letter, and "squeeze" makes the base
-               that many pixels shorter; both are optional.
+               that many pixels shorter. "cut" removes the base above that row, such as the dot of an i. All three
+               are optional.
 """
 
 import math
@@ -136,6 +137,7 @@ class Composer:
             left, _, advance = self.font.widths[self.font.characters[character]]
             return self._original(character), left, advance
         shape, left, advance = self._compose(letter["base"])
+        shape = {at: value for at, value in shape.items() if at[1] >= letter.get("cut", 0)}
         if letter.get("squeeze"):
             x, y = min(x for x, _ in shape), min(y for _, y in shape)
             width = max(x for x, _ in shape) + 1 - x

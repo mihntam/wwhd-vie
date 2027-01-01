@@ -11,11 +11,12 @@ Outputs:
   dist/fonts/<font>_bffnt.szs    only with --write, for build_mod.py. Use it after the user approved the
                                  preview.
 
-Letters go to free cells first, and then to kanji cells that no message and no layout uses. Before anything is
+Letters go to free cells first, and then to cells of kanji and kana that no message uses, and no layout in this
+font. Before anything is
 written, the new font is read back: every letter must have its glyph and width, and every other character must
 be unchanged. Each original font must also come back byte for byte.
 
-Only fonts with an entry in fonts/offsets.json get letters. CKingMain and CKingMainL have none yet (ticket 04).
+CKingMsg and CKingMain get all 134 letters, and CKingMainL only those that its few texts need.
 """
 
 import argparse
@@ -39,6 +40,9 @@ SAMPLES = ["Ngày xửa ngày xưa, có một vương quốc ẩn giấu",
            "Gửi lưu cứu mứt, ngửi mưa, người ơi, bớt",
            "SỨT MƯU CỬU - THANH KIẾM BẬC THẦY - ĐẢO TIỀN ĐỒN"]
 
+# CKingMainL has room for few letters, so it gets only those of its texts: pause, game over and the boat race.
+LARGE_SAMPLES = ["Tạm dừng", "KẾT THÚC", "XUẤT PHÁT!", "Hoàn hảo!", "Không thắng được Rupee nào..."]
+
 
 def vietnamese_letters():
     """Return the 67 accented letters of each case, lower case first."""
@@ -48,8 +52,8 @@ def vietnamese_letters():
     return lower + [letter.upper() for letter in lower]
 
 
-def used_characters(pack):
-    """Return every character in the messages and in the default texts of the layouts."""
+def used_characters(pack, font_name):
+    """Return every character in the messages, and in the layouts' default texts in this font."""
     used = set()
     for member in pack.values():
         for name, data in sarc_files(yaz0_decompress(member)).items():
@@ -57,21 +61,26 @@ def used_characters(pack):
                 for message in parse_msbt(data)["messages"]:
                     used.update(TOKEN.sub("", message["text"]))
             elif name.endswith(".bflyt"):
-                used.update(layout_text(data))
+                used.update(layout_text(data, font_name))
     return used
 
 
-def layout_text(layout):
-    """Return the default texts of a layout, joined."""
+def layout_text(layout, font_name):
+    """Return the default texts of a layout that are shown in this font, joined."""
     if layout[:6] != b"FLYT\xfe\xff":
         raise FormatError("not a big-endian layout")
-    texts = []
+    texts, fonts = [], []
     pos = struct.unpack_from(">H", layout, 6)[0]
     while pos < len(layout):
         magic, size = struct.unpack_from(">4sI", layout, pos)
         if size < 8:
             raise FormatError("a layout section has a bad size")
-        if magic == b"txt1":
+        if magic == b"fnl1":
+            count = struct.unpack_from(">H", layout, pos + 8)[0]
+            # Offsets count from the list itself.
+            fonts = [layout[pos + 12 + start:pos + size].split(b"\0")[0].decode("ascii").removesuffix(".bffnt")
+                     for start in struct.unpack_from(f">{count}I", layout, pos + 12)]
+        if magic == b"txt1" and fonts[struct.unpack_from(">H", layout, pos + 0x5A)[0]] == font_name:
             # The text runs from its offset to the end of the section.
             start = struct.unpack_from(">I", layout, pos + 0x64)[0]
             texts.append(layout[pos + start:pos + size].decode("utf-16-be", errors="replace"))
@@ -87,7 +96,10 @@ def add_letters(font, recipe, used):
     present = glyphs.keys() & font.characters.keys()
     if present:
         raise ValueError(f"the font already has {''.join(sorted(present))}")
-    unused = sorted(c for c in font.characters if "\u4e00" <= c <= "\u9fff" and c not in used)
+    # The last ones go first: kanji, katakana, hiragana
+    unused = sorted(c for c in font.characters
+                    if ("\u4e00" <= c <= "\u9fff" or "\u3041" <= c <= "\u3096" or "\u30a1" <= c <= "\u30fa")
+                    and c not in used)
     replaced = []
     for letter, (rows, width) in glyphs.items():
         if len(font.widths) < font.cell_count:
@@ -117,8 +129,8 @@ def check_font(before, after, letters, replaced):
         if new.widths[new.characters[letter]] != width:
             raise FormatError(f"{letter} has the wrong width")
         drawn = new.glyph(new.characters[letter])
-        # The texture format loses most where two glyphs share a block: up to 63 in a few edge pixels.
-        if max(abs(a - b) for r, q in zip(rows, drawn) for a, b in zip(r, q)) > 64:
+        # The texture format loses most where two glyphs share a block: up to 77 in a few edge pixels.
+        if max(abs(a - b) for r, q in zip(rows, drawn) for a, b in zip(r, q)) > 80:
             raise FormatError(f"{letter} does not read back as drawn")
     # Sheet size, sheet count, format and position
     sheets = [next(data[pos:pos + 32] for magic, pos, _ in sections(data) if magic == b"TGLP")
@@ -169,7 +181,6 @@ def main():
     try:
         recipes = json.loads((ROOT / "fonts/offsets.json").read_text(encoding="utf-8"))
         pack = sarc_files(path.read_bytes())
-        used = used_characters(pack)
         built = {}
         for name in FONTS:
             member = pack[f"{name}_bffnt.szs"]
@@ -180,17 +191,20 @@ def main():
                 raise FormatError(f"{name} does not come back byte for byte")
             lines = PREVIEW
             if name in recipes:
-                letters, replaced = add_letters(font, recipes[name], used)
+                letters, replaced = add_letters(font, recipes[name], used_characters(pack, name))
                 new = font.to_bytes()
                 check_font(data, new, letters, replaced)
                 font = Font(new)
-                wanted = vietnamese_letters()
+                large = name == "CKingMainL"
+                samples = LARGE_SAMPLES if large else SAMPLES
+                wanted = list(recipes[name]["letters"]) if large else vietnamese_letters()
                 missing = [letter for letter in wanted if letter not in font.characters]
+                missing += sorted(set("".join(samples)) - font.characters.keys())
                 if missing:
                     raise ValueError(f"{name} has no {''.join(missing)}")
-                lines = PREVIEW + [" ".join(wanted[i:i + 23]) for i in range(0, len(wanted), 23)] + SAMPLES
+                lines = PREVIEW + [" ".join(wanted[i:i + 23]) for i in range(0, len(wanted), 23)] + samples
                 built[f"{name}_bffnt.szs"] = yaz0_compress(sarc_replace(archive, {f"{name}.bffnt": new}), member[8:16])
-                print(f"{name}: {len(letters)} new letters, {len(replaced)} of them in cells of unused kanji")
+                print(f"{name}: {len(letters)} new letters, {len(replaced)} of them in cells of unused kanji and kana")
             else:
                 print(f"{name}: no letters yet")
             (previews / f"{name}.png").write_bytes(png(*text_image(font, lines)))

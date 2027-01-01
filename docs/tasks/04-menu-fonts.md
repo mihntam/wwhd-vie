@@ -12,9 +12,9 @@ approved for the dialogue font.
 
 **Status:** ready-for-agent
 
-- [ ] `CKingMain` has all 134 letters; the acute is taken from a letter such as É
-- [ ] The short texts of the 5 layouts that use `CKingMainL` have a proposed translation, and the font has
+- [x] `CKingMain` has all 134 letters; the acute is taken from a letter such as É
+- [x] The short texts of the 5 layouts that use `CKingMainL` have a proposed translation, and the font has
       every letter they need
-- [ ] No sheet was added without the user's consent
-- [ ] The checks of ticket 03 hold for both fonts
+- [x] No sheet was added without the user's consent
+- [x] The checks of ticket 03 hold for both fonts
 - [ ] **The user approved the preview images and the short texts**

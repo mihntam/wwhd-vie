@@ -87,8 +87,7 @@ together with the layout texts, final pass. The groundwork runs while the user t
 3. `python3 tools/validate.py` checks the translation.
 4. `python3 tools/build_font.py` adds the letters of `fonts/offsets.json` to the fonts, checks the result and
    renders previews to `dist/preview/`. With `--write` it also writes `dist/fonts/`, which the next step puts
-   into the mod: use it only after the user approved the previews. The two menu fonts have no letters yet
-   (ticket 04).
+   into the mod: use it only after the user approved the previews.
 5. `python3 tools/build_mod.py` validates and writes `dist/wind-waker-vi.wwhdmod`. Untranslated
    messages stay in English.
 6. The user installs the build (`docs/mod-setup.md`) and tests it (`docs/testing.md`).
