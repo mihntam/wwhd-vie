@@ -88,10 +88,10 @@ together with the layout texts, final pass. The groundwork runs while the user t
 - Keep progress in files, so that a new session can resume from them alone: ticket status in `docs/tasks/`,
   batch state in `work/`.
 - Always pass `model` when starting a subagent; without it the subagent inherits the lead's model.
-  - `haiku`: menu, item and sign texts, and large mechanical jobs.
-  - `sonnet`: tool code, code review, research, dialogue translation, and review of haiku's texts.
-  - `opus`: dialogue review and story-critical scenes only.
-  - If a model fails a task twice, move that task up one model.
+  - `haiku`: all translation work, which is translating, correcting and reviewing batches, dialogue included.
+  - `sonnet`: investigate and fix a check, test or build that fails or shows a new warning, when the haiku worker could
+    not clear it. A `changes` verdict alone is no reason for it. Also tool code, its review and research.
+  - Do not use `opus` for subagents.
 - Parked lines do not stop the work. Collect them in one list, each with its reason and a suggested answer.
 - After each wave, report briefly to the user: about 10 sample lines and the open questions.
 
@@ -200,7 +200,7 @@ the pack: fonts, speaker ids and text boxes.
   `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
 - After the skill's `validate.js`, run `tools/validate.py` to check pronouns per speaker and listener,
   token order, missing glyphs and line width.
-- Do not use the cheapest worker models for dialogue.
+- Choose worker models by the list in Roles, also for dialogue.
 - Do not run the skill's install step: this environment has no game.
 - The lead exports reviewed batches to `data/translation/` (ids and Vietnamese only).
 
