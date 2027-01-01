@@ -26,11 +26,11 @@ game.
 - [35 Wave: Ganondorf and ending](35-ganondorf-and-ending.md)
 - [36 Wave: Gallery and figurines](36-gallery-and-figurines.md)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-- [ ] Identical source messages have consistent translations unless the scene calls for a difference
-- [ ] Pronouns and terms were checked across archives
-- [ ] No parked line is left without a decision by the user
-- [ ] The validator reports no errors, and every remaining warning was looked at
+- [x] Identical source messages have consistent translations unless the scene calls for a difference
+- [x] Pronouns and terms were checked across archives
+- [x] No parked line is left without a decision by the user
+- [x] The validator reports no errors, and every remaining warning was looked at
 - [ ] The user received the final build
 - [ ] **The user went through the test checklist in the game**
