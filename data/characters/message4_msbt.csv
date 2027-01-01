@@ -904,15 +904,15 @@ message_id,speaker,listener,scene,confidence,notes
 13659,Ganondorf,Link,13657-hyrule-ganondorf-voice,medium,"one speech with 13660 and 13661, which are for Link"
 13660,Ganondorf,Link,13657-hyrule-ganondorf-voice,high,
 13661,Ganondorf,Link,13657-hyrule-ganondorf-voice,high,
-13662,Zelda,UNCLEAR,13662-sea-departure,low,"reason:orders on a ship, and neither text nor neighbors show whether they are for Link, for the pirates or for both"
-13663,Zelda,UNCLEAR,13662-sea-departure,low,"reason:orders on a ship, and neither text nor neighbors show whether they are for Link, for the pirates or for both"
-13664,Zelda,UNCLEAR,13662-sea-departure,low,"reason:orders on a ship, and neither text nor neighbors show whether they are for Link, for the pirates or for both"
-13665,Zelda,UNCLEAR,13662-sea-departure,low,"reason:orders on a ship, and neither text nor neighbors show whether they are for Link, for the pirates or for both"
+13662,Tetra,Pirates,13662-sea-departure,medium,"also:Link; pack-speaker:Zelda-Tetra-; decided by the user, the text does not prove it"
+13663,Tetra,Pirates,13662-sea-departure,medium,"also:Link; pack-speaker:Zelda-Tetra-; decided by the user, the text does not prove it"
+13664,Tetra,Pirates,13662-sea-departure,medium,"also:Link; pack-speaker:Zelda-Tetra-; decided by the user, the text does not prove it"
+13665,Tetra,Pirates,13662-sea-departure,medium,"also:Link; pack-speaker:Zelda-Tetra-; decided by the user, the text does not prove it"
 13666,Zelda,Link,13615-hyrule-tower-roof,high,"after:13642; start of the fight, before 13643"
 13667,Zelda,Link,13615-hyrule-tower-roof,high,after:13666; during the fight
 13668,Zelda,Link,13615-hyrule-tower-roof,high,after:13667; during the fight
 13669,Zelda,Link,13615-hyrule-tower-roof,high,after:13668; same text as 13668
-13670,King of Hyrule,UNCLEAR,13645-hyrule-king-farewell,low,"reason:the king's line stands alone after the end, so it may be for himself, for Ganondorf or for the children"
+13670,King of Hyrule,-,13645-hyrule-king-farewell,medium,aside; decided by the user
 13701,Potova & Joanna,Link,13701-windfall-potova-joanna,high,
 13702,Potova & Joanna,Link,13701-windfall-potova-joanna,high,
 13703,Potova & Joanna,Link,13701-windfall-potova-joanna,high,
