@@ -9,10 +9,19 @@ The rules in `CLAUDE.md` apply. Work on one batch of 20-40 messages, then stop f
 
 ## 1. Pick the messages
 
-Message ids are in rough scene order. List a range with its speakers:
+Message ids are in rough scene order. The dialogue archives hold these ids:
+
+| Archive | First | Last |
+| --- | --- | --- |
+| `message_msbt` | 00060 | 03235 |
+| `message2_msbt` | 03301 | 26510 (most end before 06566) |
+| `message3_msbt` | 06566 | 10761 |
+| `message4_msbt` | 07444 | 14509 (most start at 10801) |
+
+List a range with its speakers:
 
 ```
-python3 - message2_msbt 03001 03022 <<'PY'
+python3 - message_msbt 03001 03022 <<'PY'
 import json, sys
 archive, first, last = sys.argv[1:]
 for file in json.load(open(f"data/source/{archive}.json"))["files"]:
