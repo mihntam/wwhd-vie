@@ -89,6 +89,8 @@ together with the layout texts, final pass. The groundwork runs while the user t
 4. `python3 tools/build_font.py` adds the letters of `fonts/offsets.json` to the fonts, checks the result and
    renders previews to `dist/preview/`. With `--write` it also writes `dist/fonts/`, which the next step puts
    into the mod: use it only after the user approved the previews.
+   `python3 tools/build_test_mod.py` puts these fonts and the texts of `fonts/test-text.json` into a separate mod for
+   the font test in the game (`docs/font-test.md`). Those texts are no translation.
 5. `python3 tools/build_mod.py` validates and writes `dist/wind-waker-vi.wwhdmod`. Untranslated
    messages stay in English.
 6. The user installs the build (`docs/mod-setup.md`) and tests it (`docs/testing.md`).
@@ -182,7 +184,7 @@ because it needs both. The measurements are in `docs/pack-findings.md`.
   the breve from `(` turned on its side, the horn from the comma. Do not draw them freehand.
 - Keep per-letter mark offsets in `fonts/offsets.json` so they can be tuned by hand.
 - For stacked capitals, try the tone mark beside the circumflex or breve first, then flatter marks, then
-  a slightly shorter base letter.
+  a slightly shorter base letter. A tilde never stands beside another mark: center it on top.
 - Reuse kanji/kana cells only after checking that no message in the pack uses them.
 - For CKingMainL, add only the letters its texts need. Ask before adding a sheet.
 - Before building, render a PNG per font next to the original a-z and A-Z, and wait for the user's

@@ -9,13 +9,13 @@ messages that are easy to reach early in the game show the test text.
 
 - [04 Vietnamese letters in the two menu fonts](04-menu-fonts.md)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The test messages together contain all 134 letters, including stacked marks in both cases
-- [ ] Some lines have known widths around 870 units, and one line is too long, so that the real limit and the
+- [x] The test messages together contain all 134 letters, including stacked marks in both cases
+- [x] Some lines have known widths around 870 units, and one line is too long, so that the real limit and the
       game's wrapping can be seen
-- [ ] The menu fonts can be checked on a screen that is easy to reach
-- [ ] The test text is kept apart from the translation files and cannot enter a normal build
-- [ ] The pack is read back and everything else equals the original
-- [ ] A short Vietnamese checklist says where each text appears and what to photograph, including the name
+- [x] The menu fonts can be checked on a screen that is easy to reach
+- [x] The test text is kept apart from the translation files and cannot enter a normal build
+- [x] The pack is read back and everything else equals the original
+- [x] A short Vietnamese checklist says where each text appears and what to photograph, including the name
       entry screen

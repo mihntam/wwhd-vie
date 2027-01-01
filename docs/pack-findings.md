@@ -34,7 +34,8 @@ messages that change the text size and without counting icons or values that the
 | English | 872 | 812 |
 | PT-BR 1.0.9 | 889 | 858 |
 
-So about 870 is a working limit. These units are not those of the style's width of 700. Test it in the game.
+So about 870 is a working limit. The message layout agrees: its pane is 700 wide and draws `CKingMsg` at 0.8 of
+its size, which is 875 of these units. Test it in the game.
 
 ### How the PT-BR translation handles line breaks
 
