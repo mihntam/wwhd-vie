@@ -28,8 +28,8 @@ Masao-GrassCutter-,Mesa,male,adult,outset,Cuts grass; looks for a wife (14308)
 Sturgeon,Orca,male,elderly,outset,"SWAPPED in the pack: all 115 messages are Orca's, the swordsman downstairs (02421, 02482). Younger brother of the character Sturgeon"
 Orca,Sturgeon,male,elderly,outset,"SWAPPED in the pack: all 26 messages are Sturgeon's, the scholar upstairs (02510, 02513, 02521). Older brother of the character Orca; grandfather of Sue-Belle"
 Abrill-Uncle-,Abe,male,adult,outset,Husband of Rose; father of Joel and Zill
-Rose-Aunt-,Rose,female,adult,outset,Wife of Abe; mother of Joel and Zill. 02813 may be Joel's line
-Kid1-Joel-,Joel,male,child,outset,Older brother of Zill. 02916 and 02917 may be Rose's lines
+Rose-Aunt-,Rose,female,adult,outset,Wife of Abe; mother of Joel and Zill.
+Kid1-Joel-,Joel,male,child,outset,Older brother of Zill.
 Kid2-Zill-,Zill,male,child,outset,Younger brother of Joel
 Aryll,Aryll,female,child,outset,Link's younger sister; still a small child for Grandma (02025)
 Tetra,Tetra,female,youth,pirates,"Pirate captain, much younger than her crew (04117); really Princess Zelda. Same character as PirateCharm and Zelda-Tetra-. 04416 is Aryll's line"
@@ -72,7 +72,7 @@ TowerofGodsBoss,Gohdan,unknown,ageless,object,Machine made by the gods (14429). 
 RitoChieftain,Rito Chieftain,male,adult,rito,Father of Komali; formal and kind
 Medli-Rito-,Medli,female,youth,rito,A young girl for the Chieftain (06025); watched Komali grow up (06605). Attendant of Valoo; later Sage of Earth
 Sket-Rito-,Skett,unknown,adult,rito,Guard of the Chieftain; childhood friend of Akoot; old-fashioned speech. No pronoun in the pack or on the web
-Gakoot-Rito-,Akoot,unknown,adult,rito,Guard of the Chieftain; childhood friend of Skett; old-fashioned speech. 06281 is probably Skett's line. No pronoun in the pack or on the web
+Gakoot-Rito-,Akoot,unknown,adult,rito,Guard of the Chieftain; childhood friend of Skett; old-fashioned speech. 06281 and probably 06282 are Skett's lines. No pronoun in the pack or on the web
 Namali-Rito-,Namali,unknown,adult,rito,No pronoun in the pack or on the web
 Bashid-Rito-,Basht,unknown,adult,rito,Island police (14375)
 Kamoli-Rito-,Kogoli,male,adult,rito,Worries about the wind shrine; pronoun in 14371
