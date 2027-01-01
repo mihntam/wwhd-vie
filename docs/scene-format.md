@@ -98,6 +98,7 @@ copy game text into the notes.
 | `also:NAME` | another listener; repeat the tag for more |
 | `pack-speaker:VALUE` | the speaker is not the one that `data/speakers.csv` gives for this value |
 | `after:ID` | the message is read directly after message ID, not in id order |
+| `split` | only the lead sets it: cut a scene of more than 40 messages before this message |
 | `reason:TEXT` | required for `UNCLEAR`; last tag, takes the rest of the cell |
 
 Choices are Link's answers to the speaker of that message. The row still describes the message before the choices.

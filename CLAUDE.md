@@ -92,6 +92,9 @@ together with the layout texts, final pass. The groundwork runs while the user t
 2. Translate with the `game-localization-vi` skill (see Translation skill), only as part of a
    ticket. `data/translation/<archive>.json` is `{"message id": "Vietnamese text"}`, named like the source
    file.
+   `python3 tools/batches.py make` writes the batches to `work/B/`, `status` shows the state of each one, and
+   `export` writes the batches with an approved review to `data/translation/` and the parked lines to `work/parked.md`.
+   The top of the script describes the files of translators (`work/E/`) and reviewers (`work/R/`).
 3. `python3 tools/validate.py` checks the translation.
 4. `python3 tools/build_font.py` adds the letters of `fonts/offsets.json` to the fonts, checks the result and
    renders previews to `dist/preview/`. With `--write` it also writes `dist/fonts/`, which the next step puts
