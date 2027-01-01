@@ -5,12 +5,11 @@ then the gray outline is drawn around the result, so that a letter and its marks
 
 Each font in fonts/offsets.json has:
   "outline"  width of the gray outline in pixels
-  "marks"    {name: how to get the mark}, one of
-               {"from": character, "box": [left, top, right, bottom], "size": [width, height]}
-                 part of a glyph; the optional box cuts it out (right and bottom excluded), and the optional
-                 size scales it
-               {"stroke": [[x, y], ...], "width": [start, end]}
-                 a curve through the points, with the line width at both ends
+  "marks"    {name: {"from": character, "box": [left, top, right, bottom], "turn": true, "size": [width, height],
+             "bold": 0..1}}
+               a mark is a glyph or a part of one; the optional box cuts it out (right and bottom excluded),
+               "turn" turns it a quarter to the left, so that "(" becomes a breve, the optional size scales
+               it, and "bold" makes its strokes up to 1 pixel wider on each side, because scaling makes them thin
   "letters"  {letter: {"base": character, "marks": [[mark, x, y], ...], "advance": n, "squeeze": n, "cut": n}}
                x and y are the left and top of the mark's white part in the cell of the base. The base can be
                a letter from this list. "advance" adds space after the letter, and "squeeze" makes the base
@@ -67,29 +66,6 @@ def scaled(shape, width, height):
     return out
 
 
-def stroke(points, widths):
-    """Return a smooth curve through the points, whose line width goes from widths[0] to widths[1]."""
-    padded = [points[0], *points, points[-1]]
-    spots = []
-    steps = 12 * (len(points) - 1)
-    for n in range(steps + 1):
-        i, t = min(n // 12, len(points) - 2), n / 12
-        t -= i
-        a, b, c, d = padded[i:i + 4]
-        # Catmull-Rom spline
-        x, y = (((2 * q) + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t ** 3) / 2
-                for p, q, r, s in zip(a, b, c, d))
-        spots.append((x, y, (widths[0] + (widths[1] - widths[0]) * n / steps) / 2))
-    edge = max(widths) / 2 + 1
-    out = {}
-    for y in range(math.floor(min(p[1] for p in spots) - edge), math.ceil(max(p[1] for p in spots) + edge) + 1):
-        for x in range(math.floor(min(p[0] for p in spots) - edge), math.ceil(max(p[0] for p in spots) + edge) + 1):
-            value = max(radius + 0.5 - math.dist((x, y), (sx, sy)) for sx, sy, radius in spots)
-            if value > 0.05:
-                out[x, y] = min(value, 1)
-    return out
-
-
 def outlined(shape, outline):
     """Return {(x, y): gray value} of a shape with its outline."""
     reach = math.ceil(outline)
@@ -115,15 +91,17 @@ class Composer:
         self._marks = {name: self._mark(mark) for name, mark in recipe["marks"].items()}
 
     def _mark(self, mark):
-        if "stroke" in mark:
-            shape = stroke(mark["stroke"], mark["width"])
-        else:
-            shape = self._original(mark["from"])
-            if "box" in mark:
-                left, top, right, bottom = mark["box"]
-                shape = {(x, y): v for (x, y), v in shape.items() if left <= x < right and top <= y < bottom}
-            if "size" in mark:
-                shape = scaled(shape, *mark["size"])
+        shape = self._original(mark["from"])
+        if "box" in mark:
+            left, top, right, bottom = mark["box"]
+            shape = {(x, y): v for (x, y), v in shape.items() if left <= x < right and top <= y < bottom}
+        if mark.get("turn"):
+            shape = {(y, -x): v for (x, y), v in shape.items()}
+        if "size" in mark:
+            shape = scaled(shape, *mark["size"])
+        if "bold" in mark:
+            wider = {at: value * mark["bold"] for at, value in shape.items()}
+            shape = merged(shape, *(moved(wider, dx, dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
         left, top = corner(shape)
         return moved(shape, -left, -top)
 

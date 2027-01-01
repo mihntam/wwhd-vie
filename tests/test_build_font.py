@@ -120,13 +120,21 @@ class BuildFontTest(unittest.TestCase):
         rows = build(font_data(), {**RECIPE, "letters": letters})[0].glyph(34)
         self.assertEqual([y for y, row in enumerate(rows) if 255 in row], [9, 10, 11])
 
-    def test_stroke_is_drawn(self):
-        recipe = {"outline": 1, "marks": {"line": {"stroke": [[0, 0], [6, 0]], "width": [2, 2]}},
-                  "letters": {"ạ": {"base": "A", "marks": [["line", 3, 2]]}}}
-        rows = build(font_data(), recipe)[0].glyph(34)
-        # The line is 2 pixels wide around the middle of row 3, so rows 2 and 4 are half white.
-        self.assertGreaterEqual(rows[3].count(255), 6)
-        self.assertEqual(rows[5].count(255), 0)
+    def test_mark_is_turned_to_the_left(self):
+        # The left edge of the glyph becomes the bottom of the mark.
+        corner = [bytes(4) + b"\xff" * 2 + bytes(8)] * 4 + [bytes(4) + b"\xff" * 6 + bytes(4)] * 2 + [bytes(14)] * 8
+        font = Font(font_data())
+        font.draw(1, corner)
+        recipe = {"outline": 1, "marks": {"turned": {"from": "B", "turn": True}},
+                  "letters": {"ạ": {"base": "C", "marks": [["turned", 3, 3]]}}}
+        font.draw(2, [bytes(14)] * 12 + [bytes(4) + b"\xff" * 2 + bytes(8)] + [bytes(14)])
+        rows = build(font.to_bytes(), recipe)[0].glyph(34)
+        self.assertEqual([row.count(255) for row in rows[3:9]], [2, 2, 2, 2, 6, 6])
+
+    def test_bold_mark_is_wider(self):
+        recipe = {**RECIPE, "marks": {"dot": {"from": "B", "bold": 1}}}
+        plain, bold = (build(font_data(), r)[0].glyph(34) for r in (RECIPE, recipe))
+        self.assertEqual([sum(row.count(255) for row in rows[:6]) for rows in (plain, bold)], [4, 12])
 
     def test_layout_text(self):
         text = "日本\0".encode("utf-16-be")
