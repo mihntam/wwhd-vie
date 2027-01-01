@@ -167,7 +167,7 @@ the pack: fonts, speaker ids and text boxes.
   other majestic characters. "Mày - tao" needs separate approval.
 - Names of characters, peoples and monsters stay in English, also inside dialogue. So do Wind Waker, Master
   Sword, Triforce and Rupee. The exceptions among the names are King of Red Lions, which is "Vua Sư Tử Đỏ", Helmaroc King, which is "Đại Quái Điểu Helmaroc", Great Fairy, which is "Đại Tinh Linh", and Queen of Fairies, which is "Nữ Hoàng Tinh Linh". Names of other items, charts and songs are translated: Telescope is "kính viễn vọng", in
-  lower case inside a sentence and with a capital first letter as a label. A glossary row that says "Capital on every word" keeps its capitals everywhere. Menu buttons and labels, such as Items, Back,
+  lower case inside a sentence and with a capital first letter as a label. Menu buttons and labels, such as Items, Back,
   Select, Save, Options and Sea Chart, stay in English too. Translate the rest: dialogue, letters, signs,
   item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
   and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
