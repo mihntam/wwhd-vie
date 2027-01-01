@@ -9,7 +9,7 @@ Branch: `wave/26-forest-haven-and-hyrule`.
 
 - [17 Write the wave tickets](17-plan-waves.md)
 
-**Status:** ready-for-agent
+**Status:** done
 
 Each row is one translator and one reviewer for all its batches. The translator works batch by batch, and both write
 one file per batch.
@@ -26,4 +26,4 @@ If 3 or more batches show the same kind of error, open no new batch until the ca
 - [x] No batch had more than two correction rounds; lines that still failed are parked with a reason
 - [x] The batches are exported and `tools/validate.py` reports no errors
 - [x] The wave went into `dev` as one squash merge, without game data
-- [ ] The user received a report with about 10 sample lines and the open questions
+- [x] The user received a report with about 10 sample lines and the open questions

@@ -74,7 +74,7 @@ Trạng thái: đã duyệt ngày 2027-01-01, kể cả các câu mẫu.
 - Giọng trung tính, hiện đại, dễ nghe cho mọi miền. Tránh từ cũ: "xịu mặt", "ỉu xìu", "sướt mướt", "tép riu", "trò trống".
 - Mỗi câu thoại có nhiều nhất một thành ngữ hoặc từ khẩu ngữ mạnh. Ưu tiên từ đơn giản.
 - Câu hướng dẫn thao tác ngắn gọn, cùng một thao tác thì viết giống hệt nhau: "gạt", "nhấn".
-- Dùng từ phổ thông, không dùng từ riêng của một vùng: "nhanh" không "lẹ", "dùng" không "xài", "giúp" không "giùm", "trẻ con" không "con nít", "xem" không "coi", "to" không "bự", "nhé" không "ha".
+- Dùng từ phổ biến, cả nước nghe quen. Không cấm từ gốc miền Nam: từ nào phổ biến thì cứ dùng, như "coi như". Chỉ tránh từ mà người vùng khác khó hiểu hoặc nghe lạc giọng nhân vật.
 
 ## Mã điều khiển và xuống dòng
 
