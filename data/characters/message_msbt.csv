@@ -587,7 +587,7 @@ message_id,speaker,listener,scene,confidence,notes
 01703,Door,-,01702-any-door-notices,high,
 01704,Door,-,01702-any-door-notices,high,
 01705,Door,-,01702-any-door-notices,high,
-01706,UNCLEAR,Link,01706-any-voice-behind-door,low,"pack-speaker:Door; reason:a resident behind a closed door, perhaps a Rito or somebody who wants to fly, neither pack nor web names the person"
+01706,Door,Link,01706-any-voice-behind-door,medium,an unnamed person behind the door; decided by the user: translate without showing age or gender
 02001,Grandma,Link,02001-outset-grandma,high,
 02002,Grandma,Link,02001-outset-grandma,high,
 02003,Grandma,Link,02001-outset-grandma,high,
@@ -975,7 +975,7 @@ message_id,speaker,listener,scene,confidence,notes
 03207,Quill,Tetra,03201-outset-departure,high,also:Pirates; starts with the whole crew
 03208,Tetra,Quill,03201-outset-departure,medium,reaction to his line directly before
 03209,Quill,Tetra,03201-outset-departure,high,
-03210,Tetra,UNCLEAR,03201-outset-departure,low,"reason:asks Quill, Gonzo or Link whether the boy saved her, probably Gonzo, who saw them in the forest, but no line answers"
+03210,Tetra,Gonzo & Link & Quill,03201-outset-departure,medium,the text does not show which of them she asks; decided by the user: a question without pronouns
 03211,Quill,Tetra,03201-outset-departure,high,
 03212,Tetra,Quill,03201-outset-departure,medium,reaction to his line directly before
 03213,Quill,Tetra,03201-outset-departure,high,
