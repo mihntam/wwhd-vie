@@ -16,7 +16,7 @@ Trạng thái: chờ duyệt (ticket 14). Chưa có câu mẫu nào được duy
 - Xưng hô phụ thuộc vào cả người nói lẫn người nghe. Luôn tra `data/pronouns.csv`.
 - Chưa rõ người nói hoặc người nghe thì ghi `UNCLEAR` kèm lý do, không đoán.
 - Người nghe là `-` khi câu không nói với ai (biển báo, vật phẩm, menu). Câu dành cho người chơi thì bỏ chủ ngữ hoặc dùng "bạn".
-- "Ta - ngươi" dành cho thần linh, Ganon và các nhân vật uy nghi khác. "Mày - tao" phải được duyệt riêng.
+- "Ta - ngươi" dành cho thần linh, Ganon và các nhân vật uy nghi khác. "Mày - tao" phải được duyệt riêng; đến nay chỉ được dùng khi các cậu bé Killer Bees nói với nhau, không dùng với Link hay khi cả nhóm nói với Ivan.
 - Chưa có cặp xưng hô thì ghi `UNCLEAR` và báo cho agent chính (lead). Chỉ lead thêm dòng mới với trạng thái `proposed` để chờ duyệt.
 - Không đổi xưng hô giữa chừng, trừ khi `scope` của dòng đó cho phép. `scope` ghi các id của từng giai đoạn: mỗi câu thuộc đúng một giai đoạn.
 - Cột `self` và `address` là cặp mặc định. Được bỏ bớt đại từ khi câu vẫn rõ; không thay bằng cặp khác. Từ gọi kèm như "kiếm sĩ", "nhóc tép", "ngài Tiên" nằm ở cột `notes`.
