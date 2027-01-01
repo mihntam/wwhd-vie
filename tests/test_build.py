@@ -94,6 +94,11 @@ class ValidateTest(unittest.TestCase):
         warnings = self.check({"2": "Cầm nó."}, glossary="sword,,kiếm,,approved,\n")[1]
         self.assertTrue(any("'kiếm' is not used" in w for w in warnings))
 
+    def test_glossary_names(self):
+        for source, term, found in (("the rose grows", "Rose", False), ("Ask Rose!", "Rose", True), ("20 Rupees", "Rupee", True),
+                                    ("Two swords", "sword", True), ("Swordsman!", "swordsman", True), ("Rosette", "Rose", False)):
+            self.assertEqual(validate.has_term(source, term), found, source)
+
     def test_warnings(self):
         warnings = self.check({"2": "ế\n\n\n\nb"}, fonts={"CKingMsg": set("b")})[1]
         self.assertTrue(any("more lines" in w for w in warnings))

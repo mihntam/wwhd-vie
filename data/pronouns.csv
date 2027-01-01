@@ -1,1 +1,202 @@
 speaker,listener,self,address,forbidden,scope,status,notes
+Aryll,Link,em,anh,mày; tao; tôi,all,proposed,Little sister to her big brother
+Grandma,Link,bà,cháu,mày; tao; tôi,all,proposed,Grandmother to grandson; she speaks of herself as Grandma
+Grandma,Aryll & Link,bà,các cháu,mày; tao; tôi,all,proposed,She talks in her sleep; to Aryll alone: cháu
+Orca,Link,ta,con,mày; tao,all except 02451; 02466-02473; 02476-02477,proposed,"Old sword master to his pupil; calls him con, then hiệp sĩ and kiếm sĩ"
+Orca,Link,ta,cậu,mày; tao,02451; 02466-02473; 02476-02477,proposed,He now calls Link Master and respects him as an equal: kiếm sư
+Sturgeon,Link,ông,cháu,mày; tao,all,proposed,Village elder to a boy whom he has known for long
+Sturgeon,Orca,tôi,chú,mày; tao,all,proposed,Older brother scolds the younger one; both are old men
+Tetra,Link,tôi,cậu,mày; tao,all,proposed,Same age; bossy and mocking through the wording. Teases him with nhóc
+Tetra,Gonzo,tôi,anh,mày; tao,all,proposed,"Much younger captain; her orders carry the authority, not the pronoun"
+Tetra,Mako,tôi,anh,mày; tao,all,proposed,As to Gonzo
+Tetra,Gonzo & Mako,tôi,hai anh,mày; tao,all,proposed,As to Gonzo
+Tetra,Pirates,tôi,các anh,mày; tao,all,proposed,As to Gonzo
+Tetra,Quill,tôi,anh,mày; tao,all,proposed,Cool to a stranger who lectures her
+Tetra,Gonzo & Link & Quill,tôi,mọi người,mày; tao,all,proposed,One short question
+Tetra,Aryll,chị,em,mày; tao,all,proposed,Comforts a small child
+Tetra,King of Red Lions,tôi,ông,mày; tao,all,proposed,Suspicious of an unknown old voice
+Tetra,King of Hyrule,tôi,ông,mày; tao,all,proposed,Still suspicious; does not know that he is a king
+Tetra,Ganondorf,tôi,ngươi,mày; tao,all,proposed,Defiance; only he says ta to her
+Zelda,Link,tôi,cậu,mày; tao,all,proposed,"Same girl and same pair as Tetra, so that the player hears one person; gentler wording"
+Zelda,King of Hyrule,cháu,ngài,mày; tao,all,proposed,She accepts him as king and ancestor
+Zelda,Ganondorf,tôi,ngươi,mày; tao,all,proposed,As Tetra
+King of Red Lions,Link,ta,cậu,mày; tao,all,proposed,"Dignified guide, strict but kind; ngươi would sound hostile"
+King of Red Lions,Tetra,ta,cô,mày; tao,all,proposed,Formal first contact through the stone
+King of Red Lions,Medli,ta,cô,mày; tao,all,proposed,Dignified and kind
+King of Red Lions,Jabun,ta,ngài,mày; tao,all,proposed,Old acquaintances of equal rank
+King of Red Lions,Valoo,ta,ngài,mày; tao,all,proposed,A king to a spirit whom he calls lord
+King of Red Lions,Fishman,ta,ngươi,mày; tao,all,proposed,King to a cheeky fish
+King of Hyrule,Link,ta,cậu,mày; tao,all,proposed,As the boat: it is the same person
+King of Hyrule,Tetra,ta,con,mày; tao,all,proposed,"Head of the family to its heir, whom he protects"
+King of Hyrule,Zelda,ta,con,mày; tao,all,proposed,As to Tetra; he calls her child
+King of Hyrule,Link & Tetra,ta,hai người,mày; tao,all,proposed,Explains the past to both; less personal than con
+King of Hyrule,Link & Zelda,ta,các con,mày; tao,all,proposed,His farewell; he calls both his children
+King of Hyrule,Ganondorf,ta,ngươi,mày; tao,all,proposed,Majestic enemies
+King of Hyrule,Gods,ta,các vị thần,mày; tao,all,proposed,A solemn wish
+Ganondorf,Link,ta,ngươi,mày; tao,all,proposed,Majestic and scornful; boy is nhóc con
+Ganondorf,Tetra,ta,ngươi,mày; tao,all,proposed,As to Link
+Ganondorf,Zelda,ta,ngươi,mày; tao,all,proposed,As to Link
+Ganondorf,Link & Zelda,ta,các ngươi,mày; tao,all,proposed,As to Link
+Ganondorf,Gods,ta,các vị thần,mày; tao,all,proposed,He demands rather than prays
+Gonzo,Link,ta,nhóc,mày; tao,all,proposed,Rough pirate to a shrimp; nhóc tép works for shrimp
+Gonzo,Tetra,tôi,cô,mày; tao,all,proposed,Adores her; Miss alone is cô chủ
+Gonzo,Pirates,tôi,anh em,mày; tao,all,proposed,First of the crew to his boys
+Gonzo,Mako,tôi,cậu,mày; tao,all,proposed,Mates; Gonzo ranks higher
+Gonzo,Zuko,tôi,cậu,mày; tao,all,proposed,As to Mako
+Gonzo,Cannon,bọn tôi,ông,mày; tao,all,proposed,"Robs him, yet makes excuses"
+Gonzo,Quill,tôi,anh,mày; tao,all,proposed,Annoyed by a stranger of his age
+Niko,Link,anh,nhóc,mày; tao,all,proposed,"Lowest of the crew, proud to have an underling; swabbie is lính mới"
+Quill,Link,tôi,cậu,mày; tao,all,proposed,Polite friend who takes the boy seriously
+Quill,Tetra,tôi,cô,mày; tao,all,proposed,Polite but sharp
+Quill,Pirates,tôi,các anh,mày; tao,all,proposed,Polite but sharp
+Quill,Rito Chieftain,tôi,ngài,mày; tao,all,proposed,Postman to his leader: tộc trưởng
+Rito Chieftain,Link,ta,cậu,mày; tao,all,proposed,"Leader to a young guest, formal and grateful"
+Rito Chieftain,Quill,ta,anh,mày; tao,all,proposed,Leader to a trusted man
+Komali,Link,tôi,cậu,mày; tao,06201-06226,proposed,Hurt and cold
+Komali,Link,mình,cậu,mày; tao,04470; 06503-06515,proposed,Friends after Medli told him everything
+Medli,Link,mình,cậu,mày; tao,all,proposed,Friendly and polite girl of about his age; also as a sage
+Medli,Komali,tôi,hoàng tử,mày; tao,all,proposed,Attendant to her prince; she is a little older
+Deku Tree,Link,ta,cậu,mày; tao,all,proposed,"Slow, wise and warm; ngươi would sound cold"
+Deku Tree,Koroks,ta,các con,mày; tao,all,proposed,Father figure
+Deku Tree,Linder,ta,con,mày; tao,all,proposed,Father figure
+Deku Tree,Makar,ta,con,mày; tao,all,proposed,Father figure
+Makar,Link,mình,cậu,mày; tao,all,proposed,Childlike and polite to his rescuer
+Makar,Deku Tree,con,ngài,mày; tao,all,proposed,Respect for the father of the forest
+Makar,Koroks,mình,các bạn,mày; tao,all,proposed,Among brothers
+Zunari,Link,tôi,cậu,mày; tao,all,proposed,Effusive merchant; young master is cậu chủ
+Zunari,Auction Guests,tôi,quý vị,mày; tao,all,proposed,Auctioneer to his public
+Tingle,Link,tôi,ngài,mày; tao,all,proposed,Flatters a supposed fairy: ngài Tiên; often says Tingle instead of tôi
+Beedle,Link,tôi,quý khách,mày; tao,all,proposed,"Loud salesman, also in disguise; Mr. Customer"
+Jabun,King of Red Lions,ta,ngài,mày; tao,all,proposed,"Group majestic: a spirit to the king, as equals"
+Valoo,King of Red Lions,ta,ngài,mày; tao,all,proposed,"Group majestic: a spirit to the king, as equals"
+Valoo,Link,ta,ngươi,mày; tao,all,proposed,Group majestic: gods and their servants
+Gohdan,Link,ta,ngươi,mày; tao,all,proposed,Group majestic: gods and their servants
+PearlStatue,Link,ta,ngươi,mày; tao,all,proposed,Group majestic: gods and their servants
+StoneStatue,Link,ta,ngươi,mày; tao,all,proposed,Group majestic: gods and their servants
+Cyclos,Link,ta,ngươi,mày; tao,all,proposed,Group majestic: gods and their servants
+Zephos,Link,ta,cậu,mày; tao,all,proposed,"Group kind spirits: old and powerful, but on his side. The Queen teases him with cậu bé"
+Laruto,Link,ta,cậu,mày; tao,all,proposed,"Group kind spirits: old and powerful, but on his side. The Queen teases him with cậu bé"
+Fado,Link,ta,cậu,mày; tao,all,proposed,"Group kind spirits: old and powerful, but on his side. The Queen teases him with cậu bé"
+Great Fairy,Link,ta,cậu,mày; tao,all,proposed,"Group kind spirits: old and powerful, but on his side. The Queen teases him with cậu bé"
+Queen of Fairies,Link,ta,cậu,mày; tao,all,proposed,"Group kind spirits: old and powerful, but on his side. The Queen teases him with cậu bé"
+Linder,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Aldo,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Irch,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Oakin,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Drona,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Rown,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Elma,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Olivio,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Hollo,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Koroks,Link,tôi,cậu,mày; tao,all,proposed,"Group Koroks: they call him kiếm sĩ, Irch says hiệp sĩ"
+Linder,Deku Tree,con,ngài,mày; tao,all,proposed,Group Koroks: children of the forest to its father
+Aldo,Deku Tree,con,ngài,mày; tao,all,proposed,Group Koroks: children of the forest to its father
+Irch,Deku Tree,con,ngài,mày; tao,all,proposed,Group Koroks: children of the forest to its father
+Linder,Koroks,mình,các bạn,mày; tao,all,proposed,Group Koroks: among brothers
+Olivio,Koroks,mình,các bạn,mày; tao,all,proposed,Group Koroks: among brothers
+Drona,Koroks,mình,các bạn,mày; tao,all,proposed,Group Koroks: among brothers
+Abe,Link,chú,cháu,mày; tao,all,proposed,Group neighbors on Outset: adult to a boy of the village
+Rose,Link,cô,cháu,mày; tao,all,proposed,Group neighbors on Outset: adult to a boy of the village
+Joel,Link,em,anh,mày; tao,all,proposed,Group neighbors on Outset: smaller children
+Zill,Link,em,anh,mày; tao,all,proposed,Group neighbors on Outset: smaller children
+Rose,Joel,mẹ,con,mày; tao,all,proposed,Mother to son
+Rose,Zill,mẹ,con,mày; tao,all,proposed,Mother to son
+Sue-Belle,Link,chị,em,mày; tao,all,proposed,Group neighbors on Outset: young adult
+Mesa,Link,anh,chú em,mày; tao,all,proposed,Group neighbors on Outset: young at heart; buddy
+Mako,Link,tôi,cậu,mày; tao,all,proposed,Group pirates: calmer than Gonzo; Mako says lính mới
+Senza,Link,tôi,cậu,mày; tao,all,proposed,Group pirates: calmer than Gonzo; Mako says lính mới
+Zuko,Link,tôi,cậu,mày; tao,all,proposed,Group pirates: calmer than Gonzo; Mako says lính mới
+Nudge,Link,tôi,nhóc,mày; tao,all,proposed,"Group pirates: shrimpy, good-natured"
+Mako,Gonzo,tôi,anh,mày; tao,all,proposed,Group pirates: to the first of the crew
+Mako,Cannon,tôi,ông,mày; tao,all,proposed,Group pirates: mock politeness
+Mako,Tetra,tôi,cô,mày; tao,all,proposed,Group pirates: as Gonzo
+Pirates,Tetra,chúng tôi,cô,mày; tao,all,proposed,Group pirates: as Gonzo
+Pirates,Gonzo,bọn tôi,anh,mày; tao,all,proposed,Group pirates: to the first of the crew; the line is only dots
+Namali,Link,tôi,cậu,mày; tao,all,proposed,"Group Rito: polite adults to a guest. Gender unknown, so no anh, chị, chú or cô"
+Basht,Link,tôi,cậu,mày; tao,all,proposed,"Group Rito: polite adults to a guest. Gender unknown, so no anh, chị, chú or cô"
+Bisht,Link,tôi,cậu,mày; tao,all,proposed,"Group Rito: polite adults to a guest. Gender unknown, so no anh, chị, chú or cô"
+Pashli,Link,tôi,cậu,mày; tao,all,proposed,"Group Rito: polite adults to a guest. Gender unknown, so no anh, chị, chú or cô"
+Kogoli,Link,tôi,cậu,mày; tao,all,proposed,Group Rito: polite adults to a guest
+Ilari,Link,tôi,cậu,mày; tao,all,proposed,Group Rito: polite adults to a guest
+Hoskit,Link,tôi,cậu,mày; tao,all,proposed,Group Rito: polite adults to a guest
+Hoskit's Girlfriend,Link,tôi,cậu,mày; tao,all,proposed,Group Rito: a polite letter to a stranger
+Koboli,Link,chú,cháu,mày; tao,all,proposed,Group Rito: fatherly old hand to a young helper
+Baito,Link,mình,cậu,mày; tao,all,proposed,"Group Rito: young workmate, casual; man has no fixed translation"
+Kashiko,Link,tôi,ngài,mày; tao,all,proposed,"She takes Link for her son's boss, a joke to keep"
+Skett,Link,tôi,ngài,mày; tao,all,proposed,Old-fashioned guard: Master + name is ngài + name
+Akoot,Link,tôi,ngài,mày; tao,all,proposed,As Skett
+Skett,Akoot,tôi,Akoot,mày; tao,all,proposed,Childhood friends of unknown gender: use the name
+Akoot,Skett,tôi,Skett,mày; tao,all,proposed,Childhood friends of unknown gender: use the name
+Ilari,Maggie's Father,tôi,ông,mày; tao,all,proposed,Annoyed but polite postman
+Mila's Father,Link,ta,cậu,mày; tao,07201-07227,proposed,Haughty rich man
+Mila's Father,Link,tôi,cậu,mày; tao,10401-10416,proposed,Humbled after losing his money
+Mila,Link,tôi,cậu,mày; tao,all,proposed,Proud girl; moods through the wording
+Maggie's Father,Link,tôi,cậu,mày; tao,07001-07010,proposed,Begs while poor
+Maggie's Father,Link,ta,nhóc,mày; tao,07701-07728,proposed,Looks down on an urchin once he is rich
+Maggie's Father,Ilari,ta,anh,mày; tao,all,proposed,Chases the postman away
+Maggie,Link,mình,cậu,mày; tao,all,proposed,Girl in love who trusts him
+Moe,Maggie,anh,em,mày; tao,all,proposed,Clumsy love letter of a monster
+Killer Bees,Link,tụi này,ông anh,mày; tao,all,proposed,Small gang plays tough with an older boy; bud
+Ivan,Killer Bees,tớ,các cậu,mày; tao,all,proposed,Boss among friends; no mày - tao without approval
+Killer Bees,Ivan,tụi em,đại ca,mày; tao,all,proposed,They call him boss
+Killer Bees,Killer Bees,tớ,cậu,mày; tao,all,proposed,Among friends
+Mrs. Marie,Link,cô,em,mày; tao,all,proposed,Teacher to a pupil
+Potova & Joanna,Link,tụi em,anh,mày; tao,all,proposed,"Small girls, snappish"
+Potova & Joanna,Potova & Joanna,tớ,cậu,mày; tao,all,proposed,Among friends
+Cannon,Link,ta,nhóc,mày; tao,10101-10113; 10129,proposed,Rude to a boy without money
+Cannon,Link,tôi,quý khách,mày; tao,10114-10128; 10130,proposed,Servile after the robbery: good sir
+Butler,Link,ta,nhóc,mày; tao,07101-07105,proposed,Snobbish door scolds a scamp
+Butler,Link,tôi,cậu chủ,mày; tao,07106-07120,proposed,Devoted to its new master
+Doc Bandam,Link,tôi,quý khách,mày; tao,all,proposed,Group sellers: sir
+Postbox,Link,tôi,quý khách,mày; tao,all,proposed,Group sellers: service voice
+Lenzo,Link,tôi,cậu,mày; tao,all,proposed,Courteous old artist; young sir is cậu trai trẻ
+Lenzo,Minenco,tôi,bà,mày; tao,all,proposed,"Courteous, of about the same age"
+Minenco,Lenzo,tôi,ông,mày; tao,all,proposed,"Courteous, of about the same age"
+Minenco,Link,cô,cháu,mày; tao,all,proposed,Old but vain: she would not call herself bà
+Minenco,Auction Guests,tôi,các vị,mày; tao,all,proposed,Boasts in public
+Carlov,Link,tôi,cậu,mày; tao,all,proposed,Vain artist
+Manny,Link,mình,cậu,mày; tao,all,proposed,"Informal fan, age unknown"
+Manny,Carlov,tôi,anh,mày; tao,all,proposed,Admirer talks to an absent manager
+Salvatore,Link,tôi,nhóc,mày; tao,07501-07509; 07517-07518; 07523-07524; 12601-12612; 12622-12623; 12634-12635,proposed,Himself: bored showman
+Salvatore,Link,ta,cậu,mày; tao,07510-07516; 07519,proposed,As the admiral with an accent: cậu thủy thủ
+Salvatore,Link,tụi em,anh,mày; tao,07520-07522,proposed,As the grateful children: anh thủy thủ
+Salvatore,Link,ta,nhóc,mày; tao,12613-12621; 12624; 12628,proposed,As a pirate or Gonzo
+Salvatore,Link,tôi,cậu,mày; tao,12627; 12631; 12633,proposed,As Tetra
+Salvatore,Salvatore,tôi,ngài,mày; tao,07511,proposed,As the crewman to the admiral
+Salvatore,Salvatore,ta,cậu,mày; tao,07512,proposed,As the admiral to the crewman
+Salvatore,Tetra,tôi,cô,mày; tao,all,proposed,As Gonzo
+Salvatore,Gonzo,tôi,anh,mày; tao,all,proposed,As Tetra
+Salvatore,Pirates,tôi,các anh,mày; tao,all,proposed,As Tetra
+Loot,Link,chú,nhóc,mày; tao,all,proposed,Kiddo; jovial sailor
+Obli,Link,tôi,cậu,mày; tao,all,proposed,Group sellers: loud host
+Willi,Link,tôi,cậu,mày; tao,all,proposed,Group sellers: loud host
+Salvage Corp.,Link,bọn anh,chú em,mày; tao,all,proposed,Young men to a younger one; bub
+Traveling Merchant (Bomb Island),Link,tôi,cậu,mày; tao,all,proposed,Group sellers: merchant to a fellow trader
+Traveling Merchant (Greatfish Isle),Link,tôi,cậu,mày; tao,all,proposed,Group sellers: merchant to a fellow trader
+Traveling Merchant (Mother & Child Isles),Link,tôi,cậu,mày; tao,all,proposed,Group sellers: merchant to a fellow trader
+Rat,Link,tui,cậu,mày; tao,all,proposed,Sly animal with a dialect
+Gossack,Link,chú,cháu,mày; tao,all,proposed,Group adults of Windfall: friendly men to a boy
+Garrickson,Link,chú,cháu,mày; tao,all,proposed,Group adults of Windfall: friendly men to a boy
+Sam,Link,chú,cháu,mày; tao,all,proposed,Group adults of Windfall: friendly men to a boy
+Kane,Link,chú,cháu,mày; tao,all,proposed,Group adults of Windfall: friendly men to a boy
+Gummy,Link,chú,cháu,mày; tao,all,proposed,Group adults of Windfall: friendly men to a boy
+Gossack,Auction Guests,tôi,mọi người,mày; tao,all,proposed,Speaks to the room
+Garrickson,Auction Guests,tôi,mọi người,mày; tao,all,proposed,Speaks to the room
+Dampa,Link,anh,chú em,mày; tao,all,proposed,Jovial sailor; chum
+Candy,Link,ta,nhóc,mày; tao,all,proposed,Is 17 but talks like an old salt: laddie
+Missy,Link,bà,cháu,mày; tao,all,proposed,Old woman to a boy
+Pompie & Vera,Link,cô,cháu,mày; tao,all,proposed,Middle-aged gossips to a boy; both together: các cô
+Pompie & Vera,Pompie & Vera,tôi,bà,mày; tao,all,proposed,Gossips of the same age
+Gillian,Link,chị,em,mày; tao,all,proposed,Group young adults of Windfall
+Linda,Link,chị,em,mày; tao,all,proposed,Group young adults of Windfall
+Tott,Link,anh,nhóc,mày; tao,all,proposed,"Group young adults of Windfall: guy, little man, kid"
+Kreeb,Link,anh,nhóc,mày; tao,all,proposed,"Group young adults of Windfall: guy, little man, kid"
+Kamo,Link,anh,nhóc,mày; tao,all,proposed,"Group young adults of Windfall: guy, little man, kid"
+Anton,Link,anh,chú em,mày; tao,all,proposed,Group young adults of Windfall: buddy
+Anton,Linda,anh,em,mày; tao,all,proposed,In love
+Fishman,Link,ta,nhóc,mày; tao,all,proposed,Rough and familiar; small fry is nhóc con
+Fishman,King of Red Lions,tôi,ông,mày; tao,all,proposed,"Cheeky, but he owes him a favor"
+Ankle,Link,tôi,ngài,mày; tao,all,proposed,Brothers of Tingle: ngài Tiên
+Knuckle,Link,tôi,ngài,mày; tao,all,proposed,Brothers of Tingle: ngài Tiên
+David Jr.,Link,tôi,cậu,mày; tao,all,proposed,Complains in confidence
+Door,Link,tôi,cậu,mày; tao,all,proposed,Unknown person behind a door; best without pronouns

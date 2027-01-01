@@ -65,6 +65,12 @@ def contains(text, word):
     return re.search(rf"(?<!\w){re.escape(word.casefold())}(?!\w)", text.casefold()) is not None
 
 
+def has_term(source, term):
+    """Find a glossary term, also in the plural, in English text. A term with a capital is a name: "Rose" is not "rose"."""
+    flags = re.IGNORECASE if term == term.lower() else 0
+    return re.search(rf"(?<!\w){re.escape(term)}s?(?!\w)", source, flags) is not None
+
+
 def words(cell):
     """Split a list cell such as "mày; tao"."""
     return {word.strip() for word in cell.split(";") if word.strip()}
@@ -138,7 +144,7 @@ def check_pronouns(text, row, pronouns, where, errors):
 
 def check_glossary(source, text, glossary, where, errors, warnings):
     for row in glossary:
-        if not row["source"] or not contains(plain(source).replace("\n", " "), row["source"]):
+        if not row["source"] or not has_term(" ".join(plain(source).split()), row["source"]):
             continue
         if row["status"] != "approved":
             warnings.append(f"{where}: glossary term {row['source']!r} is not approved")

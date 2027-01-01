@@ -34,7 +34,7 @@ import sys
 from collections import defaultdict
 
 from extract import ROOT
-from validate import BOX_LINES, DIALOGUE, check_message, contains, plain, read_csv
+from validate import BOX_LINES, DIALOGUE, check_message, has_term, plain, read_csv
 
 SMALLEST, LARGEST = 20, 40
 CONTEXT = 5
@@ -227,7 +227,7 @@ def batch_text(name, batch, before, pronouns, glossary):
     pairs = {(entry["speaker"], listener) for entry in entries
              for listener in [entry["listener"], *re.findall(r"(?:^|; )also:([^;]+)", entry["notes"])]}
     terms = [row for row in glossary if row["status"] == "approved" and row["source"]
-             and any(contains(" ".join(plain(entry["source"]).split()), row["source"]) for entry in entries)]
+             and any(has_term(" ".join(plain(entry["source"]).split()), row["source"]) for entry in entries)]
     lines = [f"# {name}", "", "## Pronouns", ""]
     lines += table([row for row in pronouns if row["status"] == "approved" and (row["speaker"], row["listener"]) in pairs],
                    ["speaker", "listener", "self", "address", "forbidden", "scope", "notes"])
