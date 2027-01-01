@@ -1,0 +1,17 @@
+# The Wind Waker HD - Vietnamese
+
+Unofficial Vietnamese fan translation of The Legend of Zelda: The Wind Waker HD, as a content mod for
+[ZeldaWWHDRecomp](https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp). Translation has not started.
+
+This repository contains no game data. You need your own copy of the game.
+
+## Use
+
+1. Create `original/` and copy `permanent_2d_UsEnglish.pack` from your own game into it.
+2. Run `python3 tools/extract.py`. It writes the English text to `data/source/`.
+3. Run the tests with `python3 -m unittest discover tests`.
+
+The font, validation and build tools are not implemented yet. See `docs/mod-setup.md` for packaging
+and installation, and `docs/testing.md` for the test checklist.
+
+Files in `docs/reference/` come from ZeldaWWHDRecomp under MPL-2.0; see `docs/reference/SOURCE.md`.

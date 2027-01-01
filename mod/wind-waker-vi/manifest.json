@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "id": "wind-waker-vi",
+  "name": "The Wind Waker HD - Vietnamese",
+  "version": "0.1.0",
+  "game_id": "wwhd",
+  "kind": "content",
+  "author": "TODO",
+  "description": "Vietnamese fan translation",
+  "minimum_manager_version": "1.5.0",
+  "content_dir": "content"
+}

@@ -1,0 +1,10 @@
+# Game data and anything built from it
+original/
+data/source/
+mod/*/content/
+dist/
+*.pack
+*.szs
+*.wwhdmod
+
+__pycache__/
