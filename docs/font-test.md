@@ -1,8 +1,8 @@
 # Thử font tiếng Việt trong game
 
 Bản mod này chỉ để xem chữ (ticket 06), không phải bản dịch. Nó thay 23 dòng chữ, phần còn lại vẫn là tiếng Anh.
-Câu thử không khớp với cảnh là bình thường. Vị trí của từng câu suy ra từ nội dung gói chữ, chưa thử trong game:
-câu nào không hiện thì ghi lại.
+Câu thử không khớp với cảnh là bình thường. Đã thử trong game ngày 2027-01-01, kết quả ở
+`docs/tasks/06-font-game-test.md`. Các nhãn như "ĐỒ VẬT" và "Lưu" chỉ để thử chữ: bản dịch giữ nhãn menu bằng tiếng Anh.
 
 Tạo mod: `python3 tools/build_font.py --write`, rồi `python3 tools/build_test_mod.py`. Kết quả là
 `dist/font-test-vi.wwhdmod`.

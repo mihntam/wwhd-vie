@@ -35,7 +35,7 @@ messages that change the text size and without counting icons or values that the
 | English | 872 | 812 |
 | PT-BR 1.0.9 | 889 | 858 |
 
-So about 870 is a working limit. The message layout agrees: its pane is 700 wide and draws `CKingMsg` at 0.8 of
+Use 862 as the limit, the widest line seen to fit in the game (see below). The message layout agrees: its pane is 700 wide and draws `CKingMsg` at 0.8 of
 its size, which is 875 of these units.
 
 ### Long lines in the game
@@ -43,6 +43,7 @@ its size, which is 875 of these units.
 Seen in the game with the font test mod, main message window:
 
 - A line of 862 units fits. A line of 879 wraps, so the limit lies between them, as the 875 of the layout says.
+  Widths from 863 to 878 are not tested.
 - The game wraps a line at the character that no longer fits, also inside a word: "thuyền" became "thuy" and "ền".
   So the export must break the lines itself.
 - The extra line counts for the box: a fourth line that no longer fits moves to the next box.

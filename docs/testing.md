@@ -13,7 +13,7 @@ Record the mod version, game version, result and a screenshot for each failure.
 ## Fonts
 
 - [ ] All 134 accented Vietnamese letters show in the dialogue font, with no missing-glyph boxes.
-- [ ] The same letters show in the menu font, item names and the GamePad screen.
+- [ ] The same letters show in the menu font: item descriptions, menu texts and the GamePad screen.
 - [ ] Stacked marks (ế, ộ, ữ, Ẩ, Ỗ) are not clipped and do not touch the line above.
 - [ ] Spacing and baseline match the original Latin letters.
 - [ ] English letters, digits, punctuation and button icons still look right.
