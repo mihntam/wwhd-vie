@@ -158,7 +158,7 @@ class WorkflowTest(unittest.TestCase):
         batches.make(self.data, self.work)
         self.translate("d001", {"message_msbt:00001": {"vi": "UNCLEAR", "reason": "term", "suggestion": "ask"}})
         (self.data / "translation/message_msbt.json").write_text('{"00001": "old", "00040": "kept"}')
-        count, parked, errors, _ = batches.export(self.data, self.work, WIDTHS)
+        count, parked, errors, _, _ = batches.export(self.data, self.work, WIDTHS)
         self.assertEqual((count, errors, len(parked)), (24, [], 2))
         texts = self.exported()
         self.assertEqual(texts["00000"], "Dòng 0 <c:0:3:0001>sword<c:0:3:ffff>.")
@@ -205,6 +205,17 @@ class WorkflowTest(unittest.TestCase):
         self.translate("l001", {"Menu_00_msbt:T_A": {"vi": "Bạn muốn\nthoát?"}})
         self.assertEqual(batches.export(self.data, self.work, WIDTHS)[2], [])
         self.assertEqual(self.exported("Menu_00_msbt"), {"T_A": "Bạn muốn\nthoát?"})
+
+    def test_lines_as_in_the_source_are_not_exported(self):
+        batches.make(self.data, self.work)
+        path = self.data / "translation/Menu_00_msbt.json"
+        path.write_text('{"T_A": "Do you\\nquit?"}')
+        self.translate("l001")
+        count, _, errors, _, kept = batches.export(self.data, self.work, WIDTHS)
+        self.assertEqual((count, errors, kept), (0, [], 1))
+        self.assertFalse(path.exists())
+        batches.export(self.data, self.work, WIDTHS)
+        self.assertFalse(path.exists())
 
     def test_choices_are_checked(self):
         # Tokens can stand before the choice token.

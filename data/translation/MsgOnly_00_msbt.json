@@ -1,0 +1,4 @@
+{
+ "T_Msg_SaveError": "Không thể lưu thêm ảnh nữa. Chọn ảnh không cần trong <c:0:3:0001>Album<c:0:3:ffff>\nrồi <c:0:3:0001>xóa<c:0:3:ffff> để có chỗ trống.",
+ "T_Msg_SaveError_01": "Bạn sẽ lưu được ảnh khi nhận được hộp chụp ảnh."
+}

@@ -10,11 +10,11 @@ limit of 4 agents.
 
 - [16 Translate the opening on Outset Island](16-pilot.md)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every such message is translated, deliberately left as it is, or parked with a reason
-- [ ] The line breaks of the source are kept
-- [ ] Terms match the glossary and the dialogue
-- [ ] The short texts approved in ticket 04 are used
-- [ ] Texts much longer than the source are listed for the game test
-- [ ] The validator reports no errors
+- [x] Every such message is translated, deliberately left as it is, or parked with a reason
+- [x] The line breaks of the source are kept
+- [x] Terms match the glossary and the dialogue
+- [x] The short texts approved in ticket 04 are used
+- [x] Texts much longer than the source are listed for the game test
+- [x] The validator reports no errors
