@@ -166,7 +166,7 @@ the pack: fonts, speaker ids and text boxes.
 - Tone: a warm fairy tale, with pronouns that follow age and relationship. "Ta - ngươi" is for gods, Ganon and
   other majestic characters. "Mày - tao" needs separate approval.
 - Names of characters, peoples and monsters stay in English, also inside dialogue. So do Wind Waker, Master
-  Sword, Triforce and Rupee. Names of other items, charts and songs are translated: Telescope is "kính viễn vọng", in
+  Sword, Triforce and Rupee. The one exception among the names is King of Red Lions, which is "Vua Sư Tử Đỏ". Names of other items, charts and songs are translated: Telescope is "kính viễn vọng", in
   lower case inside a sentence and with a capital first letter as a label. Menu buttons and labels, such as Items, Back,
   Select, Save, Options and Sea Chart, stay in English too. Translate the rest: dialogue, letters, signs,
   item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
