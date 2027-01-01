@@ -1,0 +1,1068 @@
+message_id,speaker,listener,scene,confidence,notes
+03301,Postbox,Link,03301-any-postbox,high,
+03302,Postbox,Link,03301-any-postbox,high,
+03303,Postbox,Link,03301-any-postbox,high,
+03304,Postbox,-,03301-any-postbox,high,aside; noise of the machine
+03305,Postbox,Link,03301-any-postbox,high,
+03306,Postbox,Link,03301-any-postbox,high,
+03307,Postbox,Link,03301-any-postbox,high,
+03308,Postbox,Link,03301-any-postbox,high,
+03309,Postbox,Link,03301-any-postbox,high,
+03310,Postbox,Link,03301-any-postbox,high,
+03311,Postbox,Link,03301-any-postbox,high,choices
+03312,Postbox,Link,03301-any-postbox,high,
+03313,Postbox,Link,03301-any-postbox,high,
+03314,Postbox,Link,03301-any-postbox,high,
+03315,Postbox,Link,03301-any-postbox,high,
+03316,Postbox,Link,03301-any-postbox,high,choices
+03317,Postbox,Link,03301-any-postbox,high,
+03318,Postbox,Link,03301-any-postbox,high,
+03319,Postbox,Link,03301-any-postbox,high,
+03320,Postbox,Link,03301-any-postbox,high,choices
+03321,Rito Chieftain,Link,03321-any-letter-rito-chieftain,high,letter; pack-speaker:Letter
+03322,Beedle,Link,03322-any-letter-beedle,high,letter; pack-speaker:Letter
+03323,Baito,Link,03323-any-letter-baito,high,letter; pack-speaker:Letter
+03324,Orca,Link,03324-any-letter-orca,high,letter; pack-speaker:Letter
+03325,Beedle,Link,03325-any-letter-beedle,high,letter; pack-speaker:Letter; signed by a shop assistant but written by Beedle
+03401,Jabun,King of Red Lions,03401-outset-jabun,high,
+03402,King of Red Lions,Jabun,03401-outset-jabun,high,
+03403,Jabun,King of Red Lions,03401-outset-jabun,high,
+03404,King of Red Lions,Jabun,03401-outset-jabun,high,
+03405,Jabun,King of Red Lions,03401-outset-jabun,high,
+03406,King of Red Lions,Jabun,03401-outset-jabun,high,
+03407,Jabun,King of Red Lions,03401-outset-jabun,high,
+03408,King of Red Lions,Jabun,03401-outset-jabun,high,
+03409,Jabun,King of Red Lions,03401-outset-jabun,high,
+03410,King of Red Lions,Jabun,03401-outset-jabun,high,
+03411,Jabun,King of Red Lions,03401-outset-jabun,high,
+03412,Jabun,King of Red Lions,03401-outset-jabun,high,
+03413,Jabun,King of Red Lions,03401-outset-jabun,high,
+03414,King of Red Lions,Jabun,03401-outset-jabun,high,
+03415,Jabun,King of Red Lions,03401-outset-jabun,high,
+03416,King of Red Lions,Jabun,03401-outset-jabun,high,
+03417,Jabun,King of Red Lions,03401-outset-jabun,high,
+03418,King of Red Lions,Link,03418-any-king-boat,high,
+03419,King of Red Lions,Link,03418-any-king-boat,high,
+03420,King of Red Lions,Link,03418-any-king-boat,high,
+03421,King of Red Lions,Link,03418-any-king-boat,high,
+03422,King of Red Lions,Link,03418-any-king-boat,high,
+03423,King of Red Lions,Link,03418-any-king-boat,high,
+03424,King of Red Lions,Link,03418-any-king-boat,high,
+03425,King of Red Lions,Link,03418-any-king-boat,high,
+03426,King of Red Lions,Link,03418-any-king-boat,high,
+03427,King of Red Lions,Link,03418-any-king-boat,high,
+03428,King of Red Lions,Link,03418-any-king-boat,high,
+03429,King of Red Lions,Link,03418-any-king-boat,high,
+03430,King of Red Lions,Link,03418-any-king-boat,high,
+03431,King of Red Lions,Link,03418-any-king-boat,high,
+03432,King of Red Lions,Link,03418-any-king-boat,high,
+03433,King of Red Lions,Link,03418-any-king-boat,high,
+03434,King of Red Lions,Link,03418-any-king-boat,high,
+03435,King of Red Lions,Link,03418-any-king-boat,high,
+03436,King of Red Lions,Link,03418-any-king-boat,high,
+03437,King of Red Lions,Link,03418-any-king-boat,high,
+03438,King of Red Lions,Link,03418-any-king-boat,high,
+03439,King of Red Lions,Link,03418-any-king-boat,high,
+03440,King of Red Lions,Link,03418-any-king-boat,high,
+03441,King of Red Lions,Link,03418-any-king-boat,high,
+03442,King of Red Lions,Link,03418-any-king-boat,high,
+03443,King of Red Lions,Link,03418-any-king-boat,high,
+03444,King of Red Lions,Link,03418-any-king-boat,high,
+03445,King of Red Lions,Link,03418-any-king-boat,high,
+03446,King of Red Lions,Link,03418-any-king-boat,high,
+03447,King of Red Lions,Link,03418-any-king-boat,high,
+03448,King of Red Lions,Link,03418-any-king-boat,high,
+03449,King of Red Lions,Link,03418-any-king-boat,high,
+03450,King of Red Lions,Link,03418-any-king-boat,high,
+03451,King of Red Lions,Link,03418-any-king-boat,high,
+03452,King of Red Lions,Link,03418-any-king-boat,high,pack-speaker:-
+03453,King of Red Lions,Link,03418-any-king-boat,high,pack-speaker:-
+03454,King of Red Lions,Link,03418-any-king-boat,high,pack-speaker:-
+03501,Tingle,Link,03501-windfall-tingle,medium,pack-speaker:GBAconnection; after:04318; speaker follows from the message order in the public GameCube decompilation
+03502,Tingle,Link,03501-windfall-tingle,high,pack-speaker:GBAconnection; after:04318
+03503,Tingle,Link,03501-windfall-tingle,medium,pack-speaker:GBAconnection; after:04318; speaker follows from the message order in the public GameCube decompilation
+03504,Tingle,Link,03501-windfall-tingle,high,pack-speaker:GBAconnection; after:04318
+03505,Tingle,Link,03501-windfall-tingle,high,pack-speaker:GBAconnection; after:04318
+03506,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03507,Tingle,Link,03506-tingle-island-tingle,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03508,Tingle,Link,03506-tingle-island-tingle,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03509,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03510,Tingle,Link,03510-any-letter-tingle,high,letter; pack-speaker:GBAconnection
+03511,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03512,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; after:03554; speaker follows from the message order in the public GameCube decompilation
+03513,Ankle,Link,03511-tingle-island-twins,medium,"pack-speaker:GBAconnection; decided by the user, the text does not prove it"
+03514,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03515,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03516,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03517,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03518,Tingle,Link,03506-tingle-island-tingle,high,choices; pack-speaker:GBAconnection
+03519,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03520,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03521,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03522,Tingle,-,03506-tingle-island-tingle,high,aside; pack-speaker:GBAconnection; magic spell
+03523,Tingle,Link,03506-tingle-island-tingle,high,choices; pack-speaker:GBAconnection
+03524,Tingle,Link,03506-tingle-island-tingle,high,pack-speaker:GBAconnection
+03525,David Jr.,-,03525-tingle-island-david-jr,medium,aside; pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03526,David Jr.,-,03525-tingle-island-david-jr,medium,aside; pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03527,David Jr.,-,03525-tingle-island-david-jr,medium,"aside; pack-speaker:GBAconnection; from the lines around it, but in the public GameCube decompilation Ankle ends his talks with this groan too"
+03528,David Jr.,-,03525-tingle-island-david-jr,medium,aside; pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03529,David Jr.,Link,03525-tingle-island-david-jr,high,choices; pack-speaker:GBAconnection
+03530,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03531,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03532,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03533,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03534,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03535,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03536,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03537,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03538,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03539,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03540,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03541,David Jr.,-,03525-tingle-island-david-jr,medium,aside; pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03542,David Jr.,-,03525-tingle-island-david-jr,medium,aside; pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03543,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03544,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03545,David Jr.,-,03525-tingle-island-david-jr,medium,aside; pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03546,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03547,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03548,David Jr.,Link,03525-tingle-island-david-jr,high,pack-speaker:GBAconnection
+03549,Knuckle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03550,Knuckle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03551,Knuckle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker and listener from 03550 and 03552
+03552,Knuckle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; follows 03550 and 03551
+03553,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection; takes Link for Tingle at first
+03554,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03555,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03556,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03557,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03558,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03559,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03560,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03561,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03562,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03563,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03564,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03565,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03566,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03567,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03568,Ankle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; speaker follows from the message order in the public GameCube decompilation
+03569,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03570,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03571,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03572,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03573,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03574,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03575,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03576,Ankle,Link,03511-tingle-island-twins,high,pack-speaker:GBAconnection
+03577,Knuckle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; after:03549; speaker follows from the message order in the public GameCube decompilation
+03578,Knuckle,Link,03511-tingle-island-twins,medium,pack-speaker:GBAconnection; after:03577; speaker follows from the message order in the public GameCube decompilation
+03579,Tingle,Link,03506-tingle-island-tingle,medium,pack-speaker:GBAconnection; after:03507; speaker follows from the message order in the public GameCube decompilation
+03801,Pictograph,-,-,high,empty
+03802,Pictograph,-,-,high,empty
+03803,Pictograph,-,-,high,empty
+03804,Pictograph,-,03804-menu-pictograph,high,
+03805,Pictograph,-,03804-menu-pictograph,high,choices
+03806,Pictograph,-,-,high,empty
+03807,Pictograph,-,-,high,empty
+03808,Pictograph,-,-,high,empty
+03809,Pictograph,-,-,high,empty
+03810,Pictograph,-,03804-menu-pictograph,high,choices
+03811,Pictograph,-,03804-menu-pictograph,high,choices
+03812,Pictograph,-,03804-menu-pictograph,high,
+03813,Pictograph,-,03804-menu-pictograph,high,taken as a prompt of the album like its neighbors
+03821,PearlStatue,Link,03821-sea-pearl-statues,high,
+03822,PearlStatue,-,03821-sea-pearl-statues,high,
+03823,PearlStatue,-,03821-sea-pearl-statues,high,
+03824,PearlStatue,-,03821-sea-pearl-statues,high,
+03825,PearlStatue,-,03821-sea-pearl-statues,high,
+03826,PearlStatue,-,03821-sea-pearl-statues,high,
+03827,StoneStatue,Link,03827-tower-of-gods-statues,high,
+03828,StoneStatue,Link,03827-tower-of-gods-statues,high,
+03852,JoyPedestal,-,03852-menu-joy-pedestal,high,choices
+03853,JoyPedestal,-,03852-menu-joy-pedestal,high,choices
+03854,JoyPedestal,-,03852-menu-joy-pedestal,high,
+03855,JoyPedestal,-,03852-menu-joy-pedestal,high,
+03856,JoyPedestal,-,03852-menu-joy-pedestal,high,
+03857,JoyPedestal,-,03852-menu-joy-pedestal,high,
+03858,JoyPedestal,-,03852-menu-joy-pedestal,high,
+03901,Beedle,Link,03901-sea-beedle-shop,high,
+03902,Beedle,Link,03901-sea-beedle-shop,high,
+03903,Beedle,Link,03901-sea-beedle-shop,high,
+03904,Beedle,Link,03901-sea-beedle-shop,high,
+03905,Beedle,Link,03901-sea-beedle-shop,high,
+03906,Beedle,Link,03901-sea-beedle-shop,high,
+03907,Beedle,Link,03901-sea-beedle-shop,high,
+03908,Beedle,Link,03901-sea-beedle-shop,high,
+03909,Beedle,Link,03901-sea-beedle-shop,high,choices
+03910,Beedle,Link,03901-sea-beedle-shop,high,choices
+03911,Beedle,Link,03901-sea-beedle-shop,high,choices
+03913,Beedle,Link,03901-sea-beedle-shop,high,
+03914,Beedle,Link,03901-sea-beedle-shop,high,
+03915,Beedle,Link,03901-sea-beedle-shop,high,
+03916,Beedle,Link,03901-sea-beedle-shop,high,
+03917,Beedle,Link,03901-sea-beedle-shop,high,
+03918,Beedle,Link,03901-sea-beedle-shop,high,
+03919,Beedle,Link,03901-sea-beedle-shop,high,
+03920,Beedle,Link,03901-sea-beedle-shop,high,
+03921,Beedle,Link,03901-sea-beedle-shop,high,
+03922,Beedle,Link,03901-sea-beedle-shop,high,
+03923,Beedle,Link,03901-sea-beedle-shop,high,
+03924,Beedle,Link,03901-sea-beedle-shop,high,
+03925,Beedle,Link,03925-sea-beedle-goods,high,
+03926,Beedle,Link,03925-sea-beedle-goods,high,
+03927,Beedle,Link,03925-sea-beedle-goods,high,
+03928,Beedle,Link,03925-sea-beedle-goods,high,
+03929,Beedle,-,03925-sea-beedle-goods,high,aside; laughs
+03930,Beedle,Link,03925-sea-beedle-goods,high,
+03931,Beedle,Link,03925-sea-beedle-goods,high,
+03932,Beedle,Link,03925-sea-beedle-goods,high,
+03933,Beedle,Link,03925-sea-beedle-goods,high,
+03934,Beedle,-,-,high,empty
+03935,Beedle,Link,03925-sea-beedle-goods,high,
+03936,Beedle,Link,03925-sea-beedle-goods,high,
+03937,Beedle,Link,03925-sea-beedle-goods,high,
+03938,Beedle,Link,03925-sea-beedle-goods,high,
+03939,Beedle,Link,03925-sea-beedle-goods,high,
+03940,Beedle,Link,03925-sea-beedle-goods,high,
+03941,Beedle,Link,03925-sea-beedle-goods,high,
+03942,Beedle,Link,03925-sea-beedle-goods,high,
+03943,Beedle,Link,03925-sea-beedle-goods,high,
+03944,Beedle,Link,03925-sea-beedle-goods,high,choices
+03945,Beedle,Link,03925-sea-beedle-goods,high,
+03946,Beedle,Link,03925-sea-beedle-goods,high,choices
+03947,Beedle,Link,03925-sea-beedle-goods,high,
+03948,Beedle,Link,03925-sea-beedle-goods,high,choices
+03949,Beedle,Link,03925-sea-beedle-goods,high,
+03950,Beedle,Link,03925-sea-beedle-goods,high,choices
+03951,Beedle,Link,03925-sea-beedle-goods,high,
+03952,Beedle,Link,03925-sea-beedle-goods,high,
+03953,Beedle,Link,03925-sea-beedle-goods,high,
+03954,Beedle,Link,03925-sea-beedle-goods,high,
+03955,Beedle,Link,03925-sea-beedle-goods,high,
+03956,Beedle,Link,03925-sea-beedle-goods,high,
+03957,Beedle,Link,03925-sea-beedle-goods,high,
+03958,Beedle,Link,03958-any-letter-beedle,high,letter; pack-speaker:Letter
+03959,Beedle,Link,03959-any-letter-beedle,high,letter; pack-speaker:Letter
+03960,Beedle,Link,03960-sea-beedle-spoils,high,
+03961,Beedle,Link,03960-sea-beedle-spoils,high,
+03962,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03963,Beedle,Link,03960-sea-beedle-spoils,high,
+03964,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03965,Beedle,Link,03960-sea-beedle-spoils,high,
+03966,Beedle,Link,03960-sea-beedle-spoils,high,
+03967,Beedle,Link,03960-sea-beedle-spoils,high,
+03968,Beedle,Link,03960-sea-beedle-spoils,high,
+03969,Beedle,Link,03960-sea-beedle-spoils,high,
+03970,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03971,Beedle,Link,03960-sea-beedle-spoils,high,
+03972,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03973,Beedle,Link,03960-sea-beedle-spoils,high,
+03974,Beedle,Link,03960-sea-beedle-spoils,high,
+03975,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03976,Beedle,Link,03960-sea-beedle-spoils,high,
+03977,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03978,Beedle,Link,03960-sea-beedle-spoils,high,
+03979,Beedle,Link,03960-sea-beedle-spoils,high,
+03980,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03981,Beedle,Link,03960-sea-beedle-spoils,high,
+03982,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03983,Beedle,Link,03960-sea-beedle-spoils,high,
+03984,Beedle,Link,03960-sea-beedle-spoils,high,
+03985,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03986,Beedle,Link,03960-sea-beedle-spoils,high,
+03987,Beedle,Link,03960-sea-beedle-spoils,high,choices
+03988,Beedle,Link,03988-sea-beedle-treasures,high,
+03989,Beedle,Link,03988-sea-beedle-treasures,high,
+03990,Beedle,Link,03988-sea-beedle-treasures,high,choices
+03991,Beedle,Link,03988-sea-beedle-treasures,high,
+03992,Beedle,Link,03988-sea-beedle-treasures,high,choices
+03993,Beedle,Link,03988-sea-beedle-treasures,high,
+03994,Beedle,Link,03988-sea-beedle-treasures,high,
+03995,Beedle,Link,03988-sea-beedle-treasures,high,choices
+03996,Beedle,Link,03988-sea-beedle-treasures,high,
+03997,Beedle,Link,03988-sea-beedle-treasures,high,choices
+03998,Beedle,Link,03988-sea-beedle-treasures,high,
+03999,Beedle,Link,03988-sea-beedle-treasures,high,
+04000,Beedle,Link,03988-sea-beedle-treasures,high,choices
+04001,Loot,Link,04001-sea-loot-race,high,
+04002,Loot,Link,04001-sea-loot-race,high,
+04003,Loot,Link,04001-sea-loot-race,high,choices
+04004,Loot,Link,04001-sea-loot-race,high,
+04005,Loot,Link,04001-sea-loot-race,high,
+04006,Loot,Link,04001-sea-loot-race,high,
+04007,Loot,Link,04001-sea-loot-race,high,
+04008,Loot,Link,04001-sea-loot-race,high,
+04009,Loot,Link,04001-sea-loot-race,high,
+04010,Loot,Link,04001-sea-loot-race,high,
+04011,Loot,Link,04001-sea-loot-race,high,
+04012,Loot,Link,04001-sea-loot-race,high,
+04013,Loot,Link,04001-sea-loot-race,high,
+04014,Loot,Link,04001-sea-loot-race,high,
+04015,Loot,Link,04001-sea-loot-race,high,
+04016,Loot,Link,04001-sea-loot-race,high,
+04017,Loot,Link,04001-sea-loot-race,high,
+04018,Loot,Link,04001-sea-loot-race,high,
+04019,Loot,Link,04001-sea-loot-race,high,
+04020,Loot,Link,04001-sea-loot-race,high,
+04021,Loot,Link,04001-sea-loot-race,high,
+04022,Loot,Link,04001-sea-loot-race,high,
+04023,Loot,Link,04001-sea-loot-race,high,
+04024,Loot,Link,04001-sea-loot-race,high,
+04050,Beedle,Link,03988-sea-beedle-treasures,high,
+04051,Beedle,Link,03988-sea-beedle-treasures,high,choices
+04052,Beedle,Link,03988-sea-beedle-treasures,high,
+04053,Beedle,Link,03988-sea-beedle-treasures,high,
+04054,Beedle,Link,03988-sea-beedle-treasures,high,
+04055,Beedle,Link,03988-sea-beedle-treasures,high,
+04056,Beedle,-,03988-sea-beedle-treasures,high,aside; laughs
+04057,Beedle,-,03988-sea-beedle-treasures,high,aside; laughs
+04101,Tetra,Link,04101-pirate-ship-tetra,high,
+04102,Tetra,Link,04101-pirate-ship-tetra,high,
+04103,Gonzo,Pirates,04103-pirate-ship-gonzo,high,
+04104,Gonzo,Link,04103-pirate-ship-gonzo,high,
+04105,Gonzo,Zuko,04103-pirate-ship-gonzo,high,
+04106,Gonzo,Link,04103-pirate-ship-gonzo,high,
+04107,Senza,Link,04107-pirate-ship-senza,high,
+04108,Senza,Link,04107-pirate-ship-senza,high,
+04109,Senza,Link,04107-pirate-ship-senza,high,
+04110,Zuko,Link,04110-pirate-ship-zuko,high,
+04111,Zuko,Link,04110-pirate-ship-zuko,high,
+04112,Zuko,Link,04110-pirate-ship-zuko,high,
+04113,Mako,Link,04113-pirate-ship-mako,high,
+04114,Mako,Link,04113-pirate-ship-mako,high,
+04115,Mako,Link,04113-pirate-ship-mako,high,
+04116,Nudge,Link,04116-pirate-ship-nudge,high,
+04117,Nudge,Link,04116-pirate-ship-nudge,high,
+04118,Nudge,Link,04116-pirate-ship-nudge,high,
+04119,Nudge,Link,04116-pirate-ship-nudge,high,
+04120,Niko,Link,04120-pirate-ship-niko,high,
+04121,Niko,Link,04120-pirate-ship-niko,high,
+04122,Niko,Link,04120-pirate-ship-niko,high,
+04123,Niko,Link,04120-pirate-ship-niko,high,
+04124,Niko,Link,04120-pirate-ship-niko,high,
+04125,Niko,Link,04120-pirate-ship-niko,high,
+04126,Niko,Link,04120-pirate-ship-niko,high,
+04127,Niko,Link,04120-pirate-ship-niko,high,
+04128,Niko,Link,04120-pirate-ship-niko,high,
+04129,Niko,Link,04120-pirate-ship-niko,high,
+04130,Niko,Link,04120-pirate-ship-niko,high,
+04131,Niko,Link,04120-pirate-ship-niko,high,
+04132,Niko,Link,04120-pirate-ship-niko,high,
+04133,Niko,-,04120-pirate-ship-niko,high,aside
+04134,Niko,-,04120-pirate-ship-niko,high,aside
+04135,Niko,Link,04120-pirate-ship-niko,high,
+04136,Niko,Link,04120-pirate-ship-niko,high,
+04137,Niko,Link,04120-pirate-ship-niko,high,
+04138,Niko,Link,04120-pirate-ship-niko,high,
+04139,Tetra,Link,04101-pirate-ship-tetra,high,
+04140,Niko,Link,04120-pirate-ship-niko,high,after:04129
+04141,Niko,Link,04120-pirate-ship-niko,high,after:04136
+04142,Gonzo,Zuko,04103-pirate-ship-gonzo,high,after:04105
+04143,Mako,Link,04113-pirate-ship-mako,high,
+04144,Mako,Link,04113-pirate-ship-mako,high,
+04145,Mako,Link,04113-pirate-ship-mako,high,
+04146,Mako,Link,04113-pirate-ship-mako,high,
+04147,Nudge,Link,04116-pirate-ship-nudge,high,
+04148,Senza,Link,04107-pirate-ship-senza,high,after:04107
+04201,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04202,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04203,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04204,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04205,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04206,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04207,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04208,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04209,Tetra,Link,04201-pirate-ship-crows-nest,high,
+04210,Tetra,Link,04201-pirate-ship-crows-nest,medium,"thinks aloud but means both of them, from 04209"
+04211,Tetra,Link,04211-pirate-ship-launch,high,
+04212,Tetra,Pirates,04211-pirate-ship-launch,high,
+04213,Tetra,Link,04211-pirate-ship-launch,high,
+04214,Tetra,-,04211-pirate-ship-launch,high,aside; countdown
+04215,Tetra,-,04211-pirate-ship-launch,high,aside; countdown
+04216,Tetra,-,04211-pirate-ship-launch,high,aside; countdown
+04301,Tingle,Link,03501-windfall-tingle,high,
+04302,Tingle,Link,03501-windfall-tingle,high,
+04303,Tingle,Link,03501-windfall-tingle,high,
+04304,Tingle,Link,03501-windfall-tingle,high,
+04305,Tingle,Link,03501-windfall-tingle,high,
+04306,Tingle,Link,03501-windfall-tingle,high,
+04307,Tingle,Link,03501-windfall-tingle,high,
+04308,Tingle,Link,03501-windfall-tingle,high,
+04309,Tingle,Link,03501-windfall-tingle,high,
+04310,Tingle,Link,03501-windfall-tingle,high,
+04311,Tingle,Link,03501-windfall-tingle,high,
+04312,Tingle,Link,03501-windfall-tingle,high,
+04313,Tingle,Link,03501-windfall-tingle,high,
+04314,Tingle,Link,03501-windfall-tingle,high,
+04315,Tingle,Link,03501-windfall-tingle,high,
+04316,Tingle,-,03501-windfall-tingle,high,aside; magic spell
+04317,Tingle,Link,03501-windfall-tingle,high,
+04318,Tingle,Link,03501-windfall-tingle,high,
+04319,Tingle,Link,03501-windfall-tingle,high,
+04401,Aryll,Link,04401-forsaken-fortress-prison,high,
+04402,Aryll,Link,04401-forsaken-fortress-prison,high,
+04403,Aryll,Link,04401-forsaken-fortress-prison,high,
+04404,Tetra,Link,04401-forsaken-fortress-prison,high,
+04405,Tetra,Link,04401-forsaken-fortress-prison,high,
+04406,Tetra,Link,04401-forsaken-fortress-prison,high,
+04407,Tetra,Link,04401-forsaken-fortress-prison,high,
+04408,Tetra,Link,04401-forsaken-fortress-prison,high,
+04409,Tetra,Link,04401-forsaken-fortress-prison,high,
+04410,Tetra,-,04401-forsaken-fortress-prison,high,aside
+04411,Tetra,Link,04401-forsaken-fortress-prison,high,
+04412,Tetra,Link,04401-forsaken-fortress-prison,high,
+04413,Tetra,Link,04401-forsaken-fortress-prison,high,
+04414,Tetra,Link,04401-forsaken-fortress-prison,high,
+04415,Tetra,Aryll,04401-forsaken-fortress-prison,high,
+04416,Aryll,Link,04401-forsaken-fortress-prison,high,pack-speaker:Tetra
+04417,Gonzo,Tetra,04401-forsaken-fortress-prison,high,
+04418,Tetra,Gonzo,04401-forsaken-fortress-prison,high,
+04419,Gonzo,Tetra,04401-forsaken-fortress-prison,high,
+04420,Tetra,Gonzo,04401-forsaken-fortress-prison,medium,pack-speaker:Gonzo-Pirate-; answers the protest in 04419 with an order that only the captain can give
+04421,Aryll,Link,04401-forsaken-fortress-prison,high,
+04422,Tetra,Link,04401-forsaken-fortress-prison,high,
+04423,Tetra,Link,04401-forsaken-fortress-prison,high,
+04424,Aryll,Link,04424-any-letter-aryll,high,letter; pack-speaker:Letter
+04450,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04451,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04452,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04453,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04454,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04455,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04456,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04457,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04458,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04459,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04460,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04461,Ganondorf,Link,04450-forsaken-fortress-ganondorf,high,
+04462,Tetra,Link,04450-forsaken-fortress-ganondorf,high,
+04463,Tetra,Ganondorf,04450-forsaken-fortress-ganondorf,high,
+04464,Ganondorf,Tetra,04450-forsaken-fortress-ganondorf,high,
+04465,Ganondorf,-,04450-forsaken-fortress-ganondorf,high,aside
+04466,Ganondorf,Tetra,04450-forsaken-fortress-ganondorf,high,
+04467,Tetra,Ganondorf,04450-forsaken-fortress-ganondorf,high,
+04468,Ganondorf,Tetra,04450-forsaken-fortress-ganondorf,high,
+04469,Quill,Link,04469-forsaken-fortress-rescue,high,
+04470,Komali,Link,04469-forsaken-fortress-rescue,high,
+04471,King of Red Lions,Valoo,04469-forsaken-fortress-rescue,high,
+04472,Valoo,King of Red Lions,04469-forsaken-fortress-rescue,high,
+04473,King of Red Lions,Valoo,04469-forsaken-fortress-rescue,high,
+04474,Valoo,King of Red Lions,04469-forsaken-fortress-rescue,high,
+04475,King of Red Lions,Link,04469-forsaken-fortress-rescue,high,
+04501,Laruto,Link,04501-earth-temple-laruto,high,
+04502,Laruto,Link,04501-earth-temple-laruto,high,
+04503,Laruto,Link,04501-earth-temple-laruto,high,
+04504,Laruto,Link,04501-earth-temple-laruto,high,
+04505,Laruto,Link,04501-earth-temple-laruto,high,
+04506,Laruto,Link,04501-earth-temple-laruto,high,
+04507,Laruto,Link,04501-earth-temple-laruto,high,
+04508,Laruto,Link,04501-earth-temple-laruto,high,
+04509,Laruto,Link,04501-earth-temple-laruto,high,
+04510,Laruto,Link,04501-earth-temple-laruto,high,
+04551,Fado,Link,04551-wind-temple-fado,high,
+04552,Fado,Link,04551-wind-temple-fado,high,
+04553,Fado,Link,04551-wind-temple-fado,high,
+04554,Fado,Link,04551-wind-temple-fado,high,
+04555,Fado,Link,04551-wind-temple-fado,high,
+04556,Fado,Link,04551-wind-temple-fado,high,
+04557,Fado,Link,04551-wind-temple-fado,high,
+04558,Fado,Link,04551-wind-temple-fado,high,
+04559,Fado,Link,04551-wind-temple-fado,high,
+04560,Fado,Link,04551-wind-temple-fado,high,
+05001,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05002,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05003,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05004,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05005,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05006,Deku Tree,Koroks,05001-forest-haven-deku-tree,high,
+05007,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05008,Deku Tree,Link,05001-forest-haven-deku-tree,high,also:Koroks
+05009,Linder,Deku Tree,05001-forest-haven-deku-tree,high,
+05010,Deku Tree,Linder,05001-forest-haven-deku-tree,high,
+05011,Linder,Deku Tree,05001-forest-haven-deku-tree,high,
+05012,Deku Tree,Linder,05001-forest-haven-deku-tree,high,
+05013,Linder,Deku Tree,05001-forest-haven-deku-tree,high,
+05014,Deku Tree,-,05001-forest-haven-deku-tree,high,aside
+05015,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05016,Linder,Deku Tree,05001-forest-haven-deku-tree,high,
+05017,Deku Tree,Link,05001-forest-haven-deku-tree,high,also:Linder
+05018,Deku Tree,Link,05001-forest-haven-deku-tree,medium,"from 05019, where he goes on talking to Link"
+05019,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05020,Deku Tree,Link,05001-forest-haven-deku-tree,high,
+05021,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05022,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05023,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05024,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05025,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05026,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05027,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05028,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05029,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05030,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05031,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05032,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05033,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05034,Deku Tree,Link,05021-forest-haven-deku-advice,high,choices
+05035,Deku Tree,Link,05021-forest-haven-deku-advice,high,choices
+05036,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05037,Deku Tree,Link,05021-forest-haven-deku-advice,high,choices
+05038,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05039,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05040,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05046,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05056,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05057,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05058,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05059,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05060,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05061,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05062,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05063,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05064,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05065,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05066,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05067,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05068,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05069,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05070,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05071,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05072,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05073,Deku Tree,Link,05021-forest-haven-deku-advice,high,
+05074,Deku Tree,Link,05021-forest-haven-deku-advice,high,pack-speaker:-
+05101,Linder,Link,05101-forest-haven-linder,high,
+05102,Linder,Link,05101-forest-haven-linder,high,
+05103,Linder,Link,05101-forest-haven-linder,high,
+05104,Linder,Link,05101-forest-haven-linder,high,
+05105,Linder,Link,05101-forest-haven-linder,high,
+05106,Aldo,Link,05106-forest-haven-aldo,high,
+05107,Aldo,Link,05106-forest-haven-aldo,high,
+05108,Aldo,Link,05106-forest-haven-aldo,high,
+05109,Irch,Link,05109-forest-haven-irch,high,
+05110,Irch,Link,05109-forest-haven-irch,high,
+05111,Irch,Link,05109-forest-haven-irch,high,
+05112,Oakin,Link,05112-forest-haven-oakin,high,
+05113,Oakin,Link,05112-forest-haven-oakin,high,
+05114,Oakin,Link,05112-forest-haven-oakin,high,
+05115,Oakin,Link,05112-forest-haven-oakin,high,
+05116,Oakin,Link,05112-forest-haven-oakin,high,
+05117,Drona,Link,05117-forest-haven-drona,high,
+05118,Drona,Link,05117-forest-haven-drona,high,
+05119,Drona,Link,05117-forest-haven-drona,high,
+05120,Drona,Link,05117-forest-haven-drona,high,
+05121,Drona,Link,05117-forest-haven-drona,high,
+05122,Rown,Link,05122-forest-haven-rown,high,
+05123,Rown,Link,05122-forest-haven-rown,high,
+05124,Rown,Link,05122-forest-haven-rown,high,
+05125,Rown,Link,05122-forest-haven-rown,high,
+05126,Elma,Link,05126-forest-haven-elma,high,
+05127,Elma,Link,05126-forest-haven-elma,high,
+05128,Elma,Link,05126-forest-haven-elma,high,
+05129,Elma,Link,05126-forest-haven-elma,high,
+05130,Elma,Link,05126-forest-haven-elma,high,
+05131,Elma,Link,05126-forest-haven-elma,high,
+05132,Elma,Link,05126-forest-haven-elma,high,
+05133,Elma,Link,05126-forest-haven-elma,high,
+05134,Olivio,Link,05134-forest-haven-olivio,high,
+05135,Olivio,Link,05134-forest-haven-olivio,high,
+05136,Olivio,Link,05134-forest-haven-olivio,high,
+05137,Olivio,Link,05134-forest-haven-olivio,high,
+05138,Olivio,Link,05134-forest-haven-olivio,high,
+05139,Olivio,Link,05134-forest-haven-olivio,high,
+05140,Olivio,Link,05134-forest-haven-olivio,high,
+05141,Olivio,Link,05134-forest-haven-olivio,high,
+05142,Hollo,Link,05142-forest-haven-hollo,high,
+05143,Hollo,Link,05142-forest-haven-hollo,high,
+05144,Hollo,Link,05142-forest-haven-hollo,high,
+05145,Hollo,Link,05142-forest-haven-hollo,high,
+05146,Hollo,Link,05142-forest-haven-hollo,high,
+05147,Hollo,Link,05142-forest-haven-hollo,high,
+05148,Hollo,Link,05142-forest-haven-hollo,high,
+05149,Hollo,Link,05142-forest-haven-hollo,high,
+05150,Hollo,Link,05142-forest-haven-hollo,high,
+05151,Hollo,Link,05142-forest-haven-hollo,high,
+05152,Hollo,Link,05142-forest-haven-hollo,high,
+05153,Hollo,Link,05142-forest-haven-hollo,high,
+05154,Hollo,Link,05142-forest-haven-hollo,high,
+05155,Hollo,Link,05142-forest-haven-hollo,high,
+05156,Hollo,Link,05142-forest-haven-hollo,high,
+05157,Hollo,Link,05142-forest-haven-hollo,high,
+05158,Hollo,Link,05142-forest-haven-hollo,high,
+05159,Hollo,Link,05142-forest-haven-hollo,high,
+05160,Hollo,Link,05142-forest-haven-hollo,high,
+05161,Hollo,Link,05142-forest-haven-hollo,high,
+05162,Hollo,-,05142-forest-haven-hollo,high,aside; magic spell
+05163,Hollo,Link,05142-forest-haven-hollo,high,
+05164,Hollo,Link,05142-forest-haven-hollo,high,
+05165,Hollo,Link,05142-forest-haven-hollo,high,
+05166,Hollo,Link,05142-forest-haven-hollo,high,
+05167,Hollo,Link,05142-forest-haven-hollo,high,
+05168,Hollo,Link,05142-forest-haven-hollo,high,
+05169,Hollo,Link,05142-forest-haven-hollo,high,
+05170,Hollo,Link,05142-forest-haven-hollo,high,
+05171,Hollo,Link,05142-forest-haven-hollo,high,
+05172,Rown,Link,05122-forest-haven-rown,high,after:start
+05173,Rown,Link,05122-forest-haven-rown,high,after:start
+05201,Makar,Link,05201-forbidden-woods-makar,high,
+05202,Makar,Link,05201-forbidden-woods-makar,high,
+05203,Makar,Link,05201-forbidden-woods-makar,high,
+05204,Makar,Link,05201-forbidden-woods-makar,high,
+05205,Makar,Link,05201-forbidden-woods-makar,high,
+05206,Makar,Link,05201-forbidden-woods-makar,high,
+05250,Koroks,Link,05250-sea-koroks,high,
+05251,Koroks,Link,05250-sea-koroks,high,
+05252,Koroks,Link,05250-sea-koroks,high,
+05253,Koroks,Link,05250-sea-koroks,high,
+05254,Koroks,Link,05250-sea-koroks,high,
+05255,Koroks,Link,05250-sea-koroks,high,
+05256,Koroks,Link,05250-sea-koroks,high,
+05257,Koroks,Link,05250-sea-koroks,high,
+05258,Koroks,Link,05250-sea-koroks,high,
+05259,Koroks,Link,05250-sea-koroks,high,
+05260,Koroks,Link,05250-sea-koroks,high,
+05261,Koroks,Link,05250-sea-koroks,high,
+05262,Koroks,Link,05250-sea-koroks,high,
+05263,Koroks,Link,05250-sea-koroks,high,
+05264,Koroks,Link,05250-sea-koroks,high,
+05265,Koroks,Link,05250-sea-koroks,high,
+05266,Koroks,Link,05250-sea-koroks,high,
+05267,Koroks,Link,05250-sea-koroks,high,
+05268,Koroks,Link,05250-sea-koroks,high,
+05269,Koroks,Link,05250-sea-koroks,high,
+05270,Koroks,Link,05250-sea-koroks,high,
+05271,Koroks,Link,05250-sea-koroks,high,
+05272,Koroks,Link,05250-sea-koroks,high,
+05273,Koroks,Link,05250-sea-koroks,high,
+05274,Koroks,Link,05250-sea-koroks,high,
+05275,Koroks,Link,05250-sea-koroks,high,
+05276,Koroks,Link,05250-sea-koroks,high,
+05277,Koroks,Link,05250-sea-koroks,high,
+05278,Koroks,Link,05250-sea-koroks,high,
+05279,GeneralMessage,-,05279-menu-general-message,high,
+05280,GeneralMessage,-,05279-menu-general-message,high,
+05281,GeneralMessage,-,05279-menu-general-message,high,
+05282,GeneralMessage,-,05279-menu-general-message,high,
+05283,GeneralMessage,-,05279-menu-general-message,high,
+05284,GeneralMessage,-,05279-menu-general-message,high,
+05285,GeneralMessage,-,05279-menu-general-message,high,
+05286,GeneralMessage,-,05279-menu-general-message,high,
+05287,GeneralMessage,-,05279-menu-general-message,high,
+05288,GeneralMessage,-,05279-menu-general-message,high,
+05289,GeneralMessage,-,05279-menu-general-message,high,
+05290,GeneralMessage,-,05279-menu-general-message,high,
+05301,Deku Tree,Makar,05301-forest-haven-ceremony,high,
+05302,Makar,Deku Tree,05301-forest-haven-ceremony,high,
+05303,Deku Tree,Link,05301-forest-haven-ceremony,high,also:Makar
+05304,Deku Tree,Link,05301-forest-haven-ceremony,high,
+05305,Deku Tree,Makar,05301-forest-haven-ceremony,high,
+05306,Makar,Koroks,05301-forest-haven-ceremony,medium,"apologizes to everybody who waits for the ceremony, mainly the other Koroks"
+05307,Makar,Link,05301-forest-haven-ceremony,high,
+05308,Aldo,Deku Tree,05301-forest-haven-ceremony,high,
+05309,Irch,Deku Tree,05301-forest-haven-ceremony,medium,goes on from 05308
+05310,Olivio,Koroks,05301-forest-haven-ceremony,high,
+05311,Drona,Koroks,05301-forest-haven-ceremony,medium,"decided by the user, the text does not prove it"
+05312,Linder,Koroks,05301-forest-haven-ceremony,medium,"decided by the user, the text does not prove it"
+05313,Rown,Link,05301-forest-haven-ceremony,high,
+05314,Makar,Link,05314-forest-haven-makar,high,
+05315,Makar,Link,05314-forest-haven-makar,high,
+05316,Makar,Link,05314-forest-haven-makar,high,
+05317,Makar,Link,05314-forest-haven-makar,high,
+05401,Makar,Link,05314-forest-haven-makar,high,
+05402,Makar,Link,05314-forest-haven-makar,high,
+05403,Makar,Link,05314-forest-haven-makar,high,
+05404,Makar,Link,05314-forest-haven-makar,high,
+05405,Makar,Link,05314-forest-haven-makar,high,
+05406,Makar,Link,05314-forest-haven-makar,high,
+05407,Makar,Link,05314-forest-haven-makar,high,
+05408,Makar,Link,05314-forest-haven-makar,high,
+05409,Makar,Link,05314-forest-haven-makar,high,
+05410,Makar,Link,05314-forest-haven-makar,high,
+05411,Makar,-,05314-forest-haven-makar,high,aside; 05412 shows that Link was not meant to hear it
+05412,Makar,Link,05314-forest-haven-makar,high,
+05413,Makar,Link,05314-forest-haven-makar,high,
+05414,Makar,Link,05314-forest-haven-makar,high,
+05415,Makar,Link,05314-forest-haven-makar,high,
+05416,Makar,Link,05314-forest-haven-makar,high,
+05417,Makar,Link,05314-forest-haven-makar,high,
+05418,Makar,Link,05314-forest-haven-makar,high,
+05419,Makar,Link,05419-wind-temple-makar,high,
+05420,Makar,Link,05419-wind-temple-makar,high,
+05421,Makar,Link,05419-wind-temple-makar,high,
+05422,Makar,Link,05419-wind-temple-makar,high,
+05423,Makar,Link,05423-sea-makar,high,
+05424,Makar,Link,05419-wind-temple-makar,high,after:start
+05425,Makar,Link,05419-wind-temple-makar,high,after:start
+05426,Makar,Link,05419-wind-temple-makar,high,after:start
+05427,Makar,Link,05419-wind-temple-makar,high,after:start
+05428,Makar,Link,05419-wind-temple-makar,high,after:start
+05429,Makar,-,05419-wind-temple-makar,medium,aside; after:start; wishes for help after 05427 without addressing anybody
+05601,Tetra,-,05601-hyrule-stone-voice,high,aside
+05602,Tetra,Link,05601-hyrule-stone-voice,high,
+05603,Tetra,Link,05601-hyrule-stone-voice,medium,from 05602 and 05604
+05604,Tetra,Link,05601-hyrule-stone-voice,high,
+05605,King of Red Lions,Link,05601-hyrule-stone-voice,high,
+05606,King of Red Lions,Link,05601-hyrule-stone-voice,high,
+05607,Tetra,King of Red Lions,05601-hyrule-stone-voice,medium,"from 05608, where she asks the voice directly"
+05608,Tetra,King of Red Lions,05601-hyrule-stone-voice,high,
+05609,Tetra,King of Red Lions,05601-hyrule-stone-voice,high,
+05610,King of Red Lions,Tetra,05601-hyrule-stone-voice,high,
+05611,King of Red Lions,Tetra,05601-hyrule-stone-voice,high,
+05612,Tetra,King of Red Lions,05601-hyrule-stone-voice,high,
+05613,Tetra,Link,05601-hyrule-stone-voice,high,
+05614,Tetra,Link,05601-hyrule-stone-voice,high,
+05651,Tetra,King of Hyrule,05651-hyrule-royal-chamber,high,
+05652,King of Hyrule,Tetra,05651-hyrule-royal-chamber,high,
+05653,Tetra,King of Hyrule,05651-hyrule-royal-chamber,high,
+05654,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,high,
+05655,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,high,
+05656,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,medium,"he speaks to both of them in 05654, 05655 and 05660"
+05657,King of Hyrule,Link,05651-hyrule-royal-chamber,high,
+05658,King of Hyrule,Link,05651-hyrule-royal-chamber,high,
+05659,King of Hyrule,Link,05651-hyrule-royal-chamber,high,
+05660,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,high,
+05661,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,medium,"he speaks to both of them in 05654, 05655 and 05660"
+05662,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,medium,"he speaks to both of them in 05654, 05655 and 05660"
+05663,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,medium,"he speaks to both of them in 05654, 05655 and 05660"
+05664,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,medium,"he speaks to both of them in 05654, 05655 and 05660"
+05665,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,medium,"he speaks to both of them in 05654, 05655 and 05660"
+05666,King of Hyrule,Link & Tetra,05651-hyrule-royal-chamber,medium,"he speaks to both of them in 05654, 05655 and 05660"
+05667,King of Hyrule,Tetra,05667-hyrule-princess-zelda,high,
+05668,King of Hyrule,Tetra,05667-hyrule-princess-zelda,high,
+05669,King of Hyrule,Tetra,05667-hyrule-princess-zelda,high,
+05670,King of Hyrule,Tetra,05667-hyrule-princess-zelda,high,
+05671,King of Hyrule,Tetra,05667-hyrule-princess-zelda,high,
+05672,Zelda,-,05667-hyrule-princess-zelda,medium,aside; repeats his last words to herself after 05671
+05673,King of Hyrule,Zelda,05667-hyrule-princess-zelda,high,
+05674,Zelda,King of Hyrule,05667-hyrule-princess-zelda,high,
+05675,King of Hyrule,Zelda,05667-hyrule-princess-zelda,high,
+05676,King of Hyrule,Link,05667-hyrule-princess-zelda,high,
+05677,King of Hyrule,Link,05667-hyrule-princess-zelda,high,
+05678,King of Hyrule,Link,05667-hyrule-princess-zelda,medium,goes on from 05677
+05679,King of Hyrule,Link,05667-hyrule-princess-zelda,high,
+05680,King of Hyrule,Link,05667-hyrule-princess-zelda,high,
+05681,King of Hyrule,Zelda,05667-hyrule-princess-zelda,high,
+05682,King of Hyrule,Zelda,05667-hyrule-princess-zelda,high,
+05683,King of Hyrule,Zelda,05667-hyrule-princess-zelda,high,
+05684,King of Hyrule,Link,05667-hyrule-princess-zelda,high,
+05685,Zelda,Link,05667-hyrule-princess-zelda,high,
+05686,Zelda,Link,05667-hyrule-princess-zelda,high,
+05687,Zelda,Link,05667-hyrule-princess-zelda,high,
+05688,Zelda,Link,05667-hyrule-princess-zelda,high,
+05689,Zelda,Link,05667-hyrule-princess-zelda,medium,goes on from 05688
+05690,King of Hyrule,Zelda,05667-hyrule-princess-zelda,medium,after:05691; its place in the scene is uncertain
+05691,King of Hyrule,Zelda,05667-hyrule-princess-zelda,high,after:05673; 05674 answers the name that is said here
+05701,King of Red Lions,Link,05701-hyrule-boat,high,
+05702,King of Red Lions,Link,05701-hyrule-boat,high,
+05703,King of Red Lions,Link,05701-hyrule-boat,high,
+05704,King of Red Lions,Link,05701-hyrule-boat,high,
+05705,King of Red Lions,Link,05701-hyrule-boat,high,
+05706,King of Red Lions,Link,05701-hyrule-boat,high,
+05707,King of Red Lions,Link,05701-hyrule-boat,high,
+05708,King of Red Lions,Link,05701-hyrule-boat,high,
+05709,King of Red Lions,Link,05709-sea-boat,high,
+05710,King of Red Lions,Link,05709-sea-boat,high,
+05711,King of Red Lions,Link,05709-sea-boat,high,
+05712,King of Red Lions,Link,05709-sea-boat,high,
+05713,King of Red Lions,Link,05709-sea-boat,high,
+05714,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05715,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05716,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05717,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05718,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05719,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05720,King of Red Lions,Link,05701-hyrule-boat,high,after:start
+05721,King of Red Lions,Link,05701-hyrule-boat,high,after:start
+05722,King of Red Lions,Link,05701-hyrule-boat,high,after:start
+05723,King of Red Lions,Link,05701-hyrule-boat,high,after:start
+05751,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05752,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05753,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05754,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05755,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05756,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05757,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05758,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05759,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05760,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05761,King of Red Lions,Link,05714-tower-of-gods-boat,high,
+05762,King of Red Lions,Link,05709-sea-boat,high,
+05763,King of Red Lions,Link,05709-sea-boat,high,
+05764,King of Red Lions,Link,05709-sea-boat,high,
+05765,King of Red Lions,Link,05709-sea-boat,high,
+05766,King of Red Lions,Link,05766-outset-boat,high,
+05767,King of Red Lions,Link,05766-outset-boat,high,
+05768,King of Red Lions,Link,05766-outset-boat,high,
+05769,King of Red Lions,Link,05766-outset-boat,high,
+05770,King of Red Lions,Link,03418-any-king-boat,high,text does not show which room he means
+05771,King of Red Lions,Link,05709-sea-boat,high,
+05772,King of Red Lions,Link,05714-tower-of-gods-boat,high,after:start
+05901,Gohdan,Link,05901-tower-of-gods-gohdan,medium,the public GameCube decompilation also gives this line to the boss
+05902,Gohdan,Link,05901-tower-of-gods-gohdan,medium,the public GameCube decompilation also gives this line to the boss
+05903,Gohdan,Link,05901-tower-of-gods-gohdan,medium,the public GameCube decompilation also gives this line to the boss
+05904,Gohdan,Link,05901-tower-of-gods-gohdan,medium,the public GameCube decompilation also gives this line to the boss
+05905,Gohdan,Link,05901-tower-of-gods-gohdan,medium,the public GameCube decompilation also gives this line to the boss
+05906,Gohdan,Link,05901-tower-of-gods-gohdan,medium,the public GameCube decompilation also gives this line to the boss
+05907,Gohdan,Link,05901-tower-of-gods-gohdan,medium,the public GameCube decompilation also gives this line to the boss
+06001,Quill,Link,06001-dragon-roost-quill,high,
+06002,Quill,Link,06001-dragon-roost-quill,high,
+06003,Quill,Link,06001-dragon-roost-quill,high,
+06004,Quill,Link,06001-dragon-roost-quill,high,
+06005,Quill,Link,06001-dragon-roost-quill,high,
+06006,Quill,Link,06001-dragon-roost-quill,high,
+06007,Rito Chieftain,Quill,06007-dragon-roost-hall,medium,he notices Link only in 06008; decided by the user
+06008,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06009,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06010,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06011,Quill,Link,06007-dragon-roost-hall,high,
+06012,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06013,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06014,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06015,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06016,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06017,Quill,Rito Chieftain,06007-dragon-roost-hall,high,
+06018,Rito Chieftain,Quill,06007-dragon-roost-hall,medium,answers 06017
+06019,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06020,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06021,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06024,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06025,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06026,Rito Chieftain,Link,06007-dragon-roost-hall,high,
+06027,Quill,Link,06007-dragon-roost-hall,high,
+06028,Quill,Link,06007-dragon-roost-hall,high,
+06050,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06051,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06052,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06053,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06054,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06055,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06056,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06057,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06058,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06059,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06060,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06061,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06062,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06063,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06064,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06065,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06066,Rito Chieftain,Link,06050-dragon-roost-chieftain,high,
+06101,Medli,Link,06101-dragon-roost-medli-room,high,
+06102,Medli,Link,06101-dragon-roost-medli-room,high,
+06103,Medli,Link,06101-dragon-roost-medli-room,high,
+06104,Medli,Link,06101-dragon-roost-medli-room,high,
+06105,Medli,Link,06101-dragon-roost-medli-room,high,
+06106,Medli,Link,06101-dragon-roost-medli-room,high,
+06107,Medli,Link,06101-dragon-roost-medli-room,high,
+06108,Medli,Link,06101-dragon-roost-medli-room,high,
+06109,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06110,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06111,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06112,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06113,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06114,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06115,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06116,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06117,Medli,Link,06109-dragon-roost-medli-cavern,high,
+06118,Medli,Link,06118-dragon-roost-medli-pond,high,
+06119,Medli,Link,06118-dragon-roost-medli-pond,high,
+06120,Medli,Link,06118-dragon-roost-medli-pond,high,
+06121,Medli,Link,06118-dragon-roost-medli-pond,high,
+06122,Medli,Link,06118-dragon-roost-medli-pond,high,
+06123,Medli,Link,06118-dragon-roost-medli-pond,high,
+06124,Medli,Link,06118-dragon-roost-medli-pond,high,
+06125,Medli,Link,06118-dragon-roost-medli-pond,high,
+06126,Medli,Link,06118-dragon-roost-medli-pond,high,choices
+06127,Medli,Link,06118-dragon-roost-medli-pond,high,
+06128,Medli,Link,06118-dragon-roost-medli-pond,high,
+06129,Medli,Link,06118-dragon-roost-medli-pond,high,
+06130,Medli,Link,06118-dragon-roost-medli-pond,high,
+06131,Medli,Link,06118-dragon-roost-medli-pond,high,
+06132,Medli,Link,06118-dragon-roost-medli-pond,high,
+06133,Medli,Link,06118-dragon-roost-medli-pond,high,
+06134,Medli,Link,06118-dragon-roost-medli-pond,high,
+06135,Medli,Link,06118-dragon-roost-medli-pond,high,
+06136,Medli,Link,06118-dragon-roost-medli-pond,high,
+06137,Medli,Link,06118-dragon-roost-medli-pond,high,
+06138,Medli,Link,06118-dragon-roost-medli-pond,high,
+06139,Medli,Link,06118-dragon-roost-medli-pond,high,
+06140,Medli,Link,06118-dragon-roost-medli-pond,high,
+06141,Medli,Link,06118-dragon-roost-medli-pond,high,
+06142,Medli,Link,06118-dragon-roost-medli-pond,high,
+06143,Medli,Link,06118-dragon-roost-medli-pond,high,
+06144,Medli,Link,06118-dragon-roost-medli-pond,high,
+06145,Medli,Link,06118-dragon-roost-medli-pond,high,
+06146,Medli,Link,06101-dragon-roost-medli-room,high,
+06147,Medli,Link,06118-dragon-roost-medli-pond,high,after:06133
+06148,Medli,Link,06118-dragon-roost-medli-pond,high,after:06133
+06149,Medli,Link,06101-dragon-roost-medli-room,high,after:06101
+06201,Komali,Link,06201-dragon-roost-komali,high,
+06202,Komali,Link,06201-dragon-roost-komali,high,
+06203,Komali,Link,06201-dragon-roost-komali,high,
+06204,Komali,Link,06201-dragon-roost-komali,high,
+06205,Komali,Link,06201-dragon-roost-komali,high,
+06206,Komali,Link,06201-dragon-roost-komali,high,
+06207,Komali,Link,06201-dragon-roost-komali,high,
+06208,Komali,Link,06201-dragon-roost-komali,high,
+06209,Komali,Link,06201-dragon-roost-komali,high,
+06210,Komali,Link,06201-dragon-roost-komali,high,
+06211,Komali,Link,06201-dragon-roost-komali,high,
+06212,Komali,Link,06201-dragon-roost-komali,high,
+06213,Komali,Link,06201-dragon-roost-komali,high,
+06214,Komali,Link,06201-dragon-roost-komali,high,
+06215,Komali,Link,06201-dragon-roost-komali,high,
+06216,Komali,Link,06201-dragon-roost-komali,high,
+06217,Komali,Link,06201-dragon-roost-komali,high,
+06218,Komali,Link,06201-dragon-roost-komali,high,
+06219,Komali,Link,06201-dragon-roost-komali,high,
+06220,Komali,Link,06201-dragon-roost-komali,high,
+06221,Komali,Link,06201-dragon-roost-komali,high,
+06222,Komali,Link,06201-dragon-roost-komali,high,
+06223,Komali,Link,06201-dragon-roost-komali,high,
+06224,Komali,Link,06201-dragon-roost-komali,high,
+06225,Komali,Link,06201-dragon-roost-komali,high,
+06226,Komali,Link,06201-dragon-roost-komali,high,
+06227,Komali,-,06201-dragon-roost-komali,medium,aside; wonders about her after 06226 without addressing Link
+06251,Skett,Link,06251-dragon-roost-skett-akoot,high,
+06252,Skett,Akoot,06251-dragon-roost-skett-akoot,high,
+06253,Akoot,Skett,06251-dragon-roost-skett-akoot,high,
+06254,Akoot,Link,06251-dragon-roost-skett-akoot,high,
+06255,Akoot,Link,06251-dragon-roost-skett-akoot,high,
+06256,Akoot,Skett,06251-dragon-roost-skett-akoot,high,
+06257,Skett,Akoot,06251-dragon-roost-skett-akoot,high,
+06258,Skett,Link,06251-dragon-roost-skett-akoot,high,
+06259,Skett,Link,06251-dragon-roost-skett-akoot,high,
+06260,Skett,Akoot,06251-dragon-roost-skett-akoot,high,
+06261,Akoot,Skett,06251-dragon-roost-skett-akoot,high,
+06262,Akoot,Link,06251-dragon-roost-skett-akoot,high,
+06263,Akoot,Link,06251-dragon-roost-skett-akoot,high,
+06264,Akoot,Skett,06251-dragon-roost-skett-akoot,high,
+06265,Skett,Akoot,06251-dragon-roost-skett-akoot,high,
+06266,Skett,Link,06251-dragon-roost-skett-akoot,high,
+06267,Skett,Link,06251-dragon-roost-skett-akoot,high,
+06268,Skett,Akoot,06251-dragon-roost-skett-akoot,high,
+06269,Akoot,Skett,06251-dragon-roost-skett-akoot,high,
+06270,Akoot,Link,06251-dragon-roost-skett-akoot,high,
+06271,Akoot,Link,06251-dragon-roost-skett-akoot,high,
+06272,Akoot,Skett,06251-dragon-roost-skett-akoot,high,
+06273,Skett,Akoot,06251-dragon-roost-skett-akoot,high,
+06274,Skett,Link,06251-dragon-roost-skett-akoot,high,
+06275,Skett,Link,06251-dragon-roost-skett-akoot,high,
+06276,Skett,Akoot,06251-dragon-roost-skett-akoot,high,
+06277,Akoot,Skett,06251-dragon-roost-skett-akoot,high,
+06278,Akoot,Link,06251-dragon-roost-skett-akoot,high,
+06279,Akoot,Link,06251-dragon-roost-skett-akoot,high,
+06280,Akoot,Skett,06251-dragon-roost-skett-akoot,high,also:Link
+06281,Skett,Akoot,06251-dragon-roost-skett-akoot,high,pack-speaker:Gakoot-Rito-
+06282,Skett,Link,06251-dragon-roost-skett-akoot,medium,pack-speaker:Gakoot-Rito-; in all other exchanges of the two the one who answers then turns to Link
+06301,Namali,Link,06301-dragon-roost-namali,high,
+06302,Namali,Link,06301-dragon-roost-namali,high,
+06303,Basht,Link,06303-dragon-roost-basht,high,
+06304,Basht,Link,06303-dragon-roost-basht,high,
+06305,Quill,Link,06001-dragon-roost-quill,high,
+06306,Quill,Link,06001-dragon-roost-quill,high,
+06307,Quill,Link,06001-dragon-roost-quill,high,
+06308,Kogoli,Link,06308-dragon-roost-kogoli,high,
+06309,Kogoli,Link,06308-dragon-roost-kogoli,high,
+06310,Ilari,Link,06310-dragon-roost-ilari,high,
+06311,Ilari,Link,06310-dragon-roost-ilari,high,
+06312,Bisht,Link,06312-dragon-roost-bisht,high,
+06313,Bisht,Link,06312-dragon-roost-bisht,high,
+06314,Namali,Link,06301-dragon-roost-namali,high,
+06315,Namali,Link,06301-dragon-roost-namali,high,
+06316,Namali,Link,06301-dragon-roost-namali,high,
+06317,Namali,Link,06301-dragon-roost-namali,high,
+06318,Namali,Link,06301-dragon-roost-namali,high,
+06319,Namali,Link,06301-dragon-roost-namali,high,
+06320,Basht,Link,06303-dragon-roost-basht,high,
+06321,Basht,Link,06303-dragon-roost-basht,high,
+06322,Basht,Link,06303-dragon-roost-basht,high,
+06323,Basht,Link,06303-dragon-roost-basht,high,
+06324,Basht,Link,06303-dragon-roost-basht,high,
+06325,Basht,Link,06303-dragon-roost-basht,high,
+06326,Kogoli,Link,06308-dragon-roost-kogoli,high,
+06327,Kogoli,Link,06308-dragon-roost-kogoli,high,
+06328,Kogoli,Link,06308-dragon-roost-kogoli,high,
+06329,Kogoli,Link,06308-dragon-roost-kogoli,high,
+06330,Ilari,Link,06310-dragon-roost-ilari,high,
+06331,Ilari,Link,06310-dragon-roost-ilari,high,
+06332,Ilari,Link,06310-dragon-roost-ilari,high,
+06333,Ilari,-,06310-dragon-roost-ilari,medium,"aside; talks to himself about his work, after 06332"
+06334,Bisht,Link,06312-dragon-roost-bisht,high,
+06335,Bisht,Link,06312-dragon-roost-bisht,high,
+06336,Bisht,Link,06312-dragon-roost-bisht,high,
+06337,Bisht,Link,06312-dragon-roost-bisht,high,
+06338,Bisht,Link,06312-dragon-roost-bisht,high,
+06339,Bisht,Link,06312-dragon-roost-bisht,high,
+06340,Pashli,Link,06340-dragon-roost-pashli,high,
+06341,Pashli,Link,06340-dragon-roost-pashli,high,
+06342,Pashli,Link,06340-dragon-roost-pashli,high,
+06343,Pashli,Link,06340-dragon-roost-pashli,high,
+06344,Pashli,Link,06340-dragon-roost-pashli,high,
+06345,Pashli,Link,06340-dragon-roost-pashli,high,
+06346,Pashli,Link,06340-dragon-roost-pashli,high,
+06347,Pashli,Link,06340-dragon-roost-pashli,high,
+06401,ZephosTablet,-,06401-menu-zephos-tablet,high,
+06402,CyclosTablet,-,06402-menu-cyclos-tablet,high,
+06403,Zephos,Link,06403-dragon-roost-zephos,medium,goes on in 06404
+06404,Zephos,Link,06403-dragon-roost-zephos,high,
+06405,Zephos,Link,06403-dragon-roost-zephos,high,
+06406,Zephos,Link,06403-dragon-roost-zephos,high,
+06407,Zephos,Link,06403-dragon-roost-zephos,high,
+06408,Zephos,Link,06403-dragon-roost-zephos,high,
+06409,Zephos,Link,06403-dragon-roost-zephos,high,
+06450,Cyclos,Link,06450-sea-cyclos,high,
+06451,Cyclos,Link,06450-sea-cyclos,high,
+06452,Cyclos,Link,06450-sea-cyclos,high,
+06453,Cyclos,Link,06450-sea-cyclos,high,
+06454,Cyclos,Link,06450-sea-cyclos,high,
+06455,Cyclos,Link,06450-sea-cyclos,high,
+06456,Cyclos,Link,06450-sea-cyclos,high,
+06457,Cyclos,Link,06450-sea-cyclos,high,
+06458,Cyclos,Link,06450-sea-cyclos,high,
+06501,Medli,Link,06501-dragon-roost-din-pearl,high,
+06502,Medli,Komali,06501-dragon-roost-din-pearl,high,
+06503,Komali,Link,06501-dragon-roost-din-pearl,high,
+06504,Komali,Link,06501-dragon-roost-din-pearl,high,
+06505,Medli,Komali,06501-dragon-roost-din-pearl,high,also:Link
+06506,Komali,Link,06501-dragon-roost-din-pearl,high,
+06507,Komali,Link,06501-dragon-roost-din-pearl,high,
+06508,Komali,Link,06501-dragon-roost-din-pearl,high,
+06509,Medli,Link,06501-dragon-roost-din-pearl,high,
+06510,Valoo,Link,06501-dragon-roost-din-pearl,high,
+06511,Medli,Link,06501-dragon-roost-din-pearl,medium,"she tells Link what Valoo said, from 06509 and 06513"
+06512,Medli,Link,06501-dragon-roost-din-pearl,medium,"she tells Link what Valoo said, from 06509 and 06513"
+06513,Medli,Link,06501-dragon-roost-din-pearl,high,
+06514,Medli,Link,06501-dragon-roost-din-pearl,high,
+06515,Komali,Link,06501-dragon-roost-din-pearl,high,
+06516,Medli,Komali,06501-dragon-roost-din-pearl,high,
+06517,Medli,Link,06501-dragon-roost-din-pearl,high,
+06550,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06551,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06552,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06553,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06554,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06555,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06556,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06557,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06558,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06559,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06560,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06561,Hoskit,Link,06550-dragon-roost-hoskit,high,choices
+06562,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06563,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06564,Hoskit,Link,06550-dragon-roost-hoskit,high,
+06565,Hoskit,Link,06550-dragon-roost-hoskit,high,
+23401,Jabun,King of Red Lions,-,high,hylian:03401
+23403,Jabun,King of Red Lions,-,high,hylian:03403
+23405,Jabun,King of Red Lions,-,high,hylian:03405
+23407,Jabun,King of Red Lions,-,high,hylian:03407
+23409,Jabun,King of Red Lions,-,high,hylian:03409
+23411,Jabun,King of Red Lions,-,high,hylian:03411
+23412,Jabun,King of Red Lions,-,high,hylian:03412
+23413,Jabun,King of Red Lions,-,high,hylian:03413
+23415,Jabun,King of Red Lions,-,high,hylian:03415
+23417,Jabun,King of Red Lions,-,high,hylian:03417
+24472,Valoo,King of Red Lions,-,high,hylian:04472
+24474,Valoo,King of Red Lions,-,high,hylian:04474
+25001,Deku Tree,Link,-,high,hylian:05001
+25002,Deku Tree,Link,-,high,hylian:05002
+26510,Valoo,Link,-,high,hylian:06510
