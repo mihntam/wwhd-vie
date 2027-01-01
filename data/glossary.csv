@@ -336,7 +336,7 @@ Bird-Man Contest,proper name,Bird-Man Contest,,approved,
 Silver Membership,proper name,Silver Membership,,approved,
 Gold Membership,proper name,Gold Membership,,approved,
 Hero of Time,title,Anh hùng Thời gian,,approved,"Title, approved on 2027-01-01"
-Hero of Winds,title,Anh hùng của Gió,,approved,"Title, approved on 2027-01-01"
+Hero of Winds,title,Anh hùng Gió,,approved,"Title, approved on 2027-01-01"
 legendary hero,title,anh hùng huyền thoại,,approved,
 Princess Zelda,title,Công chúa Zelda,,approved,"Title translated, name kept"
 Prince Komali,title,Hoàng tử Komali,,approved,"Title translated, name kept"
@@ -344,8 +344,8 @@ Rito Chieftain,title,Tộc trưởng Rito,,approved,
 chieftain,title,tộc trưởng,,approved,
 king of Hyrule,title,vua Hyrule,,approved,King of Red Lions stays English: it is a name
 King of Hyrule,title,Vua Hyrule,,approved,
-Great Deku Tree,title,Deku Tree vĩ đại,,approved,How the Koroks address him
-great Valoo,title,Valoo vĩ đại,,approved,
+Great Deku Tree,title,ngài Deku Tree,,approved,How the Koroks address him
+great Valoo,title,ngài Valoo,,approved,
 Lord Valoo,title,ngài Valoo,,approved,
 Miss Tetra,title,cô Tetra,,approved,Miss alone: cô chủ
 Mr. Fairy,form of address,ngài Tiên,,approved,Tingle and his brothers to Link
@@ -356,6 +356,8 @@ Grandma,form of address,bà,,approved,
 young master,form of address,cậu chủ,,approved,
 Shop Guru,title,Shop Guru,,approved,"Part of Shop Guru Statue, so kept"
 Fishman,character,Người cá,,approved,"A kind of creature, not a name"
+fish-man,creature,người cá,,approved,Loot's word for the Fishmen
+Merman,creature,người cá,,approved,"Figurine 14358, the Fishmen that Loot fears"
 Maggie's Father,character,Cha của Maggie,,approved,
 Mila's Father,character,Cha của Mila,,approved,
 traveling merchant,term,thương nhân lưu động,,approved,
@@ -374,23 +376,23 @@ blade of evil's bane,term,thanh kiếm diệt tà,,approved,
 magic power,term,ma lực,,approved,
 life energy,term,sinh lực,,approved,
 pictograph,term,ảnh,,approved,A picture taken with the Picto Box
-figurine,term,tượng nhỏ,,approved,
+figurine,term,tượng,,approved,
 auction,term,đấu giá,,approved,
 pirate,term,hải tặc,,approved,Not cướp biển
 monster,term,quái vật,,approved,
 postman,term,người đưa thư,,approved,
 postbox,term,hộp thư,,approved,
-attendant,term,hầu cận,,approved,
+attendant,term,người hầu cận,,approved,
 password,term,mật khẩu,,approved,
-cabana,term,nhà nghỉ,,approved,The private house on Private Oasis
-spin attack,term,chém xoay,,approved,
-rolling attack,term,lăn người tấn công,,approved,
+cabana,term,biệt thự nhỏ,,approved,The private house on Private Oasis
+spin attack,term,đòn chém xoay,,approved,
+rolling attack,term,đòn lăn,,approved,
 sunken treasure,term,kho báu chìm,,approved,
 lighthouse,term,hải đăng,,approved,
 Rat,animal,Chuột,,approved,"Common animal, not a name"
 Crab,animal,Cua,,approved,"Common animal, not a name"
-seagull,animal,hải âu,mòng biển,approved,"Common animal, not a name"
-gull,animal,hải âu,mòng biển,approved,
+seagull,animal,hải âu,,approved,"Common animal, not a name"
+gull,animal,hải âu,,approved,
 Wild Pig,animal,Lợn rừng,,approved,"Common animal, not a name"
 Compass,item,Compass,,approved,
 Big Key,item,Big Key,,approved,
@@ -400,8 +402,8 @@ Triangle Island,place,Triangle Island,,approved,The three islands together: các
 page,form of address,tập sự,,approved,Orca's first rank for Link
 knight,form of address,hiệp sĩ,,approved,Orca's second rank for Link; also Beedle and Irch
 Fairy Queen,title,Queen of Fairies,,approved,Same character as Queen of Fairies
-Hero of Wind,title,Anh hùng của Gió,,approved,Figurine 14365; same title as Hero of Winds
-Great and Talented Champion,title,Nhà vô địch Vĩ đại và Tài ba,,approved,"Title, approved on 2027-01-01"
+Hero of Wind,title,Anh hùng Gió,,approved,Figurine 14365; same title as Hero of Winds
+Great and Talented Champion,title,Nhà vô địch Tài ba Lỗi lạc,,approved,"Title, approved on 2027-01-01"
 Little Tipsters,proper name,Hai nhóc Thạo tin,,approved,Nickname of Potova and Joanna
 goddess,term,nữ thần,,approved,
 ceremony,term,nghi lễ,,approved,

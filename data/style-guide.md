@@ -5,7 +5,12 @@ Trạng thái: đã duyệt ngày 2027-01-01, kể cả các câu mẫu.
 ## Giọng văn
 
 - Không khí chung: truyện cổ tích ấm áp, xưng hô theo tuổi tác và quan hệ.
-- Viết tiếng Việt tự nhiên như lời nói, không dịch từng chữ.
+- Hiểu ý cả câu rồi viết lại như người Việt nói, không bám trật tự tiếng Anh.
+- Lược chủ ngữ khi đã rõ. Không lặp "cháu", "cậu", "ta" ở mọi câu.
+- Dùng trợ từ hợp nhân vật: nhé, đấy, chứ, hả, mà. Không câu nào cũng thêm.
+- Hạn chế: "một cách", "điều đó", "hãy" đầu câu, "của" và "được/bị" thừa.
+- Mỗi nhân vật chính có 5 câu mẫu đã duyệt (đang bổ sung dần theo từng wave). Đọc câu mẫu trước khi dịch.
+- Dịch xong, đọc riêng bản Việt thành tiếng. Vấp chỗ nào thì viết lại chỗ đó.
 - Giữ cá tính của từng nhân vật: cách nói, độ tuổi, mức trang trọng.
 - Ưu tiên câu ngắn. Khung thoại nhỏ và tiếng Việt thường dài hơn tiếng Anh.
 - Không thêm thông tin, lời giải thích hay câu đùa không có trong bản gốc.
