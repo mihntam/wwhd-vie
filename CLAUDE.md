@@ -111,7 +111,8 @@ together with the layout texts, final pass. The groundwork runs while the user t
 2. Translate with the `game-localization-vi` skill (see Translation skill), only as part of a
    ticket. `data/translation/<archive>.json` is `{"message id": "Vietnamese text"}`, named like the source
    file.
-   `python3 tools/batches.py make` writes the batches to `work/B/`, `status` shows the state of each one, and
+   `python3 tools/batches.py make` writes the batches to `work/B/`, `status` shows the state of each one,
+   `check <batch>` runs the technical checks on a translated batch before its review, and
    `export` writes the batches with an approved review to `data/translation/` and the parked lines to `work/parked.md`.
    The top of the script describes the files of translators (`work/E/`) and reviewers (`work/R/`).
 3. `python3 tools/validate.py` checks the translation.
