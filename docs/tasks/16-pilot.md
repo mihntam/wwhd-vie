@@ -13,10 +13,10 @@ build. The user judges the tone in text and in the game.
 
 **Status:** ready-for-agent
 
-- [ ] Translators and reviewers are different agents, and none of them ran git or wrote shared files
-- [ ] The translation skill's task files were adapted to the project rules before use
-- [ ] The validator reports no errors, and parked lines are listed for the user
-- [ ] A mod build is ready to install
+- [x] Translators and reviewers are different agents, and none of them ran git or wrote shared files
+- [x] The translation skill's task files were adapted to the project rules before use
+- [x] The validator reports no errors, and parked lines are listed for the user
+- [x] A mod build is ready to install
 - [ ] Approved sample lines are in the style guide
-- [ ] Problems with the process are fixed in the rules or tools before more batches start
+- [x] Problems with the process are fixed in the rules or tools before more batches start
 - [ ] **The user approved the tone**
