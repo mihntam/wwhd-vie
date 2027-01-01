@@ -22,8 +22,8 @@ one file per batch.
 
 If 3 or more batches show the same kind of error, open no new batch until the cause is fixed.
 
-- [ ] Every batch was approved by a reviewer who did not translate it
-- [ ] No batch had more than two correction rounds; lines that still failed are parked with a reason
-- [ ] The batches are exported and `tools/validate.py` reports no errors
-- [ ] The wave went into `dev` as one squash merge, without game data
+- [x] Every batch was approved by a reviewer who did not translate it
+- [x] No batch had more than two correction rounds; lines that still failed are parked with a reason
+- [x] The batches are exported and `tools/validate.py` reports no errors
+- [x] The wave went into `dev` as one squash merge, without game data
 - [ ] The user received a report with about 10 sample lines and the open questions
