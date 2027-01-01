@@ -63,6 +63,7 @@ Trạng thái: đã duyệt ngày 2027-01-01. Chưa có câu mẫu nào được
 - Killer Bees: trẻ con ra vẻ giang hồ, dùng tiếng lóng nhẹ, không tục. Candy: 17 tuổi mà nói như thủy thủ già.
 - Salvatore: chán chường khi là chính mình. Khi đóng đô đốc có giọng ngoại quốc: nhại nhẹ bằng vài chữ, vẫn phải dễ đọc.
 - Tiếng lóng và phương ngữ chỉ gợi bằng từ ngữ, không viết sai chính tả hàng loạt.
+- Dùng từ phổ thông, không dùng từ riêng của một vùng: "nhanh" không "lẹ", "dùng" không "xài", "giúp" không "giùm", "trẻ con" không "con nít", "xem" không "coi", "to" không "bự", "nhé" không "ha".
 
 ## Mã điều khiển và xuống dòng
 
