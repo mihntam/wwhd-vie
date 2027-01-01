@@ -9,10 +9,10 @@ listener and a scene, so that its batches can be translated without guessing.
 
 - [09 Story summary, character names and scene names](09-story-research.md)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every message of the archive has exactly one row, in the format of ticket 09
-- [ ] Messages that address nobody have the listener `-`
-- [ ] Uncertain cases are `UNCLEAR` with a reason; none are guessed
-- [ ] Messages that also hold the player's choices are noted
-- [ ] The result is one file of its own; shared tables are not touched
+- [x] Every message of the archive has exactly one row, in the format of ticket 09
+- [x] Messages that address nobody have the listener `-`
+- [x] Uncertain cases are `UNCLEAR` with a reason; none are guessed
+- [x] Messages that also hold the player's choices are noted
+- [x] The result is one file of its own; shared tables are not touched
