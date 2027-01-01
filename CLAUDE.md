@@ -16,7 +16,7 @@ Reply to the user in Vietnamese. Write code, file names, comments and docs in En
   user's own save. The user installs the builds.
 - The MCP token is a secret: never print it, write it to a file of this project or commit it.
 - Only game input: `original/permanent_2d_UsEnglish.pack`, copied in by hand.
-- Only output: `dist/wind-waker-vi.wwhdmod`, installed by the user on the game machine.
+- Only output: `dist/wind-waker-vi-<version>.wwhdmod`, installed by the user on the game machine.
 - Python 3 standard library only, unless the user approves a dependency. Exception: the translation
   skill's own scripts run on Node.js. Project tools stay in Python.
 
@@ -121,7 +121,7 @@ together with the layout texts, final pass. The groundwork runs while the user t
    into the mod: use it only after the user approved the previews.
    `python3 tools/build_test_mod.py` puts these fonts and the texts of `fonts/test-text.json` into a separate mod for
    the font test in the game (`docs/font-test.md`). Those texts are no translation.
-5. `python3 tools/build_mod.py` validates and writes `dist/wind-waker-vi.wwhdmod`. Untranslated
+5. `python3 tools/build_mod.py` validates and writes `dist/wind-waker-vi-<version>.wwhdmod`. Untranslated
    messages stay in English.
 6. The user installs the build (`docs/mod-setup.md`) and tests it (`docs/testing.md`).
 
@@ -162,6 +162,7 @@ the pack: fonts, speaker ids and text boxes.
   menu buttons and labels, such as Items, Back, Select, Save and Options. Translate the rest: dialogue, letters, signs,
   item descriptions, and the questions and instructions in menus. The texts approved in ticket 04, such as "Tạm dừng"
   and "KẾT THÚC", stay Vietnamese. Titles such as "Hero of Time" are decided one by one.
+  A descriptive nickname that a character makes up, such as Aryll's Lookout, is translated too.
   Each name and title is still a glossary row that the user approves.
 - Only the user approves entries. New rows in `data/pronouns.csv` and `data/glossary.csv` start as
   `proposed`.

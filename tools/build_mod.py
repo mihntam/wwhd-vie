@@ -10,7 +10,7 @@ Inputs:
 
 Outputs:
   mod/wind-waker-vi/content/Common/Pack/permanent_2d_UsEnglish.pack
-  dist/wind-waker-vi.wwhdmod  a ZIP with manifest.json at its root
+  dist/wind-waker-vi-<version>.wwhdmod  a ZIP with manifest.json at its root
 
 Messages without a translation stay in English. The built pack is read back before it is written: every
 translated message must match, and everything else must equal the original.
@@ -142,7 +142,7 @@ def main():
     version = json.loads(manifest)["version"]
     (mod / INNER_PATH).parent.mkdir(parents=True, exist_ok=True)
     (mod / INNER_PATH).write_bytes(built)
-    output = ROOT / "dist/wind-waker-vi.wwhdmod"
+    output = ROOT / f"dist/wind-waker-vi-{version}.wwhdmod"
     write_package(output, manifest, built)
     count = sum(map(len, translations.values()))
     print(f"{output.relative_to(ROOT)}: version {version}, {count} translated messages, {len(fonts)} fonts, "
