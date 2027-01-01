@@ -130,7 +130,7 @@ def write_package(output, manifest, built):
 
 def main():
     pack = read_pack()
-    translations, errors, warnings = validate.check(ROOT / "data", validate.dialogue_font_characters())
+    translations, errors, warnings = validate.check(ROOT / "data", *validate.game_fonts())
     if errors:
         sys.exit("\n".join(errors + [f"{len(errors)} errors; nothing was built"]))
 

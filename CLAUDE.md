@@ -122,8 +122,7 @@ the pack: fonts, speaker ids and text boxes.
 - If the speaker or listener is unknown, mark the line `UNCLEAR` and park it with a reason. Never guess.
 - Parked lines are not exported. They stay English and do not block a build.
 - A message that addresses nobody, such as a sign, an item text or a menu, has the listener `-` and needs no
-  pronoun row. Text for the player has no subject, or uses "bạn". `tools/validate.py` does not skip `-` yet
-  (ticket 07).
+  pronoun row. Text for the player has no subject, or uses "bạn".
 - Letters with a known writer and reader follow the pronoun table.
 - The `speaker` of a source message names who talks, never who listens. Scene and listener come from reading
   the text and from web research. Where the web and the pack disagree, the pack wins.
@@ -175,9 +174,9 @@ because it needs both. The measurements are in `docs/pack-findings.md`.
 - A translation may have more or fewer lines than the source.
 - In `work/corpus.jsonl`, join soft line breaks in dialogue into running text and mark only where a new
   text box starts. The skill's `validate.js` then does not force the source's line count.
-- On export to `data/translation/`, wrap dialogue to the measured width (about 870 `CKingMsg` units for
-  now) and add blank lines so that each new box starts at a multiple of 4 lines. Leave room for the
-  player's name and other values that the game fills in.
+- On export to `data/translation/`, wrap dialogue to the measured width (862 `CKingMsg` units) and add
+  blank lines so that each new box starts at a multiple of 4 lines. Leave room for the player's name and other
+  values that the game fills in.
 - An extra text box is allowed when a line is too long. `tools/validate.py` must warn about it.
 - Choices, signs, letters and menus keep the source's line breaks and are handled separately.
 

@@ -6,14 +6,15 @@ Inputs:
   data/source/*.json       written by extract.py
   data/translation/*.json  one file per archive with the same name: {"message id": "Vietnamese text"}
   data/characters.csv, data/pronouns.csv, data/glossary.csv
-  the dialogue font: dist/fonts/ if it was built, else the original pack
+  the fonts: dist/fonts/ where built, else the original pack; the layouts of the original pack
 
 Errors stop a build: unknown or repeated ids, changed control tokens, text that is not NFC, UNCLEAR lines,
-pronoun pairs that are missing or not approved, forbidden words, wrong CSV headers.
+an unknown speaker or listener, pronoun pairs that are missing or not approved, forbidden words, wrong CSV headers.
+The listener "-" means that nobody is addressed: such a message needs no pronoun row.
 Warnings need a look: moved tokens, text equal to the source, unapproved or unused glossary terms, more
-lines than the source's text boxes hold, letters missing from the dialogue font.
+lines than the source's text boxes hold, letters missing from the font that shows the message.
 
-Not checked: line width, and letters in the menu fonts.
+Not checked: line width.
 """
 
 import csv
@@ -22,10 +23,11 @@ import re
 import struct
 import sys
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import bffnt
+from bflyt import pane_fonts
 from extract import ROOT, TOKEN, FormatError, encode_text, sarc_files, yaz0_decompress
 
 HEADERS = {
@@ -35,6 +37,7 @@ HEADERS = {
 }
 DIALOGUE = re.compile(r"message\d?_msbt")
 BOX_LINES = 4
+UNKNOWN = {"", "?", "unclear", "unknown"}
 
 
 def read_csv(path, errors):
@@ -71,17 +74,26 @@ def plain(text):
     return TOKEN.sub("", text)
 
 
-def dialogue_font_characters():
-    """Return the characters of the dialogue font, or None if no font is available."""
-    member = "CKingMsg_bffnt.szs"
-    built, pack = ROOT / "dist/fonts" / member, ROOT / "original/permanent_2d_UsEnglish.pack"
-    if built.is_file():
-        data = built.read_bytes()
-    elif pack.is_file():
-        data = sarc_files(pack.read_bytes())[member]
-    else:
-        return None
-    return set(bffnt.characters(sarc_files(yaz0_decompress(data))["CKingMsg.bffnt"]))
+def game_fonts():
+    """Return ({font: its characters}, {archive: {text pane: font}}) from the built fonts and the pack."""
+    pack = ROOT / "original/permanent_2d_UsEnglish.pack"
+    members = sarc_files(pack.read_bytes()) if pack.is_file() else {}
+    fonts = {name: data for name, data in members.items() if name.endswith("_bffnt.szs")}
+    fonts.update((path.name, path.read_bytes()) for path in (ROOT / "dist/fonts").glob("*_bffnt.szs"))
+    characters = {Path(name).stem: set(bffnt.characters(data)) for member in fonts.values()
+                  for name, data in sarc_files(yaz0_decompress(member)).items()}
+    layouts = {Path(name).stem: data for member in members if member.endswith(".szs")
+               for name, data in sarc_files(yaz0_decompress(members[member])).items() if name.endswith(".bflyt")}
+    return characters, {f"{name}_msbt": pane_fonts(layouts, name) for name in layouts}
+
+
+def message_fonts(message_id, panes):
+    """Return the fonts that may show a layout message.
+
+    Its id is a text pane, or a pane with a suffix. If no pane fits, any font of the layout may show it.
+    """
+    matches = [pane for pane in panes if message_id == pane or message_id.startswith(f"{pane}_")]
+    return {panes[max(matches, key=len)]} if matches else set(panes.values())
 
 
 def check_message(source, text, where, errors, warnings):
@@ -107,8 +119,10 @@ def check_message(source, text, where, errors, warnings):
 
 
 def check_pronouns(text, row, pronouns, where, errors):
-    if "UNCLEAR" in (row["speaker"], row["listener"]):
-        errors.append(f"{where}: speaker or listener is UNCLEAR")
+    if UNKNOWN & {row["speaker"].strip().casefold(), row["listener"].strip().casefold()}:
+        errors.append(f"{where}: speaker or listener is UNCLEAR or unknown")
+        return
+    if row["listener"] == "-":
         return
     pair = f"{row['speaker']} to {row['listener']}"
     rows = [p for p in pronouns if (p["speaker"], p["listener"]) == (row["speaker"], row["listener"])]
@@ -137,8 +151,11 @@ def check_glossary(source, text, glossary, where, errors, warnings):
                 errors.append(f"{where}: forbidden word {word!r}")
 
 
-def check(data_dir, font=None):
-    """Return (translations, errors, warnings). Translations are {archive: {id: text}}."""
+def check(data_dir, fonts=None, layouts=None):
+    """Return (translations, errors, warnings). Translations are {archive: {id: text}}.
+
+    fonts and layouts come from game_fonts(). Without fonts, letters are not checked.
+    """
     errors, warnings, translations = [], [], {}
     tables = {name: read_csv(data_dir / name, errors) for name in HEADERS}
     characters = {}
@@ -167,7 +184,7 @@ def check(data_dir, font=None):
         files = json.loads(source_path.read_text(encoding="utf-8"))["files"]
         sources = {m["id"]: m["text"] for file in files for m in file["messages"]}
         dialogue = DIALOGUE.fullmatch(path.stem)
-        missing_rows, missing_letters = 0, set()
+        missing_rows, missing_letters, no_font = 0, defaultdict(set), 0
         for message_id, text in texts.items():
             where = f"{path.stem} {message_id}"
             if message_id not in sources:
@@ -176,6 +193,12 @@ def check(data_dir, font=None):
             source = sources[message_id]
             check_message(source, text, where, errors, warnings)
             check_glossary(source, text, tables["glossary.csv"], where, errors, warnings)
+            if fonts:
+                used = {"CKingMsg"} if dialogue else message_fonts(message_id, (layouts or {}).get(path.stem, {}))
+                # CafeStd, a font of the console, is not in the pack.
+                no_font += not used or not used <= fonts.keys()
+                for font in used & fonts.keys():
+                    missing_letters[font] |= set(plain(text)) - fonts[font] - {"\n"}
             if not dialogue:
                 continue
             if message_id in characters:
@@ -185,18 +208,19 @@ def check(data_dir, font=None):
             boxes = source.count("\n") // BOX_LINES + 1
             if text.count("\n") + 1 > boxes * BOX_LINES:
                 warnings.append(f"{where}: more lines than the source's {boxes} text box(es)")
-            if font is not None:
-                missing_letters |= set(plain(text)) - font - {"\n"}
         if missing_rows:
-            warnings.append(f"{path.stem}: {missing_rows} messages have no row in characters.csv")
-        if missing_letters:
-            warnings.append(f"{path.stem}: letters missing from the dialogue font: {''.join(sorted(missing_letters))}")
+            errors.append(f"{path.stem}: {missing_rows} messages have no row in characters.csv")
+        for font, letters in sorted(missing_letters.items()):
+            if letters:
+                warnings.append(f"{path.stem}: letters missing from the font {font}: {''.join(sorted(letters))}")
+        if no_font:
+            warnings.append(f"{path.stem}: font unknown or not in the pack, letters of {no_font} messages not fully checked")
         translations[path.stem] = texts
     return translations, errors, warnings
 
 
 def main():
-    translations, errors, warnings = check(ROOT / "data", dialogue_font_characters())
+    translations, errors, warnings = check(ROOT / "data", *game_fonts())
     for warning in warnings:
         print(f"warning: {warning}")
     for error in errors:

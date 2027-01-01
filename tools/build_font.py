@@ -27,6 +27,7 @@ import unicodedata
 import zlib
 
 from bffnt import Font, sections
+from bflyt import read_layout
 from build_mod import sarc_replace, yaz0_compress
 from extract import ROOT, TOKEN, FormatError, msbt_files, parse_msbt, sarc_files, yaz0_decompress
 from glyphs import Composer
@@ -67,25 +68,7 @@ def used_characters(pack, font_name):
 
 def layout_text(layout, font_name):
     """Return the default texts of a layout that are shown in this font, joined."""
-    if layout[:6] != b"FLYT\xfe\xff":
-        raise FormatError("not a big-endian layout")
-    texts, fonts = [], []
-    pos = struct.unpack_from(">H", layout, 6)[0]
-    while pos < len(layout):
-        magic, size = struct.unpack_from(">4sI", layout, pos)
-        if size < 8:
-            raise FormatError("a layout section has a bad size")
-        if magic == b"fnl1":
-            count = struct.unpack_from(">H", layout, pos + 8)[0]
-            # Offsets count from the list itself.
-            fonts = [layout[pos + 12 + start:pos + size].split(b"\0")[0].decode("ascii").removesuffix(".bffnt")
-                     for start in struct.unpack_from(f">{count}I", layout, pos + 12)]
-        if magic == b"txt1" and fonts[struct.unpack_from(">H", layout, pos + 0x5A)[0]] == font_name:
-            # The text runs from its offset to the end of the section.
-            start = struct.unpack_from(">I", layout, pos + 0x64)[0]
-            texts.append(layout[pos + start:pos + size].decode("utf-16-be", errors="replace"))
-        pos += size
-    return "".join(texts)
+    return "".join(text for _, font, text in read_layout(layout)[0] if font == font_name)
 
 
 def add_letters(font, recipe, used):
