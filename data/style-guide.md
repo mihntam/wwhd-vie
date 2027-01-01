@@ -27,19 +27,19 @@ Trạng thái: chờ duyệt (ticket 14). Chưa có câu mẫu nào được duy
 ## Lựa chọn của người chơi
 
 - Lựa chọn là lời của Link đáp lại người đang nói. Viết thật ngắn và bỏ chủ ngữ: "Có", "Không", "Để sau".
-- Nếu bắt buộc phải có đại từ thì đảo cặp của người nói: người nói xưng "bà", gọi "cháu" thì Link xưng "cháu". Nếu cặp đó là "ta - ngươi", "ta - cậu" hoặc "ta - nhóc" thì Link xưng "tôi".
+- Nếu bắt buộc phải có đại từ thì Link xưng "tôi". Chỉ với cặp kiểu họ hàng hoặc thầy trò mới đảo lại: người nói gọi Link là "cháu", "em", "con" hay "anh" thì Link xưng đúng từ đó.
 
 ## Tên riêng và thuật ngữ
 
 - Luôn tra `data/glossary.csv`. Gặp thuật ngữ mới thì báo cho lead; chỉ lead thêm dòng với trạng thái `proposed` để chờ duyệt.
 - Giữ tiếng Anh cho tên nhân vật, địa danh và vật phẩm, kể cả trong lời thoại: "Telescope", không phải "ống nhòm".
 - Chữ hoa trong bản gốc quyết định: "Bombs" là tên vật phẩm nên thành "Bomb", còn "bombs" trong câu là danh từ chung nên thành "bom".
-- Tên tiếng Anh không mang "s" số nhiều và không mang "'s" sở hữu: "20 Rupee", "các Korok", "lời nguyền của Ganon". Ngoại lệ: khi "'s" là một phần của tên, như "Hero's Bow" hay "Ganon's Tower".
+- Tên tiếng Anh không mang "s" số nhiều và không mang "'s" sở hữu: "20 Rupee", "các Korok", "lời nguyền của Ganon". Ngoại lệ: khi chúng nằm trong tên ở `data/glossary.csv`, như "Hero's Bow", "Iron Boots" hay "Killer Bees".
 - Không ghi kèm nghĩa trong ngoặc. Được thêm danh từ chung trước tên ngắn, như "đảo Windfall", nhưng không lặp nghĩa: không viết "đảo Windfall Island".
 - Giữ tiếng Anh cho nút và nhãn menu: Items, Back, Select, Save, Options. Câu hỏi, hướng dẫn trong menu và mô tả vật phẩm thì dịch.
 - Các chữ đã duyệt ở ticket 04, như "Tạm dừng" và "KẾT THÚC", vẫn là tiếng Việt.
 - Danh hiệu như "Hero of Time" được quyết định từng cái. Mỗi tên và danh hiệu vẫn là một dòng thuật ngữ cần duyệt.
-- Danh xưng đứng trước tên thì dịch, tên thì giữ: "Công chúa Zelda", "Hoàng tử Komali", "cô Marie".
+- Danh xưng đứng trước tên theo đúng dòng trong `data/glossary.csv`: "Công chúa Zelda", "Hoàng tử Komali", "cô Marie".
 - Sáu mật khẩu của hải tặc (06967-06972) dịch theo thứ tự: Phù du, Kho báu, Con hà, Lính mới, Thân tình, Thuyền buồm.
 
 ## Chính tả và trình bày
