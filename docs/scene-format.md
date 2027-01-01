@@ -24,6 +24,8 @@ Use the `name` column of `data/speakers.csv`, spelled exactly like that. Only th
 
 - **Single characters:** `Link`, `Ankle`, `Knuckle`, `David Jr.`, `Pompie`, `Vera`, `Potova`, `Joanna`, `Ivan`, `Jin`,
   `Jan`, `Jun-Roberto`, `Kashiko` (mother of Baito), `Hoskit's Girlfriend`.
+- **Only in a letter:** `Moe`, whose letter Maggie reads aloud in 07832 and 07833. The speaker of a letter read aloud
+  is the writer, as in rule "Letters" below.
 - **Groups:** `Auction Guests` (everybody at the auction, or an unnamed winner), `Gods` (only as listener), and the group names of `data/speakers.csv`:
   `Pirates`, `Koroks`, `Killer Bees`, `Pompie & Vera`, `Potova & Joanna`, `Salvage Corp.`.
 - **Two or three characters without a group name:** join the names with ` & ` in alphabetical order, such as
@@ -72,6 +74,9 @@ Apply the first rule that fits:
 **Link and the player.** A character who speaks to the hero or explains a button speaks to `Link`. The same is true for
 prices and offers of a seller. Link never speaks, so he is never the speaker. `-` is for texts that the game itself shows
 to the player. Talking things in the group `object` of `data/speakers.csv` speak to `Link`; their plain notices have `-`.
+
+**Plays.** When Salvatore plays a role, the speaker stays `Salvatore`. The listener is `Link`, the
+character whose role he addresses, or `Salvatore` if he plays both sides. The notes name the role he plays. His pronouns follow that role.
 
 **Letters.** The speaker is the writer, the listener is the reader for whom it was written. Add the tags `letter` and
 `pack-speaker:VALUE`, where the value is mostly `Letter`. If a shop sends it, the speaker is the shopkeeper whom

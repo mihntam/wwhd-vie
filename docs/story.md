@@ -112,8 +112,7 @@ group); `unknown`. In `data/speakers.csv`, `-` means that the question does not 
 
 - **Swapped pair:** all 115 messages with the value `Sturgeon` are Orca's, and all 26 with the value `Orca` are Sturgeon's.
   Both speak of the brother who lives upstairs or downstairs (02421, 02510), and the figurines agree (14304, 14305).
-- **Single lines:** 04416 is Aryll's, not Tetra's. 04420 is probably Tetra's, 06281 Skett's, 02916 and 02917 Rose's. 02813 is
-  open between Rose and Joel.
+- **Single lines:** 04416 is Aryll's, not Tetra's. 04420 is probably Tetra's, 06281 Skett's and 06282 probably Skett's.
 - **Lines without a speaker:** 03452-03454 King of Red Lions, 05074 Deku Tree, 13943 Carlov.
 - **Values for several persons:** `GBAconnection`, `KillerBees`, `Vera-Poppins`, `Joiner-Potof`, `SalvageCorp`, `Korog-All-` and
   `AuctionEvent`.
