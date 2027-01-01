@@ -199,7 +199,7 @@ Tingle Bottle,item,Tingle Bottle,,proposed,
 Hero's Charm,item,Hero's Charm,,proposed,
 Bomb,item,Bomb,,proposed,The item. bombs in running text is bom
 Joy Pendant,item,Joy Pendant,,proposed,
-Wind Waker,item,Wind Waker,,proposed,
+Wind Waker,item,Wind Waker,,proposed,The item. In 06404 it is a title for Link; kept there too
 Picto Box,item,Picto Box,,proposed,
 Spoils Bag,item,Spoils Bag,,proposed,
 Deluxe Picto Box,item,Deluxe Picto Box,,proposed,
@@ -358,7 +358,6 @@ Shop Guru,title,Shop Guru,,proposed,"Part of Shop Guru Statue, so kept"
 Fishman,character,Người cá,,proposed,"A kind of creature, not a name"
 Maggie's Father,character,Cha của Maggie,,proposed,
 Mila's Father,character,Cha của Mila,,proposed,
-Traveling Merchant,character,Thương nhân lưu động,,proposed,
 traveling merchant,term,thương nhân lưu động,,proposed,
 Earth Sage,title,Hiền giả Đất,,proposed,"Title, needs its own decision"
 Wind Sage,title,Hiền giả Gió,,proposed,"Title, needs its own decision"
@@ -392,3 +391,17 @@ Rat,animal,Chuột,,proposed,"Common animal, not a name"
 Crab,animal,Cua,,proposed,"Common animal, not a name"
 Seagull,animal,Hải âu,,proposed,"Common animal, not a name"
 Wild Pig,animal,Lợn rừng,,proposed,"Common animal, not a name"
+Compass,item,Compass,,proposed,
+Big Key,item,Big Key,,proposed,
+small key,term,chìa khóa nhỏ,,proposed,"Lower case in the pack, so no name"
+Goddess Tingle Statue,item,Goddess Tingle Statue,,proposed,
+Triangle Island,place,Triangle Island,,proposed,The three islands together: các đảo Triangle Island
+page,form of address,tập sự,,proposed,Orca's first rank for Link
+knight,form of address,hiệp sĩ,,proposed,Orca's second rank for Link; also Beedle and Irch
+Fairy Queen,title,Queen of Fairies,,proposed,Same character as Queen of Fairies
+Hero of Wind,title,Anh hùng của Gió,,proposed,Figurine 14365; same title as Hero of Winds
+Great and Talented Champion,title,Nhà vô địch Vĩ đại và Tài ba,,proposed,"Title, needs its own decision"
+Little Tipsters,proper name,Little Tipsters,,proposed,Nickname of Potova and Joanna
+goddess,term,nữ thần,,proposed,
+ceremony,term,nghi lễ,,proposed,
+Ferris wheel,term,vòng đu quay,,proposed,

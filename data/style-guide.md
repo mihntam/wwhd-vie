@@ -20,7 +20,7 @@ Trạng thái: chờ duyệt (ticket 14). Chưa có câu mẫu nào được duy
 - Chưa có cặp xưng hô thì ghi `UNCLEAR` và báo cho agent chính (lead). Chỉ lead thêm dòng mới với trạng thái `proposed` để chờ duyệt.
 - Không đổi xưng hô giữa chừng, trừ khi `scope` của dòng đó cho phép. `scope` ghi các id của từng giai đoạn: mỗi câu thuộc đúng một giai đoạn.
 - Cột `self` và `address` là cặp mặc định. Được bỏ bớt đại từ khi câu vẫn rõ; không thay bằng cặp khác. Từ gọi kèm như "kiếm sĩ", "nhóc tép", "ngài Tiên" nằm ở cột `notes`.
-- "Ta - ngươi": thần linh xa cách, Ganondorf và lời thách thức. Thần và tinh linh đứng về phía Link dùng "ta - cậu". "Ta - nhóc" là giọng bề trên suồng sã của người thô lỗ hoặc thích ra vẻ, không mang vẻ uy nghi.
+- "Ta - ngươi": thần linh xa cách, Ganondorf và lời thách thức. Thần và tinh linh hiền hòa với Link dùng "ta - cậu". "Ta - nhóc" là giọng bề trên suồng sã của người thô lỗ hoặc thích ra vẻ, không mang vẻ uy nghi.
 - Tiếng Anh gọi tên người nghe thì giữ tên, không thêm tên vào chỗ bản gốc không có.
 - Nhân vật chưa rõ giới tính (Namali, Basht, Bisht, Pashli, Skett, Akoot, Butler, hộp thư, chuột): không gọi là anh, chị, ông, bà, chú, cô.
 
