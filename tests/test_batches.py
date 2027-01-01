@@ -214,9 +214,11 @@ class WorkflowTest(unittest.TestCase):
         self.translate("d001")
         batches.make(self.data, self.work)
         self.assertEqual(self.states()["d001"], "approved")
+        self.assertEqual(batches.export(self.data, self.work)[3], [])
         self.change_rows("00003,Orca,Link", "00003,Orca,Aryll")
         batches.make(self.data, self.work)
         self.assertEqual(self.states()["d001"], "translated")
+        self.assertIn("review no longer counts", batches.export(self.data, self.work)[3][0])
 
     def test_decided_line_reopens_its_batch(self):
         batches.make(self.data, self.work)

@@ -12,7 +12,8 @@ Inputs:
                           {"id": ..., "vi": "UNCLEAR", "reason": "...", "suggestion": "..."}
   work/R/<batch>.json     from the reviewer: {"verdict": "approved" or "changes", "round": 1, "findings": [...]}
                           A review counts only while it is newer than the translation. If the text, speaker, listener
-                          or notes of a batch change, make renames its review to <batch>.outdated.json.
+                          or notes of a batch change, make renames its review to <batch>.outdated.json. Changes to
+                          the pronoun and glossary tables do not do that.
 
 Outputs:
   work/corpus.jsonl, work/B/manifest.json, work/B/<batch>.txt  in the format of the game-localization-vi skill
@@ -376,6 +377,11 @@ def check_line(entry, line):
     return text, errors, warnings
 
 
+def exported(data_dir, archive):
+    path = data_dir / f"translation/{archive}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
 def export(data_dir, work):
     """Write the approved batches without errors. Return (number of exported lines, parked lines, errors, warnings)."""
     with (work / "corpus.jsonl").open(encoding="utf-8") as file:
@@ -392,6 +398,8 @@ def export(data_dir, work):
             parked.append((message, reason_of(corpus[message]), ""))
             changes[message.split(":")[0]][message.split(":")[1]] = None
         if state(work, batch) != "approved":
+            if any(message.split(":")[1] in exported(data_dir, message.split(":")[0]) for message in batch["ids"]):
+                warnings.append(f"{batch['name']}: lines exported earlier stay in data/translation/, but the review no longer counts")
             continue
         lines, found = read_lines(work, batch)
         texts = {}
@@ -415,8 +423,7 @@ def export(data_dir, work):
     count = 0
     for archive, texts in changes.items():
         path = data_dir / f"translation/{archive}.json"
-        merged = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-        merged = {key: text for key, text in (merged | texts).items() if text is not None}
+        merged = {key: text for key, text in (exported(data_dir, archive) | texts).items() if text is not None}
         count += sum(text is not None for text in texts.values())
         if merged or path.is_file():
             path.write_text(json.dumps(dict(sorted(merged.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
