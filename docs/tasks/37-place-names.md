@@ -10,9 +10,9 @@ from the glossary. Branch: `task/37-place-names`.
 
 - [28 Wave: Medli and the mail](28-medli-and-the-mail.md)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] **The user approved the list of names**
 - [x] The names in the finished texts are replaced, and a reviewer read every changed line
 - [x] `tools/validate.py` reports no errors
-- [ ] The change went into `dev` as one squash merge, without game data
+- [x] The change went into `dev` as one squash merge, without game data
