@@ -69,7 +69,8 @@ together with the layout texts, final pass. The groundwork runs while the user t
 - Only the lead writes shared tables, exports and commits, and talks to the user.
 - The worker runs the tests and technical checks and fixes its own errors before it reports.
 - One reviewer covers both the standards and the spec. It runs the checks again on its own, writes its findings to a
-  file and ends with the verdict `approved` or `changes`.
+  file and ends with the verdict `approved` or `changes`. The file of a batch is `work/R/<batch>.json`, that of a
+  ticket `work/reviews/NN-name.md`; never a temporary folder.
 - On `changes`, the lead sends the path of the review file to the same worker, then asks the same reviewer to check the
   fix. The lead does not read the findings.
 - A subagent reports in at most 10 lines: status or verdict, checks run, kinds of errors found, open questions.
