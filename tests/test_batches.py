@@ -13,6 +13,8 @@ import batches  # noqa: E402
 import validate  # noqa: E402
 
 CHOICES = "Do you\nagree?\n<c:1:7:>Yes\nNo"
+# Every character of the synthetic font is 10 wide.
+WIDTHS = dict.fromkeys(map(chr, range(32, 0x2000)), 10)
 
 
 class FlowTest(unittest.TestCase):
@@ -26,9 +28,20 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(batches.flow(CHOICES), "Do you agree?\n<c:1:7:>Yes\nNo")
         self.assertEqual(batches.flow("a\nb.\n\n\n<c:1:7:>Yes\nNo"), "a b.\n\n<c:1:7:>Yes\nNo")
 
-    def test_unusual_gaps_keep_all_breaks(self):
-        for text in ("a\n\nb", "\na", "a\nb\n"):
-            self.assertIsNone(batches.flow(text))
+    def test_blank_lines_inside_a_box_are_kept(self):
+        self.assertEqual(batches.flow("a\nb\n\nc"), "a b\n~\nc")
+        self.assertEqual(batches.flow("\na\nb"), "~\na b")
+        self.assertEqual(batches.flow("a\n\n\n<c:1:7:>Yes\nNo"), "a\n~\n~\n<c:1:7:>Yes\nNo")
+        # A run of blank lines that goes over a box boundary starts a new box, and the rest of it stays.
+        self.assertEqual(batches.flow("a\n\n\n\n\n\nb"), "a\n\n~\n~\nb")
+        self.assertEqual(batches.flow("a\n\n\n\n<c:1:2:005a>\nb"), "a\n\n~<c:1:2:005a>\nb")
+
+    def test_line_breaks_at_the_end_are_dropped(self):
+        self.assertEqual(batches.flow("a\nb\n\n"), "a b")
+        self.assertIsNone(batches.flow("\n"))
+
+    def test_values_on_a_line_of_their_own_stay_there(self):
+        self.assertEqual(batches.flow("How many?\n<c:2:34:>\nThen\npress."), "How many?\n<c:2:34:>\nThen press.")
 
     def test_tokens_on_blank_lines_survive(self):
         self.assertEqual(batches.flow("a\n<c:0:3:ffff>\n\n\nb"), "a<c:0:3:ffff>\n\nb")
@@ -40,7 +53,7 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(batches.flow("Bag  20 Rupees\nIt holds\nbait."), "Bag  20 Rupees\nIt holds bait.")
 
     def test_lay_out(self):
-        self.assertEqual(batches.lay_out("a\n\nb\n<c:1:7:>Yes\nNo"), "a\n\n\n\nb\n<c:1:7:>Yes\nNo")
+        self.assertEqual(batches.lay_out("a\n\nb\n<c:1:7:>Yes\nNo", WIDTHS, 862), "a\n\n\n\nb\n<c:1:7:>Yes\nNo")
 
 
 class GroupTest(unittest.TestCase):
@@ -145,7 +158,7 @@ class WorkflowTest(unittest.TestCase):
         batches.make(self.data, self.work)
         self.translate("d001", {"message_msbt:00001": {"vi": "UNCLEAR", "reason": "term", "suggestion": "ask"}})
         (self.data / "translation/message_msbt.json").write_text('{"00001": "old", "00040": "kept"}')
-        count, parked, errors, _ = batches.export(self.data, self.work)
+        count, parked, errors, _ = batches.export(self.data, self.work, WIDTHS)
         self.assertEqual((count, errors, len(parked)), (24, [], 2))
         texts = self.exported()
         self.assertEqual(texts["00000"], "Dòng 0 <c:0:3:0001>sword<c:0:3:ffff>.")
@@ -160,25 +173,25 @@ class WorkflowTest(unittest.TestCase):
                             ("Dòng 2\n<c:0:3:0001>sword<c:0:3:ffff>.", "line break"), ("", "empty"), ("Dòng 2\\n<c:0:3:0001>sword<c:0:3:ffff>.", "backslash")):
             batches.make(self.data, self.work)
             self.translate("d001", {"message_msbt:00002": {"vi": text}})
-            errors = batches.export(self.data, self.work)[2]
+            errors = batches.export(self.data, self.work, WIDTHS)[2]
             self.assertTrue(any(error in e for e in errors), errors)
             self.assertEqual(self.exported(), {})
 
     def test_kept_line_breaks(self):
         batches.make(self.data, self.work)
         self.translate("l001", {"Menu_00_msbt:T_A": {"vi": "Thoát?"}})
-        self.assertIn("line breaks", batches.export(self.data, self.work)[2][0])
+        self.assertIn("line breaks", batches.export(self.data, self.work, WIDTHS)[2][0])
         self.translate("l001", {"Menu_00_msbt:T_A": {"vi": "Bạn muốn\nthoát?"}})
-        self.assertEqual(batches.export(self.data, self.work)[2], [])
+        self.assertEqual(batches.export(self.data, self.work, WIDTHS)[2], [])
         self.assertEqual(self.exported("Menu_00_msbt"), {"T_A": "Bạn muốn\nthoát?"})
 
     def test_choices_are_checked(self):
         # Tokens can stand before the choice token.
-        entry = {"id": "m:1", "flow": True, "en": "Do you agree?\n<c:0:3:ffff><c:1:7:>Yes\nNo"}
+        entry = {"id": "m:1", "flow": True, "style": 298, "en": "Do you agree?\n<c:0:3:ffff><c:1:7:>Yes\nNo"}
         entry["source"] = entry["en"]
         for text, good in (("Đồng ý chứ?\n<c:0:3:ffff><c:1:7:>Có\nKhông", True), ("Đồng ý chứ? <c:0:3:ffff><c:1:7:>Có\nKhông", False),
                            ("Đồng ý chứ?\n<c:0:3:ffff><c:1:7:>Có Không", False), ("Đồng\ný chứ?\n<c:0:3:ffff><c:1:7:>Có\nKhông", False)):
-            self.assertEqual(batches.check_line(entry, {"vi": text})[1] == [], good, text)
+            self.assertEqual(batches.check_line(entry, {"vi": text}, WIDTHS)[1] == [], good, text)
 
     def test_states(self):
         batches.make(self.data, self.work)
@@ -214,11 +227,11 @@ class WorkflowTest(unittest.TestCase):
         self.translate("d001")
         batches.make(self.data, self.work)
         self.assertEqual(self.states()["d001"], "approved")
-        self.assertEqual(batches.export(self.data, self.work)[3], [])
+        self.assertEqual(batches.export(self.data, self.work, WIDTHS)[3], [])
         self.change_rows("00003,Orca,Link", "00003,Orca,Aryll")
         batches.make(self.data, self.work)
         self.assertEqual(self.states()["d001"], "translated")
-        self.assertIn("review no longer counts", batches.export(self.data, self.work)[3][0])
+        self.assertIn("review no longer counts", batches.export(self.data, self.work, WIDTHS)[3][0])
 
     def test_decided_line_reopens_its_batch(self):
         batches.make(self.data, self.work)

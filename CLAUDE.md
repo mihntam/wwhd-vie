@@ -184,15 +184,15 @@ the pack: fonts, speaker ids and text boxes.
   removed and an altered token before the first batch. This value passed such a test:
   `{"tags": [], "placeholder": "<(?:c:\\d+:\\d+:[0-9a-f]*|e:\\d+:\\d+|u:[0-9a-f]{4})>"}`
 - After the skill's `validate.js`, run `tools/validate.py` to check pronouns per speaker and listener,
-  token order, missing glyphs and line width. Line width is not implemented yet.
+  token order, missing glyphs and line width.
 - Do not use the cheapest worker models for dialogue.
 - Do not run the skill's install step: this environment has no game.
 - The lead exports reviewed batches to `data/translation/` (ids and Vietnamese only).
 
 ## Line breaks
 
-Planned, not implemented. Write the tool after the user confirmed the fonts and the line width in the game,
-because it needs both. The measurements are in `docs/pack-findings.md`.
+`tools/linewrap.py` does this on export and needs `dist/fonts/` (`build_font.py --write`). The measurements, and which
+of them were seen in the game, are in `docs/pack-findings.md`.
 
 - A translation may have more or fewer lines than the source.
 - In `work/corpus.jsonl`, join soft line breaks in dialogue into running text and mark only where a new
