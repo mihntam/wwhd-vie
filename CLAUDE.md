@@ -46,8 +46,12 @@ To find the next ticket:
 3. `ready-for-agent` means an agent can do it. `ready-for-human` means the user has to act: say what to do.
 4. When a ticket waits for the user, leave its branch open and go on with the next ticket that is not blocked.
 
-Start ticket work only when the user asks for it. Once the user asked for the waves, run them one after
-another without asking again; only parked lines go to the user.
+Start ticket work only when the user asks for it. Once the user asked for a wave, run it to the end
+without asking again; only parked lines go to the user.
+
+One session handles one wave, because the lead's context grows with every batch. After the merge and the report, stop
+and ask the user to type `/clear` and start the next wave. Side jobs, such as a glossary review or a manifest change,
+also get their own session: suggest that when the user asks for one after a wave.
 
 Tick only the boxes that were verified. Bold boxes need the user's own confirmation. When all boxes are
 ticked, set the status to `done` in the same merge. Tickets without a blocker between them may run in parallel.
@@ -64,6 +68,8 @@ together with the layout texts, final pass. The groundwork runs while the user t
 - Hand over a whole ticket or batch, never small chores: the lead does a chore of a few commands itself. The prompt
   names the ticket or batch, the worktree, the files the subagent may write and the model. The subagent reads the
   rest itself.
+- Give a translator two consecutive batches when they have at most 60 messages together, and give both to one reviewer.
+- The lead writes no tool code or tests, not even a small fix in the middle of a ticket: a `sonnet` worker does.
 - The reviewer of a batch or ticket is never its worker. Technical checks run before the review.
 - A subagent writes only the files named in its prompt and runs no git command that changes anything.
 - Only the lead writes shared tables, exports and commits, and talks to the user.
