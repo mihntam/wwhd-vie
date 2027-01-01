@@ -37,7 +37,7 @@ Trạng thái: đã duyệt ngày 2027-01-01, kể cả các câu mẫu.
 ## Tên riêng và thuật ngữ
 
 - Luôn tra `data/glossary.csv`. Gặp thuật ngữ mới thì báo cho lead; chỉ lead thêm dòng với trạng thái `proposed` để chờ duyệt.
-- Giữ tiếng Anh cho tên nhân vật, giống loài và quái vật, kể cả trong lời thoại. Cũng giữ Wind Waker, Master Sword, Triforce và Rupee. Ngoại lệ: King of Red Lions dịch là "Vua Sư Tử Đỏ", Helmaroc King là "Đại Quái Điểu Helmaroc", Great Fairy là "Đại Tinh Linh", Queen of Fairies là "Nữ Hoàng Tinh Linh".
+- Giữ tiếng Anh cho tên nhân vật, giống loài và quái vật, kể cả trong lời thoại. Cũng giữ Wind Waker, Master Sword, Triforce và Rupee. Ngoại lệ: King of Red Lions dịch là "Vua Sư Tử Đỏ", Helmaroc King là "Đại Quái Điểu Helmaroc", Great Fairy là "Đại Tinh Linh", Queen of Fairies là "Nữ Hoàng Tinh Linh". Tên vật phẩm có ghi chú "Capital on every word" trong glossary thì viết hoa từng chữ ở mọi chỗ.
 - Dịch tên các vật phẩm, hải đồ và bài nhạc khác: "Telescope" là "kính viễn vọng". Trong câu thì viết thường, làm nhãn thì viết hoa chữ cái đầu. Phần tên riêng vẫn viết hoa: "lá Deku".
 - Địa danh thì dịch theo `data/glossary.csv` và viết hoa từng chữ, như "Lâu Đài Hyrule", "Thánh Điện Gió". Chỉ giữ tiếng Anh phần tên riêng: Hyrule, Windfall, Outset, Tingle, Ganon, Beedle.
 - Biệt danh có nghĩa do nhân vật tự đặt thì dịch: "Aryll's Lookout" là "Đài quan sát của Aryll".
