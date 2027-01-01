@@ -8,7 +8,23 @@ game.
 **Blocked by:**
 
 - [18 Translate menu texts](18-layout-texts.md)
-- every wave ticket written by ticket 17
+- [20 Wave: Item texts](20-item-texts.md)
+- [21 Wave: Menu and signs](21-menu-and-signs.md)
+- [22 Wave: King of Red Lions](22-king-of-red-lions.md)
+- [23 Wave: Outset Island](23-outset-island.md)
+- [24 Wave: Letters and Tingle](24-letters-and-tingle.md)
+- [25 Wave: Beedle and pirates](25-beedle-and-pirates.md)
+- [26 Wave: Forest Haven and Hyrule](26-forest-haven-and-hyrule.md)
+- [27 Wave: Dragon Roost](27-dragon-roost.md)
+- [28 Wave: Medli and the mail](28-medli-and-the-mail.md)
+- [29 Wave: Windfall families and auction](29-windfall-families-and-auction.md)
+- [30 Wave: Windfall townsfolk](30-windfall-townsfolk.md)
+- [31 Wave: Zunari and merchants](31-zunari-and-merchants.md)
+- [32 Wave: Lenzo and townsfolk](32-lenzo-and-townsfolk.md)
+- [33 Wave: Fairies and couples](33-fairies-and-couples.md)
+- [34 Wave: Map and fishmen](34-map-and-fishmen.md)
+- [35 Wave: Ganondorf and ending](35-ganondorf-and-ending.md)
+- [36 Wave: Gallery and figurines](36-gallery-and-figurines.md)
 
 **Status:** ready-for-agent
 
