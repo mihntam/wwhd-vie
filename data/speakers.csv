@@ -1,0 +1,142 @@
+speaker,name,gender,age_group,group,notes
+GCNWarnings,GCNWarnings,-,-,system,Save warnings
+WarpMessage,WarpMessage,-,-,system,Map screen questions about warping
+GettingItems,GettingItems,-,-,system,Text shown when Link gets an item
+ItemName,ItemName,-,-,system,
+Options,Options,-,-,system,Menu labels; most are empty
+ItemExplanation,ItemExplanation,-,-,system,
+OptionExplanation,OptionExplanation,-,-,system,Its only message is empty
+-,-,-,-,system,"No speaker recorded. Menu help, chart names and empty messages, but also spoken lines: 03452 to 03454 King of Red Lions, 05074 Deku Tree, 13943 Carlov"
+DungeonName,DungeonName,-,-,system,
+Sign,Sign,-,-,system,
+Poster,Poster,-,-,system,Includes Sturgeon's lessons on his wall and a thief's notes in the jail
+StoneTablet,StoneTablet,-,-,system,
+Ganon-sTowerSign,Ganon-sTowerSign,-,-,system,An inscription in Ganon's voice
+PirateCharm,Tetra,female,youth,pirates,Tetra's voice through the stone. Same character as Tetra and Zelda-Tetra-
+PirateCharm-Boat-,King of Red Lions,male,ageless,hyrule,His voice through the stone. Same character as RedLionKing-Boat- and KingofHyrule
+Narration,Narration,-,-,system,Legend told at the start of the game
+WindWakerControls,WindWakerControls,-,-,system,Help for conducting
+RedLionKing-Boat-,King of Red Lions,male,ageless,hyrule,Talking boat; really the King of Hyrule (05656 to 05658). Same character as PirateCharm-Boat- and KingofHyrule
+Postman-Quill-,Quill,male,adult,rito,"Postman with wings, which a Rito gets on reaching adulthood (06013). The web calls him young"
+Fish,Fishman,male,unknown,spirits,"Many fishmen, not told apart (14353); rough and familiar"
+Door,Door,-,-,object,Notices on doors. 01706 is a person behind a door whom the text does not name
+Grandma,Grandma,female,elderly,outset,Grandmother of Link and Aryll
+Letter,Letter,-,-,system,Use the writer as the speaker; see docs/scene-format.md
+GeneralMessage,GeneralMessage,-,-,system,
+PotGirl,Sue-Belle,female,young adult,outset,"Sturgeon's granddaughter (14303). Age inferred from her best friend Linda, a former classmate of Kamo, who is 18"
+Masao-GrassCutter-,Mesa,male,adult,outset,Cuts grass; looks for a wife (14308)
+Sturgeon,Orca,male,elderly,outset,"SWAPPED in the pack: all 115 messages are Orca's, the swordsman downstairs (02421, 02482). Younger brother of the character Sturgeon"
+Orca,Sturgeon,male,elderly,outset,"SWAPPED in the pack: all 26 messages are Sturgeon's, the scholar upstairs (02510, 02513, 02521). Older brother of the character Orca; grandfather of Sue-Belle"
+Abrill-Uncle-,Abe,male,adult,outset,Husband of Rose; father of Joel and Zill
+Rose-Aunt-,Rose,female,adult,outset,Wife of Abe; mother of Joel and Zill. 02813 may be Joel's line
+Kid1-Joel-,Joel,male,child,outset,Older brother of Zill. 02916 and 02917 may be Rose's lines
+Kid2-Zill-,Zill,male,child,outset,Younger brother of Joel
+Aryll,Aryll,female,child,outset,Link's younger sister; still a small child for Grandma (02025)
+Tetra,Tetra,female,youth,pirates,"Pirate captain, much younger than her crew (04117); really Princess Zelda. Same character as PirateCharm and Zelda-Tetra-. 04416 is Aryll's line"
+Gonzo-Pirate-,Gonzo,male,adult,pirates,First among Tetra's crew (14343). 04420 is probably Tetra's line
+Niko-Pirate-,Niko,male,unknown,pirates,"Lowest of the crew, childish (14347); treats Link as his underling"
+Postbox,Postbox,unknown,unknown,object,Talking postbox of the Island Postal Service; polite service voice
+Jabun,Jabun,male,ageless,spirits,Water spirit. Speaks Hylian with the King of Red Lions; Link does not understand him
+GBAconnection,Tingle Tower Crew,male,mixed,tingle,"NOT ONE PERSON: Tingle, Ankle, Knuckle or David Jr. Decide from the text; rules in docs/scene-format.md"
+Pictograph,Pictograph,-,-,system,Picto Box prompts
+PearlStatue,PearlStatue,unknown,ageless,object,Statues that take the pearls. 03821 speaks to Link; the others are notices
+StoneStatue,StoneStatue,unknown,ageless,object,Servants of the Tower of the Gods; solemn
+JoyPedestal,JoyPedestal,-,-,system,Prompts of the pedestals in Windfall
+Beedle-Shop-,Beedle,male,adult,sea,Shop ship owner; calls Link Mr. Customer. Same character as HiddenBeedle
+Loot-Moneygame-,Loot,male,adult,sea,Runs the boat race. Same character as Loot
+Senzar-Pirate-,Senza,male,adult,pirates,Mild speaker (14344). Adult from 04117; gender from his figurine and the web
+Zuko-Pirate-,Zuko,male,adult,pirates,Lookout of few words (14346). Adult from 04117
+Mako-Pirate-,Mako,male,adult,pirates,Brains of the crew (14348). Adult from 04117
+Nudge-Pirate-,Nudge,male,adult,pirates,Tetra's adviser; says she is much younger than the crew (04117)
+Tingle,Tingle,male,adult,tingle,35 years old (14349). Takes Link for a fairy
+Ganon,Ganondorf,male,ageless,hyrule,Gives his name as Ganondorf (04453); others also say Ganon. Already a grown man before the flood
+Komali-Rito-,Komali,male,youth,rito,Son of the Chieftain; just old enough to earn his wings (06019)
+Valoo,Valoo,male,ageless,spirits,Dragon and sky spirit of the Rito; speaks Hylian
+SageRaluto,Laruto,female,ageless,spirits,Spirit of the Zora sage; ancestor of Medli
+SageFodo,Fado,male,ageless,spirits,Spirit of the Kokiri sage; looks like a child (04552); ancestor of Makar
+DekuTree,Deku Tree,male,ageless,spirits,Earth spirit and guardian of the forest (14394). The Koroks say Great Deku Tree
+Linder,Linder,male,ageless,korok,Warned Makar. Pronoun: 14393
+Aldo,Aldo,male,ageless,korok,Pronoun: 14386
+Irch,Irch,male,ageless,korok,Calls Link Mr. Knight. Pronoun: 14389
+Oakin,Oakin,male,ageless,korok,Pronoun: 14387
+Drona,Drona,male,ageless,korok,Pronoun: 14388
+Rown,Rown,male,ageless,korok,Pronoun: 14390
+Elma,Elma,male,ageless,korok,Pronoun: 14392
+Olivio,Olivio,male,ageless,korok,Pronoun: 14385
+Hollo,Hollo,male,ageless,korok,Makes potions and stays in the Forest Haven. Pronoun: 14391
+Makar-Korog-,Makar,male,ageless,korok,Plays the violin; later Sage of Wind; descendant of Fado
+Korog-All-,Koroks,male,ageless,korok,Any one of the eight Koroks who guard the trees; one speaks at a time
+KingofHyrule,King of Red Lions,male,ageless,hyrule,Daphnes Nohansen Hyrule in his true form (05656). Same character as RedLionKing-Boat- and PirateCharm-Boat-. A king from before the flood hundreds of years ago (05666); fatherly tone
+Zelda-Tetra-,Tetra,female,youth,hyrule,Tetra as Princess Zelda. Same character as Tetra and PirateCharm
+TowerofGodsBoss,Gohdan,unknown,ageless,object,Machine made by the gods (14429). Solemn. That all 7 lines are its own is not verified
+RitoChieftain,Rito Chieftain,male,adult,rito,Father of Komali; formal and kind
+Medli-Rito-,Medli,female,youth,rito,A young girl for the Chieftain (06025); watched Komali grow up (06605). Attendant of Valoo; later Sage of Earth
+Sket-Rito-,Skett,unknown,adult,rito,Guard of the Chieftain; childhood friend of Akoot; old-fashioned speech. No pronoun in the pack or on the web
+Gakoot-Rito-,Akoot,unknown,adult,rito,Guard of the Chieftain; childhood friend of Skett; old-fashioned speech. 06281 is probably Skett's line. No pronoun in the pack or on the web
+Namali-Rito-,Namali,unknown,adult,rito,No pronoun in the pack or on the web
+Bashid-Rito-,Basht,unknown,adult,rito,Island police (14375)
+Kamoli-Rito-,Kogoli,male,adult,rito,Worries about the wind shrine; pronoun in 14371
+HilariRitoC,Ilari,male,adult,rito,On Dragon Roost Island. Same character as Hilari-TauraPostman-
+Bishid-Rito-,Bisht,unknown,adult,rito,Island police (14375)
+Pashli-Rito-,Pashli,unknown,adult,rito,Calls Link a fledgling (06340); no pronoun in the pack or on the web
+ZephosTablet,ZephosTablet,-,-,system,What Link sees on the monument of Zephos
+CyclosTablet,CyclosTablet,-,-,system,What Link sees on the monument of Cyclos
+Zephos,Zephos,male,ageless,spirits,God of winds; brother of Cyclos. Gender from the web. Casual tone
+Cyclos,Cyclos,male,ageless,spirits,Brother of Zephos (06408). Casual and boastful; solemn only in 06458
+Hoskit-Rito-,Hoskit,male,adult,rito,Guard with a girlfriend
+SortingRito,Koboli,male,adult,rito,Runs mail sorting; calls himself a veteran (06743)
+Edmund,Baito,male,youth,rito,New part-timer at the Mail Center; writes to his mother. Race and exact age unknown; youth inferred from 06833 and 14380
+AllPirates,Pirates,male,adult,pirates,The crew answering together (06924 and 06929)
+Password,Password,-,-,system,Words that the game fills in as the pirates' password
+PoorMaggie-sDad,Maggie's Father,male,middle-aged,windfall,While poor; begs. Same character as RichMaggie-sDad
+CabanaDoor,Butler,unknown,unknown,object,Talking door of the cabana. Same character as CabanaSign. 10866 calls him a butler but no line gives a pronoun. Insults Link first and later calls him master
+CabanaSign,Butler,unknown,unknown,object,Same character as CabanaDoor; runs the picture puzzle and calls Link master
+RichMina-sDad,Mila's Father,male,middle-aged,windfall,While rich. Same character as PoorMina-sFather
+PoorMina,Mila,female,youth,windfall,Daughter of a rich man who became poor
+AuctionEvent,AuctionEvent,-,-,system,Mixed: the auctioneer's speech is Zunari's (07410 to 07433 and 07454 to 07460 except prompts); cries of a winner 10225 to 10230; names of bidders and prizes
+Anton,Anton,male,young adult,windfall,In love with Linda; a friend of Kamo by 13407. Age inferred from that
+Linda,Linda,female,young adult,windfall,Former classmate of Kamo (14329)
+Sam,Sam,male,adult,windfall,Member of the Joyous Volunteer Association
+Gossack,Gossack,male,adult,windfall,Timid. Male from his text and the web
+Garrickson,Garrickson,male,adult,windfall,Sends love letters to a distant island
+Gamma,Gummy,male,adult,windfall,Sailor
+Vera-Poppins,Pompie & Vera,female,middle-aged,windfall,TWO PERSONS who gossip; one speaks at a time and the pack does not say who. Age from the web
+Salvatore-Mini-Game1-,Salvatore,male,adult,windfall,"Squid game. Bored, but plays other roles behind cutouts. Same character as Salvatore-Mini-Game2-"
+DocBantum-PotionShop-,Doc Bandam,male,adult,windfall,Potion seller; grand and lively
+RichMaggie-sDad,Maggie's Father,male,middle-aged,windfall,After getting rich; rude. An old man for Ilari (07921). Same character as PoorMaggie-sDad
+RichMaggie,Maggie,female,youth,windfall,Daughter of a poor man who became rich; romantic
+Hilari-TauraPostman-,Ilari,male,adult,rito,As postman in Windfall (14372). Same character as HilariRitoC
+Totou,Tott,male,young adult,windfall,Dancer; a young fellow (14315)
+KillerBees,Killer Bees,male,child,windfall,"FOUR PERSONS: Ivan, Jin, Jan and Jun-Roberto; the pack does not say who speaks. Slang"
+Mrs-Marie,Mrs. Marie,female,middle-aged,windfall,Teacher for twenty years (14324)
+Cannon-BombShop-,Cannon,male,adult,windfall,Bomb-Master Cannon; rude before the robbery and very polite after it. An old guy for Beedle (03939)
+Zunari-Auctioneer-,Zunari,male,middle-aged,windfall,Turns forty this year (14323). Same character as Zunari-StallMerchant-
+Zunari-StallMerchant-,Zunari,male,middle-aged,windfall,At his stall. Same character as Zunari-Auctioneer-
+PoorMina-sFather,Mila's Father,male,middle-aged,windfall,After losing his money; wishes to be twenty years younger (10410). Same character as RichMina-sDad
+TravelingMerchantA,Traveling Merchant (Bomb Island),male,adult,sea,Place follows from 10511 10607 and 10711. In the trade for thirty years (10502)
+TravelingMerchantB,Traveling Merchant (Greatfish Isle),male,adult,sea,Place follows from 10607; calls himself a fellow (10601)
+TravelingMerchantC,Traveling Merchant (Mother & Child Isles),male,adult,sea,Place follows from 10711
+GenzoPictographer,Lenzo,male,elderly,windfall,Says he has grown old (10809); calls Link young sir
+BirdmanContest1,Obli,male,adult,windfall,Older brother of Willi; human dressed as a Rito. Runs the counter on the Flight Control Platform
+BirdmanContest2,Willi,male,adult,windfall,Younger brother of Obli; upstairs on the Flight Control Platform
+Misae,Missy,female,elderly,windfall,Married for fifty years (11511); mother of Dampa
+Minenco,Minenco,female,elderly,windfall,Miss Windfall about forty years ago (14337); has a son
+Lillian,Gillian,female,adult,windfall,Runs the cafe for her ill father
+Loot,Loot,male,adult,windfall,In the cafe at night. Same character as Loot-Moneygame-
+SuperFairy-Queen-,Queen of Fairies,female,ageless,spirits,Looks like a child but is above the Great Fairies (14362); teasing
+GreatFairy,Great Fairy,female,ageless,spirits,"Seven of them (14361), not told apart. Gender from the web"
+HiddenBeedle,Beedle,male,adult,sea,Beedle in disguise near Rock Spire Isle; denies being Beedle (12118). Same character as Beedle-Shop-
+Keebo,Kreeb,male,young adult,windfall,Young guy (14328)
+Candy,Candy,male,youth,windfall,Sailor aged 17 (14341) who talks like an old one
+Kenya,Kane,male,adult,windfall,Sailor; wanted to be an artist (12509)
+Salvatore-Mini-Game2-,Salvatore,male,adult,sea,Cannon game on Spectacle Island; also plays pirates. Same character as Salvatore-Mini-Game1-
+MapScreen,MapScreen,-,-,system,Names of places and charts
+Danp,Dampa,male,adult,windfall,Sailor with pigs; son of Missy
+Goose,Rat,unknown,unknown,sea,Rats that trade for bait. Identified from the goods and from the web; the pack value says Goose
+Kameo,Kamo,male,young adult,windfall,18 years old by 14329; childhood friend of Linda
+SalvageCorp,Salvage Corp.,male,young adult,sea,A group of young men (14359); one speaks at a time
+Joiner-Potof,Potova & Joanna,female,child,windfall,TWO PERSONS who spread rumors; the pack does not say who speaks
+NintendoFreak,Manny,male,unknown,gallery,Fan of the figurines; informal
+TrophyMaker,Carlov,male,adult,gallery,Sculptor; vain and artistic
+Mr-HoHo,Old Man Ho Ho,male,elderly,sea,Retired (14355); talks to himself
+Figurine,Figurine,-,-,system,Descriptions in the Nintendo Gallery; the best source on characters
