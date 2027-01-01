@@ -31,7 +31,12 @@ The port merges the pack over the game's own, message by message, by label:
 - A message archive that cannot be read is replaced by the game's, so a broken build can look like
   untranslated text. Check the log line that starts with `[text]`.
 
-The pack may therefore contain only the message archives we changed.
+A pack with only the changed archives would work too, but `tools/build_mod.py` writes the whole pack, so
+the mod does not depend on the merge.
+
+## Build
+
+Run `python3 tools/build_mod.py`. It stops if `tools/validate.py` finds an error.
 
 ## Install on the game machine
 

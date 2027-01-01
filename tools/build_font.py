@@ -5,7 +5,7 @@ Inputs:
   fonts/                                a font with Vietnamese letters, under a license that allows this use
 
 Outputs:
-  changed font archives for build_mod.py, under mod/wind-waker-vi/content/ (ignored by git)
+  dist/fonts/<name>_bffnt.szs  changed font archives for build_mod.py (ignored by git)
 
 Checks:
   - all 134 accented Vietnamese letters (upper and lower case) map to a glyph in each changed font

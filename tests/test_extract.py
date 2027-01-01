@@ -26,10 +26,11 @@ def yaz0_literals(data):
 def make_sarc(files):
     nodes = names = blob = b""
     for name, data in files:
+        blob += b"\0" * (-len(blob) % 16)
         nodes += struct.pack(">4I", 0, 0x01000000 | len(names) // 4, len(blob), len(blob) + len(data))
         encoded = name.encode() + b"\0"
         names += encoded + b"\0" * (-len(encoded) % 4)
-        blob += data + b"\0" * (-len(data) % 16)
+        blob += data
     tables = struct.pack(">4sHHI", b"SFAT", 12, len(files), 0x65) + nodes
     tables += struct.pack(">4sHH", b"SFNT", 8, 0) + names
     data_offset = 0x14 + len(tables)
@@ -131,6 +132,15 @@ class MsbtTest(unittest.TestCase):
         for original in (make_msbt(), make_msbt(extra, 1)):
             parsed = json.loads(json.dumps(extract.parse_msbt(original)))
             self.assertEqual(extract.build_msbt(parsed), original)
+
+
+class SpeakerTest(unittest.TestCase):
+    def test_names(self):
+        names = struct.pack(">3I", 2, 12, 14) + b"-\0Aryll\0"
+        body = section(b"ATI2", struct.pack(">I", 1) + b"\x09" + bytes(7))
+        body += section(b"ALI2", struct.pack(">2I", 1, 8) + names)
+        msbp = b"MsgPrjBn" + bytes.fromhex("feff 0000 00 03") + struct.pack(">HHI10x", 2, 0, 32 + len(body)) + body
+        self.assertEqual(extract.speaker_names(msbp), ["-", "Aryll"])
 
 
 class ExtractTest(unittest.TestCase):

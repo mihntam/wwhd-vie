@@ -5,6 +5,9 @@ Usage: python3 tools/extract.py [PACK] [--out DIR]
 Writes one UTF-8 JSON file per message archive. Every written file is read back, rebuilt and compared
 with the original MSBT byte for byte; the exit code is 1 if any of them differs.
 
+Each message gets a "speaker": the pack's own name for its CharacterName attribute, the first attribute
+byte. It is only for reading. Rebuilding uses "attributes".
+
 Control codes become tokens that convert back without loss:
   <c:GROUP:TYPE:HEX>  control code 0x0E with its parameter bytes
   <e:GROUP:TYPE>      closing control code 0x0F
@@ -275,6 +278,24 @@ def first_difference(a, b):
     return next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
 
 
+def speaker_names(msbp):
+    """Return the names of the CharacterName values from an MSBP project file."""
+    sections = {}
+    pos = 0x20
+    for _ in range(struct.unpack_from(">H", msbp, 14)[0]):
+        magic, size = struct.unpack_from(">4sI", msbp, pos)
+        sections[magic] = msbp[pos + 16:pos + 16 + size]
+        pos = (pos + 16 + size + 15) & ~15
+    # The first attribute must be an enum (type 9) at offset 0 that uses the first list.
+    if sections[b"ATI2"][4:12] != b"\x09" + bytes(7):
+        raise FormatError("the first message attribute is not the expected enum")
+    lists = sections[b"ALI2"]
+    start = struct.unpack_from(">I", lists, 4)[0]
+    count = struct.unpack_from(">I", lists, start)[0]
+    offsets = struct.unpack_from(f">{count}I", lists, start + 4)
+    return [lists[start + o:lists.index(b"\0", start + o)].decode("utf-8") for o in offsets]
+
+
 def msbt_files(member):
     """Return {name: bytes} of the MSBT files in one pack member."""
     data = yaz0_decompress(member) if member[:4] == b"Yaz0" else member
@@ -291,13 +312,21 @@ def extract(pack, out_dir):
     archives = messages = 0
     differences = []
     written = set()
-    for member_name, member in sarc_files(pack).items():
+    members = sarc_files(pack)
+    speakers = []
+    if "CKing_msbp.szs" in members:
+        speakers = speaker_names(sarc_files(yaz0_decompress(members["CKing_msbp.szs"]))["CKing.msbp"])
+    for member_name, member in members.items():
         try:
             originals = msbt_files(member)
             if not originals:
                 continue
             document = {"archive": member_name,
                         "files": [{"name": name, **parse_msbt(data)} for name, data in originals.items()]}
+            for file in document["files"]:
+                for message in file["messages"]:
+                    if speakers and message.get("attributes"):
+                        message["speaker"] = speakers[int(message["attributes"][:2], 16)]
         except (FormatError, struct.error, ValueError, IndexError) as error:
             raise FormatError(f"{member_name}: {error}") from error
         path = out_dir / (PurePosixPath(member_name).stem + ".json")

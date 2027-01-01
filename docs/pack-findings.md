@@ -1,0 +1,239 @@
+# What is known about the pack
+
+Measured on `original/permanent_2d_UsEnglish.pack` on 2027-01-01. This file holds no game text.
+
+- SHA-256: `fa48e23be34d6c7141a5ebee951afc4bb722ce1e2ecdf515562d4ba0d2a05a7f`
+- 221 members, 68 of them message archives with one MSBT each, 5040 messages in all.
+- Every MSBT rebuilds byte for byte from the JSON of `tools/extract.py`.
+- A pack rebuilt by `tools/build_mod.py` without translations equals the original byte for byte.
+- No build has been tested in the game yet.
+
+## Message ids
+
+An id is unique within its archive only. `07444` is in both `message3` and `message4`, where the second
+one is empty. Layout archives reuse ids such as `T_Btn_00`.
+
+## Text boxes
+
+The dialogue style has 4 lines and a width of 700. In 1280 of 1328 cases, text after a blank line starts at
+a multiple of 4 lines: blank lines fill up a box so that the next sentence starts a new one. The unit of the
+width, and how the game wraps long lines, are unverified.
+
+## Control codes
+
+Names come from the pack's own project file, `CKing_msbp.szs`.
+
+| Token | Meaning |
+| --- | --- |
+| `<c:0:0:..>`, `<c:0:2:..>`, `<c:0:3:..>` | ruby, text size, text color (`ffff` seems to restore the color) |
+| `<c:1:0:>` to `<c:1:1:>` | text between them appears at once |
+| `<c:1:2:..>` to `<c:1:6:..>` | return, close, end, step, wait |
+| `<c:1:7:..>` to `<c:1:10:..>` | choices |
+| `<c:1:11:..>`, `<c:1:12:..>` | capital letter, position in the credits |
+| `<c:2:0:..>` | the player's name |
+| `<c:2:1:..>` and up | a number or name filled in by the game, such as a price or a score |
+| `<c:3:..>` | button and symbol icons |
+| `<c:4:..>`, `<c:5:..>`, `<c:6:..>` | sound, camera, character animation |
+
+## Speakers
+
+The first attribute byte is the pack's `CharacterName` value. `tools/extract.py` writes its name as
+`speaker`. The four main archives use 141 values in 4284 messages.
+
+It is reliable enough to start from: names fit the text in all sampled lines, including the characters who
+introduce themselves. That was a sample, not a check of every line. Its limits:
+
+- It never names the listener.
+- 1013 messages have a system or group value: `-`, `GettingItems`, `ItemName`, `ItemExplanation`,
+  `Options`, `OptionExplanation`, `Narration`, `Sign`, `Poster`, `StoneTablet`, `Letter`, `MapScreen`,
+  `Figurine`, `AuctionEvent`, `GeneralMessage`, `Postbox`, `GBAconnection` (Tingle and his family),
+  `Korog-All-`, `AllPirates` and similar ones.
+- `-` also covers a few spoken lines: 03452 to 03454, 05074 and 13943.
+- A message can hold both an NPC's line and the player's choices.
+- 15 messages are katakana, the Hylian text: 23401 to 23417, 24472, 24474, 25001, 25002, 26510.
+
+## Fonts
+
+All are big-endian BFFNT. Free cells are those after the last glyph; the images were not decoded to confirm
+that they are blank. Formats are inferred from the format number and the sheet size.
+
+| Font | Cell | Sheets | Format | Cells | Free | Kanji | Kana |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| `CKingMsg` | 42x50 | 4 of 1024x1024 | 12, BC4 | 1840 | 9 | 1235 | 177 |
+| `CKingMain` | 62x74 | 2 of 1024x1024 | 12, BC4 | 416 | 30 | 75 | 177 |
+| `CKingMainL` | 103x125 | 4 of 1024x1024 | 12, BC4 | 288 | 17 | 2 | 170 |
+| `CKingZelda` | 42x44 | 1 of 256x1024 | 12, BC4 | 110 | 10 | 0 | 83 |
+| `CKingRuby` | 20x19 | 1 of 128x1024 | 12, BC4 | 306 | 139 | 0 | 166 |
+| `CKingPic` | 54x54 | 1 of 256x1024 | 14, 32 bits per pixel | 72 | 32 | 0 | 0 |
+
+Of the 134 accented Vietnamese letters:
+
+| Font | Missing | Present |
+| --- | ---: | --- |
+| `CKingMsg` | 102 | àáãâèéêìíòóõôùúýÀÁÃÂÈÉÊÌÍÒÓÕÔÙÚÝ |
+| `CKingMain` | 123 | àáâèéêìíóÁÉ |
+| `CKingMainL` | 132 | éÉ |
+| `CKingZelda`, `CKingRuby`, `CKingPic` | 134 | none |
+
+The message window layouts use `CKingMsg`, the item menu uses `CKingMsg` and `CKingMain`, and only 5 layouts
+(pause, game over, boat race) use `CKingMainL`. `CKingZelda`, `CKingRuby` and `CKingPic` have no Latin
+letters at all, so they need no Vietnamese ones.
+
+### Proposed approach, waiting for approval
+
+Draw the missing letters over kanji cells and keep the sheet count, size and format.
+
+- `CKingMsg`: 9 free cells and 1235 kanji are more than enough for 102 letters.
+- `CKingMain`: 30 free cells and 75 kanji hold 105 of 123 letters. The other 18 need hiragana cells.
+- `CKingMainL`: 17 free cells and 2 kanji; the rest needs kana cells. Do it last, or only for the letters
+  that its 5 layouts use.
+- Keep katakana in every font: the Hylian messages use it. Some layout texts hold Japanese placeholders;
+  check that the English game never shows them.
+
+## Message counts per speaker value
+
+`Samples` are the first, middle and last message id.
+
+| Id | Messages | Samples |
+| ---: | ---: | --- |
+| 0 | 30 | 00704, 07450, 14509 |
+| 2 | 46 | 02001, 02037, 02061 |
+| 3 | 42 | 03001, 03022, 04421 |
+| 4 | 19 | 02201, 02210, 03227 |
+| 5 | 16 | 02301, 02309, 03226 |
+| 6 | 115 | 02381, 02439, 02496 |
+| 7 | 26 | 02420, 02513, 02525 |
+| 8 | 26 | 02601, 02614, 02626 |
+| 9 | 52 | 02701, 02727, 03228 |
+| 10 | 16 | 02801, 02810, 02917 |
+| 11 | 13 | 02819, 02905, 02915 |
+| 12 | 194 | 00102, 00244, 00355 |
+| 13 | 22 | 01401, 01412, 01422 |
+| 14 | 169 | 01501, 03410, 05772 |
+| 15 | 24 | 00801, 00833, 00845 |
+| 16 | 91 | 00401, 00451, 00509 |
+| 17 | 14 | 01101, 01108, 06964 |
+| 18 | 4 | 04107, 04109, 04148 |
+| 19 | 80 | 03102, 04213, 06928 |
+| 20 | 79 | 00601, 00644, 00703 |
+| 21 | 5 | 01702, 01704, 01706 |
+| 22 | 11 | 00410, 00468, 00491 |
+| 23 | 1 | 00610 |
+| 24 | 19 | 01113, 01122, 05611 |
+| 25 | 30 | 03106, 06901, 06934 |
+| 26 | 5 | 04116, 04118, 04147 |
+| 27 | 24 | 04001, 04013, 04024 |
+| 28 | 46 | 13501, 13524, 13546 |
+| 29 | 3 | 04110, 04111, 04112 |
+| 30 | 49 | 03222, 06936, 06966 |
+| 31 | 14 | 04113, 06902, 06935 |
+| 32 | 105 | 03901, 03954, 04057 |
+| 33 | 32 | 01533, 03218, 06307 |
+| 34 | 61 | 05001, 05035, 25002 |
+| 35 | 42 | 05201, 05409, 05429 |
+| 36 | 10 | 05009, 05102, 05312 |
+| 37 | 4 | 05109, 05111, 05309 |
+| 38 | 8 | 05126, 05130, 05133 |
+| 39 | 9 | 05134, 05138, 05310 |
+| 40 | 5 | 05112, 05114, 05116 |
+| 41 | 4 | 05106, 05108, 05308 |
+| 42 | 7 | 05122, 05125, 05313 |
+| 43 | 6 | 05117, 05120, 05311 |
+| 44 | 30 | 05142, 05157, 05171 |
+| 45 | 13 | 03801, 03807, 03813 |
+| 46 | 19 | 04301, 04310, 04319 |
+| 47 | 10 | 07001, 07006, 07010 |
+| 48 | 26 | 07201, 07214, 07227 |
+| 49 | 24 | 07501, 07513, 07524 |
+| 50 | 39 | 07301, 07321, 07342 |
+| 51 | 52 | 07401, 07442, 13237 |
+| 52 | 9 | 01452, 01456, 01460 |
+| 53 | 34 | 07601, 07629, 07646 |
+| 54 | 7 | 03852, 03855, 03858 |
+| 55 | 34 | 07701, 07718, 07911 |
+| 56 | 28 | 07811, 07825, 07840 |
+| 57 | 15 | 07901, 07922, 07929 |
+| 58 | 16 | 08901, 08909, 08919 |
+| 59 | 59 | 09901, 09930, 09962 |
+| 60 | 20 | 03301, 03311, 03320 |
+| 61 | 65 | 10001, 10045, 10078 |
+| 62 | 7 | 07101, 07104, 07107 |
+| 63 | 2 | 00060, 00061 |
+| 64 | 29 | 10101, 10115, 10130 |
+| 65 | 79 | 03501, 03540, 03579 |
+| 66 | 18 | 10202, 10211, 10232 |
+| 67 | 82 | 10301, 10348, 10389 |
+| 68 | 14 | 02101, 05284, 05290 |
+| 69 | 16 | 10401, 10409, 10416 |
+| 70 | 20 | 03401, 23401, 23417 |
+| 71 | 2 | 06924, 06929 |
+| 72 | 6 | 06967, 06970, 06972 |
+| 73 | 33 | 06007, 06050, 06066 |
+| 74 | 115 | 06101, 06516, 06657 |
+| 75 | 34 | 04470, 06217, 06515 |
+| 76 | 8 | 06301, 06316, 06319 |
+| 77 | 8 | 06303, 06322, 06325 |
+| 78 | 6 | 06308, 06327, 06329 |
+| 79 | 7 | 06403, 06406, 06409 |
+| 80 | 1 | 06401 |
+| 81 | 1 | 06402 |
+| 82 | 61 | 10501, 10531, 10561 |
+| 83 | 67 | 10601, 10634, 10667 |
+| 84 | 61 | 10701, 10731, 10761 |
+| 85 | 6 | 04472, 24472, 26510 |
+| 86 | 55 | 04450, 13612, 13661 |
+| 87 | 48 | 05652, 05679, 13670 |
+| 88 | 22 | 05672, 13652, 13669 |
+| 89 | 6 | 03821, 03824, 03826 |
+| 90 | 10 | 04501, 04506, 04510 |
+| 91 | 10 | 04551, 04556, 04560 |
+| 92 | 17 | 00804, 00816, 00846 |
+| 93 | 67 | 06701, 06734, 06767 |
+| 94 | 36 | 06801, 06819, 06837 |
+| 95 | 11 | 02053, 03325, 06831 |
+| 96 | 111 | 10801, 10856, 14221 |
+| 97 | 6 | 06310, 06331, 06333 |
+| 98 | 8 | 06312, 06336, 06339 |
+| 99 | 16 | 06550, 06558, 06565 |
+| 100 | 14 | 06251, 06266, 06276 |
+| 101 | 18 | 06253, 06270, 06282 |
+| 102 | 7 | 05901, 05904, 05907 |
+| 103 | 29 | 05250, 05264, 05278 |
+| 104 | 9 | 06450, 06454, 06458 |
+| 105 | 16 | 12001, 12019, 12026 |
+| 106 | 10 | 12008, 12013, 12017 |
+| 107 | 28 | 10901, 10915, 10934 |
+| 108 | 13 | 10918, 11001, 11007 |
+| 109 | 1 | 00800 |
+| 110 | 10 | 00066, 00071, 00075 |
+| 111 | 21 | 07468, 11105, 13240 |
+| 112 | 13 | 07471, 11201, 13241 |
+| 113 | 18 | 07474, 11304, 13242 |
+| 114 | 53 | 12101, 12127, 12153 |
+| 115 | 35 | 07497, 11415, 13244 |
+| 116 | 17 | 11502, 11510, 13245 |
+| 117 | 21 | 11601, 11611, 13246 |
+| 118 | 21 | 11701, 11711, 11721 |
+| 119 | 26 | 07465, 11808, 13239 |
+| 120 | 21 | 12201, 12211, 12221 |
+| 121 | 32 | 07462, 12311, 13238 |
+| 122 | 6 | 11901, 11904, 11906 |
+| 123 | 17 | 07477, 12404, 13247 |
+| 124 | 16 | 12501, 12509, 12516 |
+| 125 | 34 | 12407, 12814, 12830 |
+| 126 | 52 | 12901, 12927, 12953 |
+| 127 | 116 | 12699, 12763, 14120 |
+| 128 | 35 | 12601, 12618, 12635 |
+| 129 | 2 | 03827, 03828 |
+| 130 | 76 | 01584, 13038, 13075 |
+| 131 | 35 | 13401, 13418, 13435 |
+| 132 | 19 | 13301, 13310, 13319 |
+| 133 | 25 | 13701, 13713, 13725 |
+| 134 | 8 | 06340, 06344, 06347 |
+| 135 | 41 | 13901, 13922, 13942 |
+| 136 | 24 | 13801, 13813, 13824 |
+| 137 | 10 | 14001, 14006, 14010 |
+| 138 | 12 | 07109, 07115, 07120 |
+| 139 | 134 | 14301, 14368, 14434 |
+| 141 | 1 | 00832 |
+| 142 | 4 | 00811, 00829, 00837 |
