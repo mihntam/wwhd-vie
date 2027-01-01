@@ -29,8 +29,14 @@ Use the `name` column of `data/speakers.csv`, spelled exactly like that. Only th
 - **Two or three characters without a group name:** join the names with ` & ` in alphabetical order, such as
   `Link & Medli`. For more, write `UNCLEAR` and name them in the reason.
 
-One character has one name, also in disguise or before a reveal: always `Tetra`, never Zelda; always
-`King of Red Lions`, never King of Hyrule. The lead can separate the two by scene.
+Two characters have two names each, like the pack, because their pronouns may differ. The form in which they are present
+decides, for speaker and listener alike:
+
+- `Tetra` as a pirate and as the voice of the stone; `Zelda` from the moment she stands there as the princess (05672).
+  When Ganondorf calls her Zelda in 04466-04468, she is still `Tetra`.
+- `King of Red Lions` as the boat and as the voice of the stone, also after his secret is out; `King of Hyrule` as a man.
+
+Every other character has one name, also in disguise.
 
 ## Speaker
 
@@ -115,7 +121,8 @@ move a message to the start, use `after:start`. This order is for reading and ma
 
 **Cutting.** Go through the ids in ascending order and use the first rule that fits:
 
-1. Empty messages and Hylian messages get the scene `-`.
+1. Empty messages and Hylian messages get the scene `-`. The 15 Hylian messages are not translated: the user decided on
+   2027-01-01 to keep them, because each has an English twin.
 2. Each letter is a scene of its own.
 3. The auction is one scene: everything said, thought or shown while it runs, also the prompts of `AuctionEvent`
    and the reactions of the bidders right after a sale.
