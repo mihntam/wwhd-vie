@@ -24,7 +24,7 @@ Use the `name` column of `data/speakers.csv`, spelled exactly like that. Only th
 
 - **Single characters:** `Link`, `Ankle`, `Knuckle`, `David Jr.`, `Pompie`, `Vera`, `Potova`, `Joanna`, `Ivan`, `Jin`,
   `Jan`, `Jun-Roberto`, `Kashiko` (mother of Baito), `Hoskit's Girlfriend`.
-- **Groups as listeners:** `Auction Guests` (everybody at the auction), and the group names of `data/speakers.csv`:
+- **Groups:** `Auction Guests` (everybody at the auction, or an unnamed winner), `Gods` (only as listener), and the group names of `data/speakers.csv`:
   `Pirates`, `Koroks`, `Killer Bees`, `Pompie & Vera`, `Potova & Joanna`, `Salvage Corp.`.
 - **Two or three characters without a group name:** join the names with ` & ` in alphabetical order, such as
   `Link & Medli`. For more, write `UNCLEAR` and name them in the reason.
@@ -46,9 +46,11 @@ One character has one name, also in disguise or before a reveal: always `Tetra`,
    - `David Jr.`: turns the tower and tells how he was stranded; calls the others "that guy".
    - `Ankle`: waits for his big brother, or hands out money for statues.
    - `Knuckle`: has come back to the island.
-   - Anything else is `UNCLEAR`.
+   - Neighboring lines that answer each other may also decide it, with `medium`. Anything else is `UNCLEAR`.
+   - Add `pack-speaker:GBAconnection` in every case, also for `UNCLEAR`.
 4. System values keep their own name, such as `Sign` or `ItemName`. If such a message is a character's spoken line,
-   write the character and add `pack-speaker:VALUE`.
+   write the character and add `pack-speaker:VALUE`. The cries of an unnamed auction winner (10225-10230) are spoken by
+   `Auction Guests`, listener `-`, tag `aside`.
 
 ## Listener
 
@@ -66,7 +68,8 @@ prices and offers of a seller. Link never speaks, so he is never the speaker. `-
 to the player. Talking things in the group `object` of `data/speakers.csv` speak to `Link`; their plain notices have `-`.
 
 **Letters.** The speaker is the writer, the listener is the reader for whom it was written. Add the tags `letter` and
-`pack-speaker:Letter`. Advertisements that Link gets have the listener `Link`.
+`pack-speaker:VALUE`, where the value is mostly `Letter`. If a shop sends it, the speaker is the shopkeeper whom
+`data/speakers.csv` names; the letter 03325 of the Rock Spire shop ship is from `Beedle`. Advertisements that Link gets have the listener `Link`.
 
 ## Confidence
 
@@ -114,18 +117,23 @@ move a message to the start, use `after:start`. This order is for reading and ma
 
 1. Empty messages and Hylian messages get the scene `-`.
 2. Each letter is a scene of its own.
-3. System texts: one scene for each pack value, such as `00601-menu-item-explanation`. Cut it after every 40
-   messages.
-4. A cutscene or a fixed dialogue of several characters is one scene, from the first line to the last. Lines of other
+3. The auction is one scene: everything said, thought or shown while it runs, also the prompts of `AuctionEvent`.
+   Invitations before it and advice about it stay with the character who gives them.
+4. System texts: one scene for each pack value, such as `00601-menu-item-explanation`. Cut it after every 40
+   messages. This rule is only for messages whose `speaker` column still holds a name of the group `system`. Spoken
+   lines with a system value, and everything from the group `object`, follow rules 5 and 6.
+5. A cutscene or a fixed dialogue of several characters is one scene, from the first line to the last. Lines of other
    speakers belong to it when they answer each other. A new place or a jump in time starts a new scene.
-5. Other lines: all lines of one character, or of a pair or family that talks together, at one place are one scene,
+6. Other lines: all lines of one character, or of a pair or family that talks together, at one place are one scene,
    also when they belong to different times of the story. Shop, game and quest lines of that character stay in it.
-   Two exceptions are scenes of their own: a conversation between two characters who otherwise stand alone, such as
-   Lenzo and Minenco, and the auction, where the lines and thoughts of all bidders go together.
+   Lines of one character that follow each other but change between places, or whose place the text does not show, are
+   one scene with the place `any`. The people of Tingle Tower count as one family. One exception is a scene of its own:
+   a conversation between two characters who otherwise stand alone, such as Lenzo and Minenco.
 
-If a scene from rule 4 or 5 has more than 40 messages, cut it where the situation changes: a new quest step, day or
+If a scene from rule 3, 5 or 6 has more than 40 messages, cut it where the situation changes: a new quest step, day or
 night, before or after an event, another game. Keep each question with its answers. Cut as rarely as possible. If no
-such place exists, leave the scene long and write `no cut found` in the notes of its first message.
+such place exists, leave the scene long and write `no cut found` in the notes of its first message. These cuts
+are proposals: list them in your report, and the lead confirms them when merging.
 
 A scene may be as small as one message, and its ids may have gaps. Do not merge small scenes to fill a batch.
 

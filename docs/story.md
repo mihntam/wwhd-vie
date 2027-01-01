@@ -18,7 +18,7 @@ Where pack and web disagree, the pack wins.
    through a stone, the Pirate's Charm. He finds Aryll and two girls from Windfall, Mila and Maggie, but the bird throws
    him into the sea on the order of its master [PW].
 4. **Windfall Island.** A talking boat, the King of Red Lions, has saved Link and names the enemy: Ganon. Link buys a sail
-   from Zunari. In the HD version he first has to free Tingle from the jail [PW].
+   from Zunari. He frees Tingle from the jail there [PW]; that the HD version requires it first is [W].
 5. **Dragon Roost Island: Din's Pearl.** The dragon Valoo rages, so the young Rito cannot get the scales that give them
    wings. The Rito Chieftain asks Link to encourage his son Komali. Link helps Medli, beats Gohma, and Komali gives him
    the pearl. The wind god Zephos teaches him to change the wind [PW].
@@ -36,7 +36,7 @@ Where pack and web disagree, the pack wins.
     hold Ganon. Tetra is the heir and stays hidden in the castle [P: 05651-05691; W].
 11. **New sages.** Ganondorf has killed the sages Laruto and Fado. Their descendants Medli and Makar take their places in the
     Earth Temple and the Wind Temple, and the sword regains its power [PW].
-12. **Triforce of Courage.** Link collects eight shards from the sea with charts that Tingle deciphers. The gods accept him
+12. **Triforce of Courage.** Link collects eight shards; for some of them he needs charts that Tingle deciphers. The gods accept him
     as Hero of Winds [PW].
 13. **End.** Ganondorf has taken Zelda. In his tower he joins the three parts of the Triforce, but the king makes the wish:
     let the sea cover Hyrule and give the children a future. Link and Zelda defeat Ganondorf. The king stays
