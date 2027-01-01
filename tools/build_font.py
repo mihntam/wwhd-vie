@@ -41,7 +41,7 @@ SAMPLES = ["Ngày xửa ngày xưa, có một vương quốc ẩn giấu",
            "SỨT MƯU CỬU - THANH KIẾM BẬC THẦY - ĐẢO TIỀN ĐỒN"]
 
 # CKingMainL has room for few letters, so it gets only those of its texts: pause, game over and the boat race.
-LARGE_SAMPLES = ["Tạm dừng", "KẾT THÚC", "XUẤT PHÁT!", "Hoàn hảo!", "Không thắng được Rupee nào..."]
+LARGE_SAMPLES = ["Tạm dừng", "KẾT THÚC", "BẮT ĐẦU!", "Hoàn hảo!", "Không được Rupee nào..."]
 
 
 def vietnamese_letters():

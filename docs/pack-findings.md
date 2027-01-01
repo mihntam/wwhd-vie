@@ -151,8 +151,8 @@ The approach is in `CLAUDE.md`. "Unused" means that no message in the pack conta
   best fit is about 4.8 for `CKingMain` and 4.5 for `CKingMainL`.
 - `CKingMain` gets 123 letters: 30 in free cells, 48 in kanji cells and 45 in kana cells.
 - `CKingMainL` shows only 5 texts: the pause title, game over, and the start, perfect result and failure of the
-  boat race. Their proposed Vietnamese needs 13 new letters, and ợ is built on ơ, so 14 of its 17 free cells are
-  used. The other texts of those layouts use another font.
+  boat race. Their proposed Vietnamese needs 14 new letters, and ợ is built on ơ, so 15 of its 17 free cells are
+  used. By calculation "BẮT ĐẦU!" is 526 wide and its pane 500; how the game shows that is not tested. The other texts of those layouts use another font.
 - Writing the width and character tables of the three Latin fonts anew gives the original bytes.
 - In `CKingMsg`, the white part of a letter can use rows 3 to 46 of the 50 rows. Capitals start at row 11, and lower case
   without ascenders at row 19. So a capital has room for one mark above it: two marks stand side by side, with

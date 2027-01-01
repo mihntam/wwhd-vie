@@ -103,7 +103,7 @@ class BuildFontTest(unittest.TestCase):
     def test_recipes_use_known_letters_and_marks(self):
         recipes = json.loads((ROOT / "fonts/offsets.json").read_text(encoding="utf-8"))
         self.assertEqual({name: len(recipe["letters"]) for name, recipe in recipes.items()},
-                         {"CKingMsg": 102, "CKingMain": 123, "CKingMainL": 14})
+                         {"CKingMsg": 102, "CKingMain": 123, "CKingMainL": 15})
         for recipe in recipes.values():
             self.assertLessEqual(recipe["letters"].keys(), set(build_font.vietnamese_letters()))
             for letter in recipe["letters"].values():

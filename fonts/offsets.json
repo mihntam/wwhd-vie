@@ -289,11 +289,12 @@
       "ợ": {"base": "ơ", "marks": [["dot", 23, 103]]},
       "ư": {"base": "u", "marks": [["horn", 54, 37]], "advance": 11},
       "ừ": {"base": "ư", "marks": [["grave", 14, 26]]},
-      "Á": {"base": "A", "marks": [["acute", 26, 5]]},
-      "Ấ": {"base": "A", "marks": [["flat circumflex", 24, 6], ["acute", 56, 5]], "advance": 6},
+      "Ắ": {"base": "A", "marks": [["flat breve", 23, 8], ["acute", 60, 5]], "advance": 6},
+      "Ầ": {"base": "A", "marks": [["flat circumflex", 24, 6], ["grave", 58, 5]], "advance": 6},
       "Ế": {"base": "E", "marks": [["flat circumflex", 14, 6], ["acute", 46, 5]], "advance": 6},
       "Ú": {"base": "U", "marks": [["acute", 20, 5]]},
-      "đ": {"base": "d", "marks": [["bar", 37, 32]]}
+      "đ": {"base": "d", "marks": [["bar", 37, 32]]},
+      "Đ": {"base": "D", "marks": [["bar", 3, 58]]}
     }
   }
 }
